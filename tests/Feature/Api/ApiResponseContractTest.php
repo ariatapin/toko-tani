@@ -210,7 +210,7 @@ class ApiResponseContractTest extends TestCase
 
         Sanctum::actingAs($buyer);
 
-        $response = $this->post('/api/consumer/orders/' . $orderId . '/disputes', [
+        $response = $this->post('/api/consumer/orders/'.$orderId.'/disputes', [
             'category' => 'wrong_item',
             'description' => 'Produk tidak sesuai.',
         ]);
@@ -255,7 +255,7 @@ class ApiResponseContractTest extends TestCase
 
         Sanctum::actingAs($admin);
 
-        $response = $this->post('/api/admin/withdraws/' . $withdrawId . '/approve');
+        $response = $this->post('/api/admin/withdraws/'.$withdrawId.'/approve');
 
         $response->assertOk()
             ->assertJson([
@@ -313,7 +313,7 @@ class ApiResponseContractTest extends TestCase
 
         Sanctum::actingAs($admin);
 
-        $review = $this->post('/api/admin/reports/' . $reportId . '/review', [
+        $review = $this->post('/api/admin/reports/'.$reportId.'/review', [
             'status' => 'resolved_buyer',
             'resolution' => 'refund_full',
             'resolution_notes' => 'Refund disetujui penuh.',
@@ -328,7 +328,7 @@ class ApiResponseContractTest extends TestCase
         $refundId = (int) DB::table('refunds')->where('order_id', $orderId)->value('id');
         $this->assertGreaterThan(0, $refundId);
 
-        $paid = $this->post('/api/admin/refunds/' . $refundId . '/paid', [
+        $paid = $this->post('/api/admin/refunds/'.$refundId.'/paid', [
             'refund_reference' => 'RF-API-01',
         ]);
         $paid->assertOk()
@@ -338,7 +338,7 @@ class ApiResponseContractTest extends TestCase
             ])
             ->assertJsonPath('data.status', 'paid');
 
-        $paidRetry = $this->post('/api/admin/refunds/' . $refundId . '/paid', [
+        $paidRetry = $this->post('/api/admin/refunds/'.$refundId.'/paid', [
             'refund_reference' => 'RF-API-02',
         ]);
         $paidRetry->assertOk()
@@ -373,7 +373,7 @@ class ApiResponseContractTest extends TestCase
         Sanctum::actingAs($buyer);
 
         $response = $this->withHeader('Accept', 'application/json')
-            ->post('/api/consumer/orders/' . $orderId . '/p2p/upload-proof', [
+            ->post('/api/consumer/orders/'.$orderId.'/p2p/upload-proof', [
                 'proof' => UploadedFile::fake()->createWithContent('proof.jpg', 'dummy-proof'),
                 'paid_amount' => 120000,
             ]);
@@ -423,7 +423,7 @@ class ApiResponseContractTest extends TestCase
         Sanctum::actingAs($buyer);
 
         $response = $this->withHeader('Accept', 'application/json')
-            ->post('/api/consumer/orders/' . $orderId . '/p2p/upload-proof', [
+            ->post('/api/consumer/orders/'.$orderId.'/p2p/upload-proof', [
                 'payment_method' => 'gopay',
                 'proof' => UploadedFile::fake()->createWithContent('proof.jpg', 'dummy-proof'),
                 'paid_amount' => 95000,
@@ -519,7 +519,7 @@ class ApiResponseContractTest extends TestCase
 
         Sanctum::actingAs($otherUser);
 
-        $response = $this->postJson('/api/seller/orders/' . $orderId . '/mark-packed');
+        $response = $this->postJson('/api/seller/orders/'.$orderId.'/mark-packed');
 
         $response->assertStatus(403)
             ->assertJson([
@@ -544,7 +544,7 @@ class ApiResponseContractTest extends TestCase
             'updated_at' => now(),
         ]);
 
-        $response = $this->postJson('/api/admin/admin-orders/' . $orderId . '/set-status', [
+        $response = $this->postJson('/api/admin/admin-orders/'.$orderId.'/set-status', [
             'status' => 'approved',
         ]);
 
@@ -576,7 +576,7 @@ class ApiResponseContractTest extends TestCase
             'updated_at' => now(),
         ]);
 
-        $response = $this->postJson('/api/admin/admin-orders/' . $orderId . '/set-status', [
+        $response = $this->postJson('/api/admin/admin-orders/'.$orderId.'/set-status', [
             'status' => 'shipped',
         ]);
 
@@ -611,7 +611,7 @@ class ApiResponseContractTest extends TestCase
             'updated_at' => now(),
         ]);
 
-        $response = $this->postJson('/api/admin/admin-orders/' . $orderId . '/set-status', [
+        $response = $this->postJson('/api/admin/admin-orders/'.$orderId.'/set-status', [
             'status' => 'delivered',
         ]);
 
@@ -654,7 +654,7 @@ class ApiResponseContractTest extends TestCase
             'updated_at' => now(),
         ]);
 
-        $response = $this->postJson('/api/admin/admin-orders/' . $orderId . '/set-status', [
+        $response = $this->postJson('/api/admin/admin-orders/'.$orderId.'/set-status', [
             'status' => 'cancelled',
         ]);
 
@@ -698,7 +698,7 @@ class ApiResponseContractTest extends TestCase
             'updated_at' => now(),
         ]);
 
-        $response = $this->postJson('/api/admin/admin-orders/' . $orderId . '/set-payment-status', [
+        $response = $this->postJson('/api/admin/admin-orders/'.$orderId.'/set-payment-status', [
             'payment_status' => 'paid',
             'payment_note' => 'Valid, pembayaran diterima.',
         ]);
@@ -750,7 +750,7 @@ class ApiResponseContractTest extends TestCase
             'updated_at' => now(),
         ]);
 
-        $response = $this->postJson('/api/admin/admin-orders/' . $orderId . '/set-payment-status', [
+        $response = $this->postJson('/api/admin/admin-orders/'.$orderId.'/set-payment-status', [
             'payment_status' => 'paid',
             'payment_note' => 'Valid, pakai fallback total_amount.',
         ]);
@@ -808,7 +808,7 @@ class ApiResponseContractTest extends TestCase
             'updated_at' => now(),
         ]);
 
-        $response = $this->postJson('/api/admin/admin-orders/' . $orderId . '/set-payment-status', [
+        $response = $this->postJson('/api/admin/admin-orders/'.$orderId.'/set-payment-status', [
             'payment_status' => 'paid',
             'payment_note' => 'Valid, pembayaran diterima (demo mode off).',
         ]);
@@ -858,7 +858,7 @@ class ApiResponseContractTest extends TestCase
             'updated_at' => now(),
         ]);
 
-        $response = $this->postJson('/api/admin/admin-orders/' . $orderId . '/set-payment-status', [
+        $response = $this->postJson('/api/admin/admin-orders/'.$orderId.'/set-payment-status', [
             'payment_status' => 'rejected',
             'payment_note' => 'Nominal tidak sesuai tagihan.',
         ]);
@@ -908,7 +908,7 @@ class ApiResponseContractTest extends TestCase
             'updated_at' => now(),
         ]);
 
-        $response = $this->postJson('/api/admin/admin-orders/' . $orderId . '/set-payment-status', [
+        $response = $this->postJson('/api/admin/admin-orders/'.$orderId.'/set-payment-status', [
             'payment_status' => 'paid',
         ]);
 
@@ -981,7 +981,7 @@ class ApiResponseContractTest extends TestCase
             'updated_at' => now(),
         ]);
 
-        $response = $this->post('/api/mitra/procurement/orders/' . $orderId . '/cancel');
+        $response = $this->post('/api/mitra/procurement/orders/'.$orderId.'/cancel');
 
         $response->assertOk()
             ->assertJson([

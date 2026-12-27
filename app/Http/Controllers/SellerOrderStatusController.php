@@ -7,8 +7,8 @@ use App\Services\OrderShipmentService;
 use App\Support\OrderStatusHistoryLogger;
 use App\Support\OrderStatusTransition;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\ValidationException;
 
 class SellerOrderStatusController extends Controller
@@ -30,7 +30,9 @@ class SellerOrderStatusController extends Controller
         return DB::transaction(function () use ($request, $seller, $orderId) {
 
             $order = DB::table('orders')->where('id', $orderId)->lockForUpdate()->first();
-            if (!$order) throw ValidationException::withMessages(['order' => 'Order tidak ditemukan']);
+            if (! $order) {
+                throw ValidationException::withMessages(['order' => 'Order tidak ditemukan']);
+            }
 
             // seller hanya bisa ubah order miliknya
             Gate::forUser($seller)->authorize('order-belongs-to-seller', $order);
@@ -76,7 +78,9 @@ class SellerOrderStatusController extends Controller
         return DB::transaction(function () use ($request, $seller, $orderId) {
 
             $order = DB::table('orders')->where('id', $orderId)->lockForUpdate()->first();
-            if (!$order) throw ValidationException::withMessages(['order' => 'Order tidak ditemukan']);
+            if (! $order) {
+                throw ValidationException::withMessages(['order' => 'Order tidak ditemukan']);
+            }
 
             Gate::forUser($seller)->authorize('order-belongs-to-seller', $order);
             $this->assertSellerOrderSource($order);

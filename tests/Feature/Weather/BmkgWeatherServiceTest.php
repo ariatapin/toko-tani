@@ -84,4 +84,3 @@ class BmkgWeatherServiceTest extends TestCase
         $this->assertSame(27.1, data_get($result, 'items.0.t'));
     }
 }
-

@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use Carbon\Carbon;
 use App\Services\BuyerOrderCancellationService;
 use App\Services\OrderShipmentService;
 use App\Services\OrderTransferPaymentService;
@@ -10,6 +9,8 @@ use App\Services\SettlementService;
 use App\Services\UserRatingService;
 use App\Support\OrderStatusHistoryLogger;
 use App\Support\OrderStatusTransition;
+use Carbon\Carbon;
+use Illuminate\Database\Query\Expression;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -292,7 +293,7 @@ class BuyerOrderController extends Controller
     }
 
     /**
-     * @return array<int, string|\Illuminate\Database\Query\Expression>
+     * @return array<int, string|Expression>
      */
     private function ratingOrderSelectColumns(): array
     {
@@ -345,7 +346,7 @@ class BuyerOrderController extends Controller
             return '-';
         }
 
-        $secondsLeft = now()->diffInSeconds($deadlineAt, false);
+        $secondsLeft = (int) now()->diffInSeconds($deadlineAt, false);
         if ($secondsLeft <= 0) {
             return 'Waktu habis';
         }
@@ -356,12 +357,12 @@ class BuyerOrderController extends Controller
 
         $parts = [];
         if ($days > 0) {
-            $parts[] = $days . ' hari';
+            $parts[] = $days.' hari';
         }
         if ($hours > 0 || $days > 0) {
-            $parts[] = $hours . ' jam';
+            $parts[] = $hours.' jam';
         }
-        $parts[] = $minutes . ' menit';
+        $parts[] = $minutes.' menit';
 
         return implode(' ', $parts);
     }

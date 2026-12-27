@@ -13,8 +13,7 @@ class WeatherAggregatorService
     public function __construct(
         private readonly OpenWeatherClient $openWeatherClient,
         private readonly BmkgWeatherService $bmkgWeatherService
-    ) {
-    }
+    ) {}
 
     /**
      * Ambil current weather dengan fallback BMKG jika data OpenWeather invalid.

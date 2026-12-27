@@ -87,11 +87,11 @@ class RecommendationRulePageController extends Controller
             $roleTarget = strtolower(trim((string) $rule->role_target));
             $result = $service->syncForRoles([$roleTarget], (int) config('recommendation.sync.chunk', 200));
             $statusMessage = 'Rule rekomendasi berhasil diperbarui. '
-                . 'Sync berjalan. Processed: '
-                . number_format((int) ($result['processed'] ?? 0))
-                . ', Dispatched: '
-                . number_format((int) ($result['dispatched'] ?? 0))
-                . '.';
+                .'Sync berjalan. Processed: '
+                .number_format((int) ($result['processed'] ?? 0))
+                .', Dispatched: '
+                .number_format((int) ($result['dispatched'] ?? 0))
+                .'.';
         }
 
         return back()->with('status', $statusMessage);
@@ -124,10 +124,10 @@ class RecommendationRulePageController extends Controller
         return back()->with(
             'status',
             'Sinkronisasi rekomendasi selesai. Processed: '
-            . number_format((int) ($result['processed'] ?? 0))
-            . ', Dispatched: '
-            . number_format((int) ($result['dispatched'] ?? 0))
-            . '.'
+            .number_format((int) ($result['processed'] ?? 0))
+            .', Dispatched: '
+            .number_format((int) ($result['dispatched'] ?? 0))
+            .'.'
         );
     }
 
@@ -254,7 +254,7 @@ class RecommendationRulePageController extends Controller
             'allowed_weather_severities' => $this->normalizeSeveritySelections((array) $payload['allowed_weather_severities']),
             'lookback_days' => (int) $payload['lookback_days'],
             'min_distinct_buyers' => (int) $payload['min_distinct_buyers'],
-            'target_window_days' => $targetWindowStart . '-' . $targetWindowEnd,
+            'target_window_days' => $targetWindowStart.'-'.$targetWindowEnd,
             'target_window_start_day' => $targetWindowStart,
             'target_window_end_day' => $targetWindowEnd,
             'vegetative_temp_min' => (float) $payload['vegetative_temp_min'],
@@ -303,7 +303,7 @@ class RecommendationRulePageController extends Controller
             'lookback_days' => (int) $payload['lookback_days'],
             'min_paid_orders' => (int) $payload['min_paid_orders'],
             'min_total_qty' => (int) $payload['min_total_qty'],
-            'target_window_days' => $targetWindowStart . '-' . $targetWindowEnd,
+            'target_window_days' => $targetWindowStart.'-'.$targetWindowEnd,
             'target_window_start_day' => $targetWindowStart,
             'target_window_end_day' => $targetWindowEnd,
             'allowed_weather_severities' => $this->normalizeSeveritySelections((array) $payload['allowed_weather_severities']),
@@ -422,7 +422,7 @@ class RecommendationRulePageController extends Controller
                 return [
                     'start' => $start,
                     'end' => $end,
-                    'label' => $start . '-' . $end,
+                    'label' => $start.'-'.$end,
                 ];
             }
         }
@@ -433,21 +433,17 @@ class RecommendationRulePageController extends Controller
             return [
                 'start' => $single,
                 'end' => $single,
-                'label' => $single . '-' . $single,
+                'label' => $single.'-'.$single,
             ];
         }
 
         return [
             'start' => $fallbackStart,
             'end' => $fallbackEnd,
-            'label' => $fallbackStart . '-' . $fallbackEnd,
+            'label' => $fallbackStart.'-'.$fallbackEnd,
         ];
     }
 
-    /**
-     * @param  int|float  $min
-     * @param  int|float  $max
-     */
     private function assertOrderedBounds(int|float $min, int|float $max, string $field, string $message): void
     {
         if ($min <= $max) {

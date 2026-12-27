@@ -10,9 +10,9 @@ use App\Services\AffiliateReferralTrackingService;
 use App\Services\FeatureFlagService;
 use App\Support\AdminMarketplaceViewModelFactory;
 use App\Support\AdminSettingsViewModelFactory;
-use Illuminate\Support\Carbon;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
@@ -136,7 +136,7 @@ class MarketplacePageController extends Controller
                     'name' => (string) (($row->name ?? '') !== '' ? $row->name : '-'),
                     'email' => (string) (($row->email ?? '') !== '' ? $row->email : '-'),
                     'completed_orders' => (int) ($row->completed_orders ?? 0),
-                    'total_commission_label' => 'Rp' . number_format((float) ($row->total_commission ?? 0), 0, ',', '.'),
+                    'total_commission_label' => 'Rp'.number_format((float) ($row->total_commission ?? 0), 0, ',', '.'),
                 ];
             })
             ->values();

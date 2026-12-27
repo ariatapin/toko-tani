@@ -25,8 +25,7 @@ class RuleBasedRecommendationService
         private readonly RoleAccessService $roleAccess,
         private readonly WeatherService $weatherService,
         private readonly WeatherAlertEngine $weatherAlertEngine
-    ) {
-    }
+    ) {}
 
     /**
      * @return array<int, array<string, mixed>>
@@ -172,7 +171,7 @@ class RuleBasedRecommendationService
         }
 
         $purchasedAt = Carbon::parse((string) $recentPurchase->purchased_at);
-        $daysSincePurchase = $purchasedAt->startOfDay()->diffInDays(now()->startOfDay());
+        $daysSincePurchase = (int) $purchasedAt->startOfDay()->diffInDays(now()->startOfDay(), true);
         $triggerAnchor = $purchasedAt->copy()->startOfDay()->addDays($triggerDays);
         $triggerExpiry = $triggerAnchor->copy()->addDays($windowDays)->endOfDay();
 
@@ -236,7 +235,7 @@ class RuleBasedRecommendationService
             $locationLabel
         );
         if ($behaviorFragment !== '') {
-            $message .= ' ' . $behaviorFragment;
+            $message .= ' '.$behaviorFragment;
         }
 
         return [[
@@ -249,7 +248,7 @@ class RuleBasedRecommendationService
             'target_label' => $locationLabel,
             'triggered_at' => now(),
             'valid_until' => $triggerExpiry,
-            'action_url' => route('landing') . '#fitur-cuaca',
+            'action_url' => route('landing').'#fitur-cuaca',
             'action_label' => 'Lihat Cuaca & Lokasi',
             'context' => [
                 'order_id' => (int) $recentPurchase->order_id,
@@ -428,7 +427,7 @@ class RuleBasedRecommendationService
             $targetWindow
         );
         if ($behaviorFragment !== '') {
-            $message .= ' ' . $behaviorFragment;
+            $message .= ' '.$behaviorFragment;
         }
 
         return [[
@@ -441,7 +440,7 @@ class RuleBasedRecommendationService
             'target_label' => $locationLabel,
             'triggered_at' => now(),
             'valid_until' => now()->addDay(),
-            'action_url' => route('mitra.dashboard') . '#cuaca-lokasi-mitra',
+            'action_url' => route('mitra.dashboard').'#cuaca-lokasi-mitra',
             'action_label' => 'Buka Cuaca Lokasi Mitra',
             'context' => [
                 'city_id' => $cityId,
@@ -553,7 +552,7 @@ class RuleBasedRecommendationService
             $targetWindow
         );
         if ($behaviorFragment !== '') {
-            $message .= ' ' . $behaviorFragment;
+            $message .= ' '.$behaviorFragment;
         }
 
         return [[
@@ -566,7 +565,7 @@ class RuleBasedRecommendationService
             'target_label' => $locationLabel,
             'triggered_at' => now(),
             'valid_until' => now()->addDay(),
-            'action_url' => route('seller.dashboard') . '#seller-recommendation',
+            'action_url' => route('seller.dashboard').'#seller-recommendation',
             'action_label' => 'Buka Rekomendasi Penjual',
             'context' => [
                 'lookback_days' => $lookbackDays,
@@ -649,7 +648,7 @@ class RuleBasedRecommendationService
             ->where('type', BehaviorRecommendationNotification::class)
             ->where('notifiable_type', User::class)
             ->where('notifiable_id', (int) $user->id)
-            ->where('data', 'like', '%"dispatch_key":"' . $dispatchKey . '"%')
+            ->where('data', 'like', '%"dispatch_key":"'.$dispatchKey.'"%')
             ->exists();
 
         if ($alreadyExists) {
@@ -703,7 +702,7 @@ class RuleBasedRecommendationService
 
         $weatherMain = strtolower(trim((string) data_get($current, 'weather.0.main', '')));
         $weatherDesc = strtolower(trim((string) data_get($current, 'weather.0.description', '')));
-        $weatherText = trim($weatherMain . ' ' . $weatherDesc);
+        $weatherText = trim($weatherMain.' '.$weatherDesc);
 
         return [
             'location_label' => $locationLabel !== '' ? $locationLabel : 'Lokasi akun',
@@ -806,10 +805,10 @@ class RuleBasedRecommendationService
             default => 'recommendation.seller',
         };
 
-        $lookbackDefault = max(1, (int) config($configPath . '.behavior_lookback_days', max(14, $fallbackLookbackDays)));
-        $historyLimitDefault = max(20, (int) config($configPath . '.behavior_history_limit', 300));
-        $minSamplesDefault = max(1, (int) config($configPath . '.behavior_min_samples', 3));
-        $windowHoursDefault = max(1, (int) config($configPath . '.behavior_window_hours', 2));
+        $lookbackDefault = max(1, (int) config($configPath.'.behavior_lookback_days', max(14, $fallbackLookbackDays)));
+        $historyLimitDefault = max(20, (int) config($configPath.'.behavior_history_limit', 300));
+        $minSamplesDefault = max(1, (int) config($configPath.'.behavior_min_samples', 3));
+        $windowHoursDefault = max(1, (int) config($configPath.'.behavior_window_hours', 2));
 
         return [
             'lookback_days' => max(1, (int) ($settings['behavior_lookback_days'] ?? $lookbackDefault)),
@@ -896,7 +895,7 @@ class RuleBasedRecommendationService
         foreach ($normalized as $time) {
             $dayOfWeek = (int) $time->dayOfWeek;
             $hour = (int) $time->hour;
-            $key = $dayOfWeek . '-' . $hour;
+            $key = $dayOfWeek.'-'.$hour;
             if (! isset($buckets[$key])) {
                 $buckets[$key] = [
                     'day_of_week' => $dayOfWeek,
@@ -1016,12 +1015,13 @@ class RuleBasedRecommendationService
         $firstCondition = true;
         foreach ($keywords as $keyword) {
             if ($firstCondition) {
-                $query->whereRaw('LOWER(' . $column . ') LIKE ?', ['%' . strtolower($keyword) . '%']);
+                $query->whereRaw('LOWER('.$column.') LIKE ?', ['%'.strtolower($keyword).'%']);
                 $firstCondition = false;
+
                 continue;
             }
 
-            $query->orWhereRaw('LOWER(' . $column . ') LIKE ?', ['%' . strtolower($keyword) . '%']);
+            $query->orWhereRaw('LOWER('.$column.') LIKE ?', ['%'.strtolower($keyword).'%']);
         }
 
         if ($firstCondition) {
@@ -1029,10 +1029,6 @@ class RuleBasedRecommendationService
         }
     }
 
-    /**
-     * @param  mixed  $value
-     * @return Carbon|null
-     */
     private function castTimestamp(mixed $value): ?Carbon
     {
         if ($value instanceof Carbon) {
@@ -1055,7 +1051,6 @@ class RuleBasedRecommendationService
     }
 
     /**
-     * @param  mixed  $keywords
      * @return array<int, string>
      */
     private function normalizeKeywords(mixed $keywords): array
@@ -1092,6 +1087,7 @@ class RuleBasedRecommendationService
 
         if (! Schema::hasTable('recommendation_rules')) {
             $this->resolvedRuleCache[$role] = $default;
+
             return $default;
         }
 
@@ -1106,6 +1102,7 @@ class RuleBasedRecommendationService
 
         if (! $row) {
             $this->resolvedRuleCache[$role] = $default;
+
             return $default;
         }
 

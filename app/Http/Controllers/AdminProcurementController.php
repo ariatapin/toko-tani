@@ -25,9 +25,7 @@ class AdminProcurementController extends Controller
         private readonly ProcurementOrderStatusLogger $statusLogger,
         private readonly ProcurementOrderCancellationService $orderCancellationService,
         private readonly ProcurementStockReservationService $stockReservationService
-    )
-    {
-    }
+    ) {}
 
     private function responseForUi(Request $request, string $message, array $payload = [])
     {
@@ -75,11 +73,11 @@ class AdminProcurementController extends Controller
             if (! $this->statusTransition->canTransition($currentStatus, $targetStatus)) {
                 throw ValidationException::withMessages([
                     'status' => 'Transisi status tidak valid dari '
-                        . $currentStatus
-                        . ' ke '
-                        . $targetStatus
-                        . '. Status yang diizinkan: '
-                        . implode(', ', $this->statusTransition->allowedTargets($currentStatus)),
+                        .$currentStatus
+                        .' ke '
+                        .$targetStatus
+                        .'. Status yang diizinkan: '
+                        .implode(', ', $this->statusTransition->allowedTargets($currentStatus)),
                 ]);
             }
 
@@ -328,15 +326,15 @@ class AdminProcurementController extends Controller
         }
 
         $selectColumns = [
-                'admin_orders.id',
-                'admin_orders.mitra_id',
-                'admin_orders.total_amount',
-                'admin_orders.status',
-                'admin_orders.notes',
-                'admin_orders.created_at',
-                'admin_orders.updated_at',
-                'mitra.name as mitra_name',
-                'mitra.email as mitra_email'
+            'admin_orders.id',
+            'admin_orders.mitra_id',
+            'admin_orders.total_amount',
+            'admin_orders.status',
+            'admin_orders.notes',
+            'admin_orders.created_at',
+            'admin_orders.updated_at',
+            'mitra.name as mitra_name',
+            'mitra.email as mitra_email',
         ];
         if ($hasPaymentColumns) {
             $selectColumns = array_merge($selectColumns, [

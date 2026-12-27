@@ -93,7 +93,7 @@ class GoogleLoginTest extends TestCase
 
         Socialite::shouldReceive('driver')->with('google')->andReturn($provider);
 
-        $redirectTarget = '/produk/store/12?ref=12.' . str_repeat('c', 24);
+        $redirectTarget = '/produk/store/12?ref=12.'.str_repeat('c', 24);
         $response = $this->withSession([
             'auth.redirect_to' => $redirectTarget,
         ])->get(route('auth.google.callback'));

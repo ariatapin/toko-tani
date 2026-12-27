@@ -177,5 +177,3 @@
     @livewireScripts
 </body>
 </html>
-
-

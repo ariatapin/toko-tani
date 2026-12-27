@@ -433,8 +433,7 @@ class NotificationCenterTest extends TestCase
         array $payload,
         $readAt = null,
         string $type = MitraApplicationStatusNotification::class
-    ): string
-    {
+    ): string {
         $notificationId = (string) Str::uuid();
 
         DB::table('notifications')->insert([

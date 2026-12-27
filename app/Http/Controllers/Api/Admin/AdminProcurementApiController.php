@@ -24,9 +24,7 @@ class AdminProcurementApiController extends Controller
         private readonly ProcurementOrderStatusLogger $statusLogger,
         private readonly ProcurementOrderCancellationService $orderCancellationService,
         private readonly ProcurementStockReservationService $stockReservationService
-    )
-    {
-    }
+    ) {}
 
     public function products()
     {
@@ -44,6 +42,7 @@ class AdminProcurementApiController extends Controller
         }
 
         $rows = $query->get($columns);
+
         return $this->apiSuccess($rows, 'Data produk pengadaan berhasil diambil.');
     }
 
@@ -135,11 +134,11 @@ class AdminProcurementApiController extends Controller
             if (! $this->statusTransition->canTransition($currentStatus, $targetStatus)) {
                 throw ValidationException::withMessages([
                     'status' => 'Transisi status tidak valid dari '
-                        . $currentStatus
-                        . ' ke '
-                        . $targetStatus
-                        . '. Status yang diizinkan: '
-                        . implode(', ', $this->statusTransition->allowedTargets($currentStatus)),
+                        .$currentStatus
+                        .' ke '
+                        .$targetStatus
+                        .'. Status yang diizinkan: '
+                        .implode(', ', $this->statusTransition->allowedTargets($currentStatus)),
                 ]);
             }
 

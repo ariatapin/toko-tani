@@ -254,7 +254,7 @@ class RoleAutomationCycleCommandTest extends TestCase
             DB::table('withdraw_bank_accounts')->insert([
                 'user_id' => (int) $actor->id,
                 'bank_name' => 'Bank Simulasi',
-                'account_number' => '8800' . ($index + 1) . '123456',
+                'account_number' => '8800'.($index + 1).'123456',
                 'account_holder' => $actor->name,
                 'created_at' => now(),
                 'updated_at' => now(),

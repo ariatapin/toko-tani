@@ -9,7 +9,7 @@ class AdminDashboardViewModelFactoryTest extends TestCase
 {
     public function test_order_aktif_card_uses_active_mitra_orders_metric(): void
     {
-        $factory = new AdminDashboardViewModelFactory();
+        $factory = new AdminDashboardViewModelFactory;
 
         $viewModel = $factory->make([
             'pending_affiliate_applications' => 0,
@@ -33,4 +33,3 @@ class AdminDashboardViewModelFactoryTest extends TestCase
         $this->assertSame(99, (int) ($viewModel['totalActiveOrders'] ?? 0));
     }
 }
-

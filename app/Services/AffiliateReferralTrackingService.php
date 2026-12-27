@@ -10,10 +10,13 @@ use Illuminate\Support\Facades\Schema;
 class AffiliateReferralTrackingService
 {
     private const EVENT_CLICK = 'click';
+
     private const EVENT_ADD_TO_CART = 'add_to_cart';
+
     private const EVENT_CHECKOUT_CREATED = 'checkout_created';
 
     private const CLICK_DEDUP_SECONDS = 300;
+
     private const SESSION_CLICK_KEY_PREFIX = 'marketplace.affiliate_click_seen.';
 
     /**
@@ -31,7 +34,7 @@ class AffiliateReferralTrackingService
         }
 
         $session = $request->session();
-        $sessionKey = self::SESSION_CLICK_KEY_PREFIX . $affiliateUserId;
+        $sessionKey = self::SESSION_CLICK_KEY_PREFIX.$affiliateUserId;
         $lastSeen = (int) $session->get($sessionKey, 0);
         $nowTs = now()->timestamp;
 
@@ -274,4 +277,3 @@ class AffiliateReferralTrackingService
         return Schema::hasTable('affiliate_referral_events');
     }
 }
-

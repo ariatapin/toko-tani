@@ -25,6 +25,7 @@ class MitraApplicationController extends Controller
 
         if (! $this->featureFlags->isEnabled('accept_mitra', false)) {
             $this->auditBannerEntry($request, $user->id, 'blocked', 'feature_flag_closed');
+
             return redirect()
                 ->route('landing')
                 ->with('error', 'Pengajuan mitra B2B belum dibuka oleh admin.');
@@ -167,7 +168,7 @@ class MitraApplicationController extends Controller
                 status: 'pending',
                 title: 'Pengajuan Mitra Sedang Direview',
                 message: 'Pengajuan mitra B2B Anda berhasil dikirim dan sedang dalam proses review admin.',
-                actionUrl: route('program.mitra.form') . '#mitra-notifications',
+                actionUrl: route('program.mitra.form').'#mitra-notifications',
                 actionLabel: 'Lihat Status Pengajuan'
             ));
         }
@@ -244,11 +245,11 @@ class MitraApplicationController extends Controller
         ];
 
         foreach ($requiredDocuments as $column => $meta) {
-            $hasExisting = !empty((string) ($existing?->{$column} ?? ''));
+            $hasExisting = ! empty((string) ($existing?->{$column} ?? ''));
             $hasNewFile = $request->hasFile($meta['field']);
             if (! $hasExisting && ! $hasNewFile) {
                 throw ValidationException::withMessages([
-                    $meta['field'] => $meta['label'] . ' wajib diunggah sebelum submit.',
+                    $meta['field'] => $meta['label'].' wajib diunggah sebelum submit.',
                 ]);
             }
         }
@@ -270,7 +271,7 @@ class MitraApplicationController extends Controller
         foreach ($map as $inputName => $column) {
             $payload[$column] = $existing?->{$column} ?? null;
             if ($request->hasFile($inputName)) {
-                $path = $request->file($inputName)->store('mitra-applications/' . $userId, 'public');
+                $path = $request->file($inputName)->store('mitra-applications/'.$userId, 'public');
                 $payload[$column] = $path;
             }
         }

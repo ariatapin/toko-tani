@@ -27,7 +27,7 @@ final class AdminReportsViewModelFactory
                 'reporter_email_label' => (string) (($row->reporter_email ?? '') !== '' ? $row->reporter_email : '-'),
                 'category_label' => strtoupper((string) (($row->category ?? '') !== '' ? $row->category : 'other')),
                 'status_label' => strtoupper((string) ($row->status ?? '-')),
-                'order_id_label' => '#' . (string) (($row->order_id ?? '') !== '' ? $row->order_id : '-'),
+                'order_id_label' => '#'.(string) (($row->order_id ?? '') !== '' ? $row->order_id : '-'),
             ];
         });
 
@@ -58,8 +58,8 @@ final class AdminReportsViewModelFactory
             'reporter_id_label' => (string) (($report->reporter_id ?? '') !== '' ? $report->reporter_id : '-'),
             'reporter_photo_url' => $reporterPhoto !== ''
                 ? $reporterPhoto
-                : 'https://ui-avatars.com/api/?name=' . urlencode($reporterName) . '&background=0f172a&color=ffffff',
-            'order_id_label' => '#' . (string) (($report->order_id ?? '') !== '' ? $report->order_id : '-'),
+                : 'https://ui-avatars.com/api/?name='.urlencode($reporterName).'&background=0f172a&color=ffffff',
+            'order_id_label' => '#'.(string) (($report->order_id ?? '') !== '' ? $report->order_id : '-'),
             'created_at_label' => $this->dateTimeLabel($report->created_at ?? null),
             'handler_name_label' => (string) (($report->handler_name ?? '') !== '' ? $report->handler_name : '-'),
             'description_label' => (string) (($report->description ?? '') !== '' ? $report->description : 'Tidak ada deskripsi.'),
@@ -83,7 +83,7 @@ final class AdminReportsViewModelFactory
                 'reported_user_name_label' => (string) (($row->reported_user_name ?? '') !== '' ? $row->reported_user_name : '-'),
                 'category_label' => strtoupper((string) (($row->category ?? '') !== '' ? $row->category : 'other')),
                 'status_label' => strtoupper((string) ($row->status ?? '-')),
-                'product_id_label' => '#' . (string) (($row->product_id ?? '') !== '' ? $row->product_id : '-'),
+                'product_id_label' => '#'.(string) (($row->product_id ?? '') !== '' ? $row->product_id : '-'),
                 'product_name_label' => (string) (($row->product_name ?? '') !== '' ? $row->product_name : '-'),
                 'product_type_label' => $productTypeLabel,
             ];
@@ -99,7 +99,7 @@ final class AdminReportsViewModelFactory
         return (object) [
             'id' => (int) ($report->id ?? 0),
             'product_type_label' => $productType === 'farmer' ? 'PRODUK PETANI' : 'PRODUK MITRA',
-            'product_id_label' => '#' . (string) (($report->product_id ?? '') !== '' ? $report->product_id : '-'),
+            'product_id_label' => '#'.(string) (($report->product_id ?? '') !== '' ? $report->product_id : '-'),
             'product_name_label' => (string) (($report->product_name ?? '') !== '' ? $report->product_name : '-'),
             'category_label' => strtoupper((string) (($report->category ?? '') !== '' ? $report->category : 'other')),
             'status_label' => strtoupper((string) ($report->status ?? '-')),
@@ -108,7 +108,7 @@ final class AdminReportsViewModelFactory
             'reporter_id_label' => (string) (($report->reporter_id ?? '') !== '' ? $report->reporter_id : '-'),
             'reporter_photo_url' => $reporterPhoto !== ''
                 ? $reporterPhoto
-                : 'https://ui-avatars.com/api/?name=' . urlencode($reporterName) . '&background=0f172a&color=ffffff',
+                : 'https://ui-avatars.com/api/?name='.urlencode($reporterName).'&background=0f172a&color=ffffff',
             'reported_user_name_label' => (string) (($report->reported_user_name ?? '') !== '' ? $report->reported_user_name : '-'),
             'reported_user_email_label' => (string) (($report->reported_user_email ?? '') !== '' ? $report->reported_user_email : '-'),
             'created_at_label' => $this->dateTimeLabel($report->created_at ?? null),

@@ -288,4 +288,3 @@
     @livewireScripts
 </body>
 </html>
-

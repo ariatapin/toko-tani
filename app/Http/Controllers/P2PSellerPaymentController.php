@@ -28,7 +28,7 @@ class P2PSellerPaymentController extends Controller
         return DB::transaction(function () use ($seller, $orderId) {
 
             $order = DB::table('orders')->where('id', $orderId)->lockForUpdate()->first();
-            if (!$order) {
+            if (! $order) {
                 throw ValidationException::withMessages(['order' => 'Order tidak ditemukan']);
             }
 

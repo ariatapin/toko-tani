@@ -3,23 +3,23 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
-use App\Support\AdminWeatherNoticeNotification;
-use App\Support\BehaviorRecommendationNotification;
-use App\Support\NotificationVisibility;
-use App\Support\PaymentOrderStatusNotification;
 use App\Services\AffiliateLockPolicyService;
 use App\Services\AffiliateReferralService;
 use App\Services\AffiliateReferralTrackingService;
 use App\Services\Location\LocationResolver;
 use App\Services\Recommendation\RuleBasedRecommendationService;
 use App\Services\UserRatingService;
-use App\Services\WithdrawPolicyService;
 use App\Services\WalletService;
 use App\Services\Weather\WeatherAlertEngine;
 use App\Services\Weather\WeatherService;
+use App\Services\WithdrawPolicyService;
+use App\Support\AdminWeatherNoticeNotification;
+use App\Support\BehaviorRecommendationNotification;
+use App\Support\NotificationVisibility;
+use App\Support\PaymentOrderStatusNotification;
 use Carbon\Carbon;
-use Illuminate\Http\Request;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
@@ -469,7 +469,7 @@ class ConsumerModeDashboardController extends Controller
 
                 return (object) [
                     'id' => $productId,
-                    'name' => (string) (($row->name ?? '') !== '' ? $row->name : ('Produk #' . $productId)),
+                    'name' => (string) (($row->name ?? '') !== '' ? $row->name : ('Produk #'.$productId)),
                     'price' => (float) ($row->price ?? 0),
                     'stock_qty' => (int) ($row->stock_qty ?? 0),
                     'unit' => (string) ($row->unit ?? ''),
@@ -542,7 +542,7 @@ class ConsumerModeDashboardController extends Controller
                 ])
                 ->map(function ($row) {
                     $expiry = Carbon::parse((string) $row->expiry_date);
-                    $productName = (string) (($row->product_name ?? '') !== '' ? $row->product_name : ('Produk #' . (int) ($row->product_id ?? 0)));
+                    $productName = (string) (($row->product_name ?? '') !== '' ? $row->product_name : ('Produk #'.(int) ($row->product_id ?? 0)));
                     $mitraName = (string) (($row->mitra_name ?? '') !== '' ? $row->mitra_name : 'Mitra');
 
                     return (object) [
@@ -552,7 +552,7 @@ class ConsumerModeDashboardController extends Controller
                         'mitra_name' => $mitraName,
                         'start_date' => Carbon::parse((string) $row->start_date)->toDateString(),
                         'expiry_date' => $expiry->toDateString(),
-                        'days_left' => max(0, now()->startOfDay()->diffInDays($expiry->startOfDay(), false)),
+                        'days_left' => max(0, (int) now()->startOfDay()->diffInDays($expiry->startOfDay(), false)),
                         'lock_message' => "Anda sedang memasarkan produk {$productName} dari Toko {$mitraName}. Anda bisa memasarkan produk ini kembali pada {$expiry->translatedFormat('d M Y')}.",
                     ];
                 })
@@ -767,7 +767,7 @@ class ConsumerModeDashboardController extends Controller
 
                 return (object) [
                     'product_id' => (int) ($row->product_id ?? 0),
-                    'product_name' => (string) (($row->product_name ?? '') !== '' ? $row->product_name : ('Produk #' . (int) ($row->product_id ?? 0))),
+                    'product_name' => (string) (($row->product_name ?? '') !== '' ? $row->product_name : ('Produk #'.(int) ($row->product_id ?? 0))),
                     'total_qty' => $qty,
                     'total_orders' => (int) ($row->total_orders ?? 0),
                     'total_commission' => (float) ($row->total_commission ?? 0),
@@ -827,6 +827,7 @@ class ConsumerModeDashboardController extends Controller
                     'expiry_date' => now()->addDays($lockDays)->toDateString(),
                     'updated_at' => now(),
                 ]);
+
             return;
         }
 
@@ -888,13 +889,14 @@ class ConsumerModeDashboardController extends Controller
             ])
             ->map(function ($row) {
                 $expiry = Carbon::parse((string) $row->expiry_date);
+
                 return (object) [
                     'product_id' => (int) ($row->product_id ?? 0),
-                    'product_name' => (string) (($row->product_name ?? '') !== '' ? $row->product_name : ('Produk #' . (int) ($row->product_id ?? 0))),
+                    'product_name' => (string) (($row->product_name ?? '') !== '' ? $row->product_name : ('Produk #'.(int) ($row->product_id ?? 0))),
                     'mitra_name' => (string) (($row->mitra_name ?? '') !== '' ? $row->mitra_name : 'Mitra'),
                     'start_date' => Carbon::parse((string) $row->start_date)->toDateString(),
                     'expiry_date' => $expiry->toDateString(),
-                    'days_left' => max(0, now()->startOfDay()->diffInDays($expiry->startOfDay(), false)),
+                    'days_left' => max(0, (int) now()->startOfDay()->diffInDays($expiry->startOfDay(), false)),
                 ];
             })
             ->values();
@@ -959,9 +961,9 @@ class ConsumerModeDashboardController extends Controller
                 }
             }
 
-            $summary['temperature_label'] = is_numeric($temperature) ? number_format((float) $temperature, 1, ',', '.') . ' C' : '-';
-            $summary['humidity_label'] = is_numeric($humidity) ? number_format((float) $humidity, 0, ',', '.') . ' %' : '-';
-            $summary['wind_label'] = is_numeric($wind) ? number_format((float) $wind, 1, ',', '.') . ' m/s' : '-';
+            $summary['temperature_label'] = is_numeric($temperature) ? number_format((float) $temperature, 1, ',', '.').' C' : '-';
+            $summary['humidity_label'] = is_numeric($humidity) ? number_format((float) $humidity, 0, ',', '.').' %' : '-';
+            $summary['wind_label'] = is_numeric($wind) ? number_format((float) $wind, 1, ',', '.').' m/s' : '-';
             $summary['severity_label'] = $severityLabel;
             $summary['severity_badge_class'] = $severityBadgeClass;
             $summary['message'] = (string) ($alert['message'] ?? $summary['message']);
@@ -1354,9 +1356,9 @@ class ConsumerModeDashboardController extends Controller
         }
 
         $path = (string) ($parsedTarget['path'] ?? '/');
-        $query = isset($parsedTarget['query']) ? ('?' . $parsedTarget['query']) : '';
-        $fragment = isset($parsedTarget['fragment']) ? ('#' . $parsedTarget['fragment']) : '';
+        $query = isset($parsedTarget['query']) ? ('?'.$parsedTarget['query']) : '';
+        $fragment = isset($parsedTarget['fragment']) ? ('#'.$parsedTarget['fragment']) : '';
 
-        return $path . $query . $fragment;
+        return $path.$query.$fragment;
     }
 }

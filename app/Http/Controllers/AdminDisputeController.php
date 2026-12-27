@@ -74,4 +74,3 @@ class AdminDisputeController extends Controller
         return back()->with('status', $message);
     }
 }
-

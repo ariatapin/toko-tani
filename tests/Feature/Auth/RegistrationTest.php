@@ -67,7 +67,7 @@ class RegistrationTest extends TestCase
             'created_at' => now(),
             'updated_at' => now(),
         ]);
-        $redirectTarget = '/produk/store/11?ref=11.' . str_repeat('b', 24);
+        $redirectTarget = '/produk/store/11?ref=11.'.str_repeat('b', 24);
 
         $response = $this->post('/register', [
             'name' => 'Redirect User',

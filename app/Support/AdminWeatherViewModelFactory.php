@@ -86,7 +86,7 @@ final class AdminWeatherViewModelFactory
         $snapshotRows = $latestSnapshots->map(function ($snapshot): array {
             return [
                 'kind' => strtoupper((string) ($snapshot->kind ?? '-')),
-                'location_label' => strtoupper((string) ($snapshot->location_type ?? '-')) . ' #' . (string) ($snapshot->location_id ?? '-'),
+                'location_label' => strtoupper((string) ($snapshot->location_type ?? '-')).' #'.(string) ($snapshot->location_id ?? '-'),
                 'fetched_at_label' => $this->dateTimeLabel($snapshot->fetched_at ?? null),
                 'valid_until_label' => $this->dateTimeLabel($snapshot->valid_until ?? null),
             ];
@@ -169,19 +169,19 @@ final class AdminWeatherViewModelFactory
             return '-';
         }
 
-        return $value . $suffix;
+        return $value.$suffix;
     }
 
     private function noticeTargetLabel(object $notice): string
     {
         if (! empty($notice->city_id)) {
-            $cityLabel = trim(((string) ($notice->city_type ?? '')) . ' ' . ((string) ($notice->city_name ?? 'Kota')));
+            $cityLabel = trim(((string) ($notice->city_type ?? '')).' '.((string) ($notice->city_name ?? 'Kota')));
 
             return $cityLabel !== '' ? $cityLabel : 'Kota';
         }
 
         if (! empty($notice->province_id)) {
-            return 'Provinsi ' . ((string) ($notice->province_name ?? '-'));
+            return 'Provinsi '.((string) ($notice->province_name ?? '-'));
         }
 
         return 'Semua Lokasi';

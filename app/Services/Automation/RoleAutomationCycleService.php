@@ -2,8 +2,8 @@
 
 namespace App\Services\Automation;
 
-use App\Http\Controllers\AdminWithdrawController;
 use App\Http\Controllers\AdminProcurementController;
+use App\Http\Controllers\AdminWithdrawController;
 use App\Http\Controllers\Mitra\StoreProductController;
 use App\Http\Controllers\MitraProcurementController;
 use App\Http\Controllers\P2PSellerPaymentController;
@@ -21,9 +21,9 @@ use App\Services\OrderShipmentService;
 use App\Services\PaymentMethodService;
 use App\Services\Recommendation\RuleBasedRecommendationService;
 use App\Services\SettlementService;
-use App\Services\WithdrawBankAccountService;
 use App\Services\Weather\WeatherAlertEngine;
 use App\Services\Weather\WeatherService;
+use App\Services\WithdrawBankAccountService;
 use App\Support\AdminWeatherNoticeNotification;
 use App\Support\BehaviorRecommendationNotification;
 use App\Support\OrderStatusHistoryLogger;
@@ -45,21 +45,37 @@ use Illuminate\Validation\ValidationException;
 class RoleAutomationCycleService
 {
     private const MAX_MITRA_PRODUCT_ACTIVATION = 4;
+
     private const MAX_SELLER_PRODUCT_FIX = 10;
+
     private const MAX_CONSUMER_CHECKOUT = 8;
+
     private const MAX_MITRA_ORDER_ACTION = 10;
+
     private const MAX_SELLER_ORDER_ACTION = 10;
+
     private const MAX_MITRA_PROCUREMENT_CREATE = 4;
+
     private const MAX_ADMIN_PROCUREMENT_ACTION = 16;
+
     private const MAX_ADMIN_WEATHER_NOTICE_ACTION = 8;
+
     private const MAX_MITRA_WITHDRAW_REQUEST = 6;
+
     private const MAX_SELLER_WITHDRAW_REQUEST = 6;
+
     private const MAX_AFFILIATE_WITHDRAW_REQUEST = 6;
+
     private const MAX_ADMIN_WITHDRAW_ACTION = 18;
+
     private const MAX_MITRA_PROCUREMENT_CONFIRM = 10;
+
     private const MAX_CONSUMER_CONFIRM = 16;
+
     private const MIN_MITRA_GALLERY = 3;
+
     private const MAX_MITRA_GALLERY = 5;
+
     private const AUTO_WEATHER_NOTICE_PREFIX = '[AUTO][ADMIN][WEATHER]';
 
     private string $cycleKey = '';
@@ -92,8 +108,7 @@ class RoleAutomationCycleService
         private readonly OrderStatusHistoryLogger $orderStatusHistoryLogger,
         private readonly OrderShipmentService $orderShipmentService,
         private readonly SettlementService $settlementService
-    ) {
-    }
+    ) {}
 
     public function run(bool $force = false): array
     {
@@ -104,6 +119,7 @@ class RoleAutomationCycleService
             $summary['skipped'] = true;
             $summary['reason'] = 'Feature flag automation_role_cycle nonaktif.';
             $summary['finished_at'] = now()->toDateTimeString();
+
             return $summary;
         }
 
@@ -183,6 +199,7 @@ class RoleAutomationCycleService
                     $additional = $this->pickRandomImages($imagePool, $need, $currentGallery);
                     if (count($additional) < $need) {
                         $this->appendError($bucket, "Produk #{$product->id}: gambar unik tidak cukup.");
+
                         continue;
                     }
                     $this->appendStoreGallery((int) $product->id, $additional);
@@ -212,9 +229,9 @@ class RoleAutomationCycleService
 
                 $bucket['activated_products'] = (int) ($bucket['activated_products'] ?? 0) + 1;
             } catch (ValidationException $e) {
-                $this->appendError($bucket, "Produk #{$product->id}: " . $e->getMessage());
+                $this->appendError($bucket, "Produk #{$product->id}: ".$e->getMessage());
             } catch (\Throwable $e) {
-                $this->appendError($bucket, "Produk #{$product->id}: " . $e->getMessage());
+                $this->appendError($bucket, "Produk #{$product->id}: ".$e->getMessage());
             }
         }
     }
@@ -324,9 +341,9 @@ class RoleAutomationCycleService
                 );
                 $bucket['created_orders'] = (int) ($bucket['created_orders'] ?? 0) + count($orderIds);
             } catch (ValidationException $e) {
-                $this->appendError($bucket, "Consumer #{$consumer->id}: " . $e->getMessage());
+                $this->appendError($bucket, "Consumer #{$consumer->id}: ".$e->getMessage());
             } catch (\Throwable $e) {
-                $this->appendError($bucket, "Consumer #{$consumer->id}: " . $e->getMessage());
+                $this->appendError($bucket, "Consumer #{$consumer->id}: ".$e->getMessage());
             }
         }
     }
@@ -366,11 +383,13 @@ class RoleAutomationCycleService
                 if ($status === 'pending_payment' && in_array($paymentStatus, ['pending_verification', 'unpaid'], true) && $paymentMethod === 'bank_transfer' && trim((string) $order->payment_proof_url) !== '') {
                     $this->mitraOrderWorkflow->markPaid($mitra, (int) $order->id);
                     $bucket['order_actions'] = (int) ($bucket['order_actions'] ?? 0) + 1;
+
                     continue;
                 }
                 if ($status === 'paid' && $paymentStatus === 'paid') {
                     $this->mitraOrderWorkflow->markPacked($mitra, (int) $order->id);
                     $bucket['order_actions'] = (int) ($bucket['order_actions'] ?? 0) + 1;
+
                     continue;
                 }
                 if ($status === 'packed' && $paymentStatus === 'paid') {
@@ -378,7 +397,7 @@ class RoleAutomationCycleService
                     $bucket['order_actions'] = (int) ($bucket['order_actions'] ?? 0) + 1;
                 }
             } catch (\Throwable $e) {
-                $this->appendError($bucket, "Order Mitra #{$order->id}: " . $e->getMessage());
+                $this->appendError($bucket, "Order Mitra #{$order->id}: ".$e->getMessage());
             }
         }
     }
@@ -419,18 +438,21 @@ class RoleAutomationCycleService
                     $request = $this->makeRequest($seller, []);
                     $this->runAs($seller, fn () => app(P2PSellerPaymentController::class)->verifyPayment($request, (int) $order->id));
                     $bucket['order_actions'] = (int) ($bucket['order_actions'] ?? 0) + 1;
+
                     continue;
                 }
                 if ($status === 'pending_payment' && $paymentStatus === 'unpaid' && in_array($paymentMethod, ['cash', 'cod'], true)) {
                     $request = $this->makeRequest($seller, []);
                     $this->runAs($seller, fn () => app(P2PSellerPaymentController::class)->confirmCash($request, (int) $order->id));
                     $bucket['order_actions'] = (int) ($bucket['order_actions'] ?? 0) + 1;
+
                     continue;
                 }
                 if ($status === 'paid' && $paymentStatus === 'paid') {
                     $request = $this->makeRequest($seller, []);
                     $this->runAs($seller, fn () => app(SellerOrderStatusController::class)->markPacked($request, (int) $order->id));
                     $bucket['order_actions'] = (int) ($bucket['order_actions'] ?? 0) + 1;
+
                     continue;
                 }
                 if ($status === 'packed' && $paymentStatus === 'paid') {
@@ -439,7 +461,7 @@ class RoleAutomationCycleService
                     $bucket['order_actions'] = (int) ($bucket['order_actions'] ?? 0) + 1;
                 }
             } catch (\Throwable $e) {
-                $this->appendError($bucket, "Order Seller #{$order->id}: " . $e->getMessage());
+                $this->appendError($bucket, "Order Seller #{$order->id}: ".$e->getMessage());
             }
         }
     }
@@ -540,7 +562,7 @@ class RoleAutomationCycleService
                     $bucket['paid_procurements'] = (int) ($bucket['paid_procurements'] ?? 0) + 1;
                 }
             } catch (\Throwable $e) {
-                $this->appendError($bucket, "Procurement Mitra #{$mitra->id}: " . $e->getMessage());
+                $this->appendError($bucket, "Procurement Mitra #{$mitra->id}: ".$e->getMessage());
             }
         }
     }
@@ -576,7 +598,7 @@ class RoleAutomationCycleService
                     $this->runAs($admin, fn () => app(AdminProcurementController::class)->setPaymentStatus($request, (int) $id));
                     $bucket['procurement_actions'] = (int) ($bucket['procurement_actions'] ?? 0) + 1;
                 } catch (\Throwable $e) {
-                    $this->appendError($bucket, "Admin verify #{$id}: " . $e->getMessage());
+                    $this->appendError($bucket, "Admin verify #{$id}: ".$e->getMessage());
                 }
             }
         }
@@ -606,7 +628,7 @@ class RoleAutomationCycleService
                     $this->runAs($admin, fn () => app(AdminProcurementController::class)->setOrderStatus($request, (int) $id));
                     $bucket['procurement_actions'] = (int) ($bucket['procurement_actions'] ?? 0) + 1;
                 } catch (\Throwable $e) {
-                    $this->appendError($bucket, "Admin status #{$id}: " . $e->getMessage());
+                    $this->appendError($bucket, "Admin status #{$id}: ".$e->getMessage());
                 }
             }
         }
@@ -646,7 +668,7 @@ class RoleAutomationCycleService
             })
             ->where(function ($query) {
                 $query->whereNull('title')
-                    ->orWhereRaw('UPPER(title) NOT LIKE ?', [self::AUTO_WEATHER_NOTICE_PREFIX . '%']);
+                    ->orWhereRaw('UPPER(title) NOT LIKE ?', [self::AUTO_WEATHER_NOTICE_PREFIX.'%']);
             })
             ->orderByDesc('updated_at')
             ->limit(self::MAX_ADMIN_WEATHER_NOTICE_ACTION)
@@ -754,8 +776,8 @@ class RoleAutomationCycleService
         }
 
         $title = $severity === 'red'
-            ? self::AUTO_WEATHER_NOTICE_PREFIX . ' SIAGA TINGGI'
-            : self::AUTO_WEATHER_NOTICE_PREFIX . ' WASPADA';
+            ? self::AUTO_WEATHER_NOTICE_PREFIX.' SIAGA TINGGI'
+            : self::AUTO_WEATHER_NOTICE_PREFIX.' WASPADA';
 
         $message = trim((string) ($signal['message'] ?? ''));
         if ($message === '') {
@@ -901,7 +923,7 @@ class RoleAutomationCycleService
                 ->where('type', AdminWeatherNoticeNotification::class)
                 ->where('notifiable_type', User::class)
                 ->whereIn('notifiable_id', $userIds)
-                ->where('data', 'like', '%"dispatch_key":"' . $dispatchKey . '"%')
+                ->where('data', 'like', '%"dispatch_key":"'.$dispatchKey.'"%')
                 ->pluck('notifiable_id')
                 ->map(fn ($id) => (int) $id)
                 ->flip();
@@ -994,10 +1016,10 @@ class RoleAutomationCycleService
                 ]);
 
             if ($city) {
-                $cityLabel = trim(((string) ($city->city_type ?? '')) . ' ' . ((string) ($city->city_name ?? '')));
+                $cityLabel = trim(((string) ($city->city_type ?? '')).' '.((string) ($city->city_name ?? '')));
                 $provinceLabel = trim((string) ($city->province_name ?? ''));
                 if ($cityLabel !== '' && $provinceLabel !== '') {
-                    return $cityLabel . ', ' . $provinceLabel;
+                    return $cityLabel.', '.$provinceLabel;
                 }
                 if ($cityLabel !== '') {
                     return $cityLabel;
@@ -1010,7 +1032,7 @@ class RoleAutomationCycleService
                 ->where('id', $provinceId)
                 ->value('name');
             if (filled($provinceName)) {
-                return 'Provinsi ' . $provinceName;
+                return 'Provinsi '.$provinceName;
             }
         }
 
@@ -1020,7 +1042,7 @@ class RoleAutomationCycleService
     private function landingWeatherActionUrl(): string
     {
         try {
-            return route('landing') . '#fitur-cuaca';
+            return route('landing').'#fitur-cuaca';
         } catch (\Throwable) {
             return '/';
         }
@@ -1066,7 +1088,7 @@ class RoleAutomationCycleService
                 $this->runAs($mitra, fn () => app(MitraProcurementController::class)->confirmReceived($request, (int) $order->id));
                 $bucket['confirmed_procurements'] = (int) ($bucket['confirmed_procurements'] ?? 0) + 1;
             } catch (\Throwable $e) {
-                $this->appendError($bucket, "Mitra confirm #{$order->id}: " . $e->getMessage());
+                $this->appendError($bucket, "Mitra confirm #{$order->id}: ".$e->getMessage());
             }
         }
     }
@@ -1100,7 +1122,7 @@ class RoleAutomationCycleService
                 $this->confirmOrderAsBuyer($buyer, (int) $order->id);
                 $bucket['confirmed_orders'] = (int) ($bucket['confirmed_orders'] ?? 0) + 1;
             } catch (\Throwable $e) {
-                $this->appendError($bucket, "Consumer confirm #{$order->id}: " . $e->getMessage());
+                $this->appendError($bucket, "Consumer confirm #{$order->id}: ".$e->getMessage());
             }
         }
     }
@@ -1211,15 +1233,16 @@ class RoleAutomationCycleService
                 $data = $this->extractData($response);
                 if ((bool) ($data['idempotency_hit'] ?? false)) {
                     $bucket['withdraw_idempotency_hits'] = (int) ($bucket['withdraw_idempotency_hits'] ?? 0) + 1;
+
                     continue;
                 }
                 if ((int) ($data['withdraw_request_id'] ?? 0) > 0) {
                     $bucket[$counterKey] = (int) ($bucket[$counterKey] ?? 0) + 1;
                 }
             } catch (ValidationException $e) {
-                $this->appendError($bucket, strtoupper($scope) . " withdraw #{$userId}: " . $e->getMessage());
+                $this->appendError($bucket, strtoupper($scope)." withdraw #{$userId}: ".$e->getMessage());
             } catch (\Throwable $e) {
-                $this->appendError($bucket, strtoupper($scope) . " withdraw #{$userId}: " . $e->getMessage());
+                $this->appendError($bucket, strtoupper($scope)." withdraw #{$userId}: ".$e->getMessage());
             }
         }
     }
@@ -1252,7 +1275,7 @@ class RoleAutomationCycleService
                 $bucket['withdraw_approved'] = (int) ($bucket['withdraw_approved'] ?? 0) + 1;
                 $bucket['withdraw_actions'] = (int) ($bucket['withdraw_actions'] ?? 0) + 1;
             } catch (\Throwable $e) {
-                $this->appendError($bucket, "Admin approve withdraw #{$withdrawId}: " . $e->getMessage());
+                $this->appendError($bucket, "Admin approve withdraw #{$withdrawId}: ".$e->getMessage());
             }
         }
 
@@ -1279,6 +1302,7 @@ class RoleAutomationCycleService
 
             if (! $this->ensureWallet($admin, $amount, "withdraw:paid:{$withdrawId}")) {
                 $this->appendError($bucket, "Admin payout withdraw #{$withdrawId}: saldo admin tidak cukup.");
+
                 continue;
             }
 
@@ -1290,7 +1314,7 @@ class RoleAutomationCycleService
                 $bucket['withdraw_paid'] = (int) ($bucket['withdraw_paid'] ?? 0) + 1;
                 $bucket['withdraw_actions'] = (int) ($bucket['withdraw_actions'] ?? 0) + 1;
             } catch (\Throwable $e) {
-                $this->appendError($bucket, "Admin mark paid withdraw #{$withdrawId}: " . $e->getMessage());
+                $this->appendError($bucket, "Admin mark paid withdraw #{$withdrawId}: ".$e->getMessage());
             }
         }
     }
@@ -1446,6 +1470,7 @@ class RoleAutomationCycleService
         }
 
         $this->weatherCache[$userId] = $context;
+
         return $context;
     }
 
@@ -1459,6 +1484,7 @@ class RoleAutomationCycleService
 
         if (app()->environment('testing') && ! filled(config('weather.openweather.key'))) {
             $this->weatherService = null;
+
             return null;
         }
 
@@ -1520,6 +1546,7 @@ class RoleAutomationCycleService
         }
         if (! Schema::hasTable('notifications')) {
             $this->recommendationCache[$userId] = [];
+
             return [];
         }
 
@@ -1535,16 +1562,17 @@ class RoleAutomationCycleService
 
         if (! $row) {
             $this->recommendationCache[$userId] = [];
+
             return [];
         }
 
         $decoded = $this->decodeData($row->data ?? null);
         $text = strtolower(trim(
             ((string) ($decoded['title'] ?? ''))
-            . ' '
-            . ((string) ($decoded['message'] ?? ''))
-            . ' '
-            . ((string) ($decoded['rule_key'] ?? ''))
+            .' '
+            .((string) ($decoded['message'] ?? ''))
+            .' '
+            .((string) ($decoded['rule_key'] ?? ''))
         ));
 
         $dictionary = ['pupuk', 'pestisida', 'bibit', 'benih', 'beras', 'jagung', 'cabai', 'tomat', 'sayur', 'organik'];
@@ -1554,6 +1582,7 @@ class RoleAutomationCycleService
             ->all();
 
         $this->recommendationCache[$userId] = $hints;
+
         return $hints;
     }
 
@@ -1571,6 +1600,7 @@ class RoleAutomationCycleService
                 return $decoded;
             }
         }
+
         return [];
     }
 
@@ -1713,6 +1743,7 @@ class RoleAutomationCycleService
     private function safeDescription(string $description): string
     {
         $description = trim($description);
+
         return mb_strlen($description) >= 10
             ? $description
             : 'Produk pengadaan mitra siap dipasarkan untuk simulasi otomatis.';
@@ -1833,6 +1864,7 @@ class RoleAutomationCycleService
             return [];
         }
         $excluded = collect($exclude)->map(fn ($v) => trim((string) $v))->filter()->flip();
+
         return collect($pool)
             ->map(fn ($v) => trim((string) $v))
             ->filter(fn ($v) => $v !== '' && ! isset($excluded[$v]))
@@ -1920,7 +1952,7 @@ class RoleAutomationCycleService
                 $outer->orWhere(function ($tokenQuery) use ($token, $columns) {
                     foreach ($columns as $index => $column) {
                         $method = $index === 0 ? 'whereRaw' : 'orWhereRaw';
-                        $tokenQuery->{$method}('LOWER(COALESCE(' . $column . ", '')) LIKE ?", ['%' . $token . '%']);
+                        $tokenQuery->{$method}('LOWER(COALESCE('.$column.", '')) LIKE ?", ['%'.$token.'%']);
                     }
                 });
             }
@@ -1930,6 +1962,7 @@ class RoleAutomationCycleService
     private function randomExpr(): string
     {
         $driver = strtolower((string) DB::getDriverName());
+
         return in_array($driver, ['pgsql', 'sqlite'], true) ? 'RANDOM()' : 'RAND()';
     }
 
@@ -1940,6 +1973,7 @@ class RoleAutomationCycleService
             'CONTENT_TYPE' => 'application/x-www-form-urlencoded',
         ]);
         $request->setUserResolver(fn () => $user);
+
         return $request;
     }
 
@@ -1962,14 +1996,16 @@ class RoleAutomationCycleService
         if ($response instanceof JsonResponse) {
             $payload = $response->getData(true);
             $data = is_array($payload) ? ($payload['data'] ?? []) : [];
+
             return is_array($data) ? $data : [];
         }
+
         return [];
     }
 
     private function tracking(string $prefix, int $orderId): string
     {
-        return strtoupper($prefix) . '-' . now()->format('YmdHis') . '-' . $orderId;
+        return strtoupper($prefix).'-'.now()->format('YmdHis').'-'.$orderId;
     }
 
     private function runSafely(array &$bucket, callable $callback): void

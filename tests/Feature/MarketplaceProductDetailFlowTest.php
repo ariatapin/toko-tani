@@ -21,6 +21,7 @@ class MarketplaceProductDetailFlowTest extends TestCase
         $mitra = User::factory()->create([
             'role' => 'mitra',
             'name' => 'Mitra Uji Produk',
+            'created_at' => now()->subDays(12),
         ]);
 
         DB::table('store_products')->insert([
@@ -48,6 +49,7 @@ class MarketplaceProductDetailFlowTest extends TestCase
         $response->assertSee('Masukkan Keranjang');
         $response->assertSee('Produk');
         $response->assertSee('Bergabung');
+        $response->assertSee('12 hari lalu');
         $response->assertSee('Kunjungi Toko');
         $response->assertSee('Deskripsi Produk');
         $response->assertSee('Laporkan');

@@ -4,12 +4,14 @@ namespace App\Http\Controllers\Api\Seller;
 
 use App\Http\Controllers\Concerns\ApiResponse;
 use App\Http\Controllers\Controller;
-use App\Services\Recommendation\RuleBasedRecommendationService;
-use App\Support\BehaviorRecommendationNotification;
+use App\Http\Controllers\P2PSellerPaymentController;
+use App\Http\Controllers\SellerOrderStatusController;
 use App\Services\Location\LocationResolver;
+use App\Services\Recommendation\RuleBasedRecommendationService;
 use App\Services\UserRatingService;
-use App\Services\Weather\WeatherService;
 use App\Services\Weather\WeatherAlertEngine;
+use App\Services\Weather\WeatherService;
+use App\Support\BehaviorRecommendationNotification;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
@@ -94,21 +96,21 @@ class SellerDashboardController extends Controller
 
     public function markPacked(Request $request, int $orderId)
     {
-        return app(\App\Http\Controllers\SellerOrderStatusController::class)->markPacked($request, $orderId);
+        return app(SellerOrderStatusController::class)->markPacked($request, $orderId);
     }
 
     public function markShipped(Request $request, int $orderId)
     {
-        return app(\App\Http\Controllers\SellerOrderStatusController::class)->markShipped($request, $orderId);
+        return app(SellerOrderStatusController::class)->markShipped($request, $orderId);
     }
 
     public function confirmCash(Request $request, int $orderId)
     {
-        return app(\App\Http\Controllers\P2PSellerPaymentController::class)->confirmCash($request, $orderId);
+        return app(P2PSellerPaymentController::class)->confirmCash($request, $orderId);
     }
 
     public function verifyPayment(Request $request, int $orderId)
     {
-        return app(\App\Http\Controllers\P2PSellerPaymentController::class)->verifyPayment($request, $orderId);
+        return app(P2PSellerPaymentController::class)->verifyPayment($request, $orderId);
     }
 }

@@ -8,8 +8,7 @@ class ProcurementOrderCancellationService
 {
     public function __construct(
         private readonly ProcurementStockReservationService $stockReservationService
-    ) {
-    }
+    ) {}
 
     public function assertCancellablePaymentState(object $order, bool $hasPaymentColumns): void
     {

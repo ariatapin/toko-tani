@@ -13,4 +13,3 @@ return [
     */
     'seed_legacy_users' => (bool) env('DEMO_SEED_LEGACY_USERS', false),
 ];
-

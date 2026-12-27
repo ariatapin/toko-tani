@@ -154,4 +154,3 @@ class CheckoutWalletAcidTest extends TestCase
             ->count());
     }
 }
-

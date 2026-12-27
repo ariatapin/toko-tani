@@ -105,14 +105,14 @@ final class MarketplaceLandingViewModelFactory
                 if ($distanceKm < 1) {
                     $distanceLabel = '< 1 km';
                 } else {
-                    $distanceLabel = number_format($distanceKm, $distanceKm < 10 ? 1 : 0, ',', '.') . ' km';
+                    $distanceLabel = number_format($distanceKm, $distanceKm < 10 ? 1 : 0, ',', '.').' km';
                 }
             }
 
             $cityName = trim((string) data_get($product, 'seller_city_name', data_get($product, 'mitra_city_name', '')));
             $cityType = trim((string) data_get($product, 'seller_city_type', data_get($product, 'mitra_city_type', '')));
             $sellerLocationLabel = $cityName !== ''
-                ? trim(($cityType !== '' ? $cityType . ' ' : '') . $cityName)
+                ? trim(($cityType !== '' ? $cityType.' ' : '').$cityName)
                 : null;
 
             $productGalleryImages = collect(data_get($product, 'gallery_images', []))
@@ -177,10 +177,10 @@ final class MarketplaceLandingViewModelFactory
                 'name' => (string) data_get($product, 'name', ''),
                 'description' => (string) (data_get($product, 'description') ?: 'Produk marketplace tersedia untuk kebutuhan tani.'),
                 'price' => (float) data_get($product, 'price', 0),
-                'price_label' => 'Rp' . number_format((float) data_get($product, 'price', 0), 0, ',', '.'),
+                'price_label' => 'Rp'.number_format((float) data_get($product, 'price', 0), 0, ',', '.'),
                 'stock_qty' => $stockValue,
                 'unit' => $unitLabel,
-                'stock_label' => number_format($stockValue, 0, ',', '.') . ' ' . $unitLabel,
+                'stock_label' => number_format($stockValue, 0, ',', '.').' '.$unitLabel,
                 'seller_type' => $sellerType,
                 'seller_label' => $sellerLabel,
                 'seller_name' => $sellerName,
@@ -335,14 +335,14 @@ final class MarketplaceLandingViewModelFactory
         if (Str::startsWith($image, ['/storage/', 'storage/'])) {
             $relativePath = ltrim(Str::replaceFirst('storage/', '', ltrim($image, '/')), '/');
             if ($relativePath !== '' && Storage::disk('public')->exists($relativePath)) {
-                return asset('storage/' . $relativePath);
+                return asset('storage/'.$relativePath);
             }
 
             return $this->defaultImageSource();
         }
 
         if (Storage::disk('public')->exists(ltrim($image, '/'))) {
-            return asset('storage/' . ltrim($image, '/'));
+            return asset('storage/'.ltrim($image, '/'));
         }
 
         if (Str::startsWith($image, '/')) {

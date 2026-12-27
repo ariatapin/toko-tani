@@ -3,8 +3,10 @@
 namespace Tests\Feature\Auth;
 
 use App\Exceptions\Handler;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Session\TokenMismatchException;
+use Symfony\Component\HttpFoundation\Response;
 use Tests\TestCase;
 
 class LoginSessionExpiryTest extends TestCase
@@ -17,8 +19,8 @@ class LoginSessionExpiryTest extends TestCase
             'password' => 'secret',
         ]);
 
-        /** @var \Symfony\Component\HttpFoundation\Response $response */
-        $response = $this->app->make(Handler::class)->render($request, new TokenMismatchException());
+        /** @var Response $response */
+        $response = $this->app->make(Handler::class)->render($request, new TokenMismatchException);
 
         $this->assertSame(route('landing', ['auth' => 'login']), $response->getTargetUrl());
     }
@@ -30,8 +32,8 @@ class LoginSessionExpiryTest extends TestCase
             'password' => 'secret',
         ]);
 
-        /** @var \Symfony\Component\HttpFoundation\Response $response */
-        $response = $this->app->make(Handler::class)->render($request, new TokenMismatchException());
+        /** @var Response $response */
+        $response = $this->app->make(Handler::class)->render($request, new TokenMismatchException);
 
         $this->assertSame(route('login'), $response->getTargetUrl());
     }
@@ -43,8 +45,8 @@ class LoginSessionExpiryTest extends TestCase
             'password' => 'secret',
         ], ['HTTP_ACCEPT' => 'application/json']);
 
-        /** @var \Illuminate\Http\JsonResponse $response */
-        $response = $this->app->make(Handler::class)->render($request, new TokenMismatchException());
+        /** @var JsonResponse $response */
+        $response = $this->app->make(Handler::class)->render($request, new TokenMismatchException);
 
         $this->assertSame(419, $response->getStatusCode());
         $this->assertSame([

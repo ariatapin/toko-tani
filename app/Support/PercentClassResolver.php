@@ -11,7 +11,7 @@ final class PercentClassResolver
         int $min = 0,
         int $max = 100
     ): string {
-        return $prefix . self::bucket($value, $step, $min, $max);
+        return $prefix.self::bucket($value, $step, $min, $max);
     }
 
     public static function bucket(

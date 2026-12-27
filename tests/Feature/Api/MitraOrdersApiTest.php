@@ -69,7 +69,7 @@ class MitraOrdersApiTest extends TestCase
 
         Sanctum::actingAs($mitra);
 
-        $response = $this->postJson('/api/mitra/orders/' . $orderId . '/mark-packed');
+        $response = $this->postJson('/api/mitra/orders/'.$orderId.'/mark-packed');
 
         $response->assertStatus(422)
             ->assertJson([
@@ -106,7 +106,7 @@ class MitraOrdersApiTest extends TestCase
 
         Sanctum::actingAs($mitra);
 
-        $response = $this->postJson('/api/mitra/orders/' . $orderId . '/mark-paid');
+        $response = $this->postJson('/api/mitra/orders/'.$orderId.'/mark-paid');
 
         $response->assertOk()
             ->assertJsonPath('data.payment_status', 'paid')
@@ -157,7 +157,7 @@ class MitraOrdersApiTest extends TestCase
 
         Sanctum::actingAs($mitra);
 
-        $response = $this->getJson('/api/mitra/orders/' . $orderId);
+        $response = $this->getJson('/api/mitra/orders/'.$orderId);
 
         $response->assertOk()
             ->assertJson([
@@ -191,7 +191,7 @@ class MitraOrdersApiTest extends TestCase
 
         Sanctum::actingAs($mitra);
 
-        $response = $this->getJson('/api/mitra/orders/' . $orderId);
+        $response = $this->getJson('/api/mitra/orders/'.$orderId);
 
         $response->assertStatus(403)
             ->assertJson([
@@ -225,7 +225,7 @@ class MitraOrdersApiTest extends TestCase
 
         Sanctum::actingAs($mitra);
 
-        $response = $this->postJson('/api/mitra/orders/' . $orderId . '/mark-paid');
+        $response = $this->postJson('/api/mitra/orders/'.$orderId.'/mark-paid');
 
         $response->assertStatus(403)
             ->assertJson([
@@ -265,7 +265,7 @@ class MitraOrdersApiTest extends TestCase
 
         Sanctum::actingAs($mitra);
 
-        $response = $this->postJson('/api/mitra/orders/' . $orderId . '/mark-paid');
+        $response = $this->postJson('/api/mitra/orders/'.$orderId.'/mark-paid');
 
         $response->assertStatus(422)
             ->assertJson([

@@ -1,4 +1,5 @@
 <?php
+
 /* =========================================================
  | 2) create_disputes_table.php
  | Sengketa (buyer vs seller) + evidence
@@ -6,10 +7,11 @@
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration {
+return new class extends Migration
+{
     public function up(): void
     {
         Schema::create('disputes', function (Blueprint $table) {
@@ -58,7 +60,7 @@ return new class extends Migration {
 
     public function down(): void
     {
-        DB::statement("ALTER TABLE disputes DROP CONSTRAINT IF EXISTS chk_disputes_status");
+        DB::statement('ALTER TABLE disputes DROP CONSTRAINT IF EXISTS chk_disputes_status');
         Schema::dropIfExists('disputes');
     }
 };

@@ -123,8 +123,8 @@ class RegionsSyncIndonesiaCommand extends Command
         $baseUrl = rtrim((string) $this->option('base-url'), '/');
 
         $this->info('Memulai sinkronisasi master wilayah Indonesia...');
-        $this->line('Mode: ' . ($dryRun ? 'DRY RUN' : 'UPDATE DB'));
-        $this->line('District sync: ' . ($syncDistricts ? 'YA' : 'TIDAK'));
+        $this->line('Mode: '.($dryRun ? 'DRY RUN' : 'UPDATE DB'));
+        $this->line('District sync: '.($syncDistricts ? 'YA' : 'TIDAK'));
         $this->line("Endpoint: {$baseUrl}");
 
         $client = Http::acceptJson()->timeout($timeout)->retry(2, 700);
@@ -132,7 +132,8 @@ class RegionsSyncIndonesiaCommand extends Command
         try {
             $provincePayload = $this->fetchJson($client, "{$baseUrl}/provinces.json");
         } catch (\Throwable $e) {
-            $this->error('Gagal mengambil daftar provinsi: ' . $e->getMessage());
+            $this->error('Gagal mengambil daftar provinsi: '.$e->getMessage());
+
             return self::FAILURE;
         }
 
@@ -174,13 +175,14 @@ class RegionsSyncIndonesiaCommand extends Command
 
         if ($provinceRows->isEmpty()) {
             $this->error('Payload provinsi kosong/tidak valid.');
+
             return self::FAILURE;
         }
 
         if (! $dryRun) {
             $this->upsertChunked('provinces', $provinceRows->all(), ['id'], ['name', 'code', 'updated_at']);
         }
-        $this->info('Provinsi siap: ' . number_format($provinceRows->count()));
+        $this->info('Provinsi siap: '.number_format($provinceRows->count()));
 
         $existingCityCoords = DB::table('cities')
             ->select('id', 'lat', 'lng')
@@ -193,6 +195,7 @@ class RegionsSyncIndonesiaCommand extends Command
                 $cityPayload = $this->fetchJson($client, "{$baseUrl}/regencies/{$province['id']}.json");
             } catch (\Throwable $e) {
                 $this->warn("Lewati provinsi {$province['name']} (gagal ambil kota): {$e->getMessage()}");
+
                 continue;
             }
 
@@ -228,6 +231,7 @@ class RegionsSyncIndonesiaCommand extends Command
 
         if (empty($cityRows)) {
             $this->error('Tidak ada data kota/kabupaten yang berhasil diambil.');
+
             return self::FAILURE;
         }
 
@@ -254,7 +258,7 @@ class RegionsSyncIndonesiaCommand extends Command
         if (! $dryRun) {
             $this->upsertChunked('cities', $cityRows, ['id'], ['province_id', 'type', 'name', 'updated_at']);
         }
-        $this->info('Kota/Kabupaten siap: ' . number_format(count($cityRows)));
+        $this->info('Kota/Kabupaten siap: '.number_format(count($cityRows)));
 
         $districtCount = 0;
         if ($syncDistricts) {
@@ -269,6 +273,7 @@ class RegionsSyncIndonesiaCommand extends Command
                     $districtPayload = $this->fetchJson($client, "{$baseUrl}/districts/{$city['id']}.json");
                 } catch (\Throwable $e) {
                     $this->warn("Lewati city_id {$city['id']} (gagal ambil kecamatan): {$e->getMessage()}");
+
                     continue;
                 }
 
@@ -342,9 +347,9 @@ class RegionsSyncIndonesiaCommand extends Command
 
         $this->newLine();
         $this->info('Sinkronisasi selesai.');
-        $this->line('Total provinsi: ' . number_format($provinceRows->count()));
-        $this->line('Total kota/kabupaten: ' . number_format(count($cityRows)));
-        $this->line('Total kecamatan: ' . number_format($districtCount));
+        $this->line('Total provinsi: '.number_format($provinceRows->count()));
+        $this->line('Total kota/kabupaten: '.number_format(count($cityRows)));
+        $this->line('Total kecamatan: '.number_format($districtCount));
 
         return self::SUCCESS;
     }

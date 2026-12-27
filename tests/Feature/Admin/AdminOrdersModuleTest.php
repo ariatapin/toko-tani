@@ -30,31 +30,31 @@ class AdminOrdersModuleTest extends TestCase
         $seller = User::factory()->create(['role' => 'mitra', 'email' => 'seller.order@example.test']);
 
         $affiliateOrderId = DB::table('orders')->insertGetId([
-                'buyer_id' => $buyerAffiliate->id,
-                'seller_id' => $seller->id,
-                'order_source' => 'farmer_p2p',
-                'total_amount' => 120000,
-                'payment_status' => 'paid',
-                'order_status' => 'completed',
-                'payment_proof_url' => null,
-                'shipping_status' => 'delivered',
-                'resi_number' => 'RESI123',
-                'created_at' => now(),
-                'updated_at' => now(),
+            'buyer_id' => $buyerAffiliate->id,
+            'seller_id' => $seller->id,
+            'order_source' => 'farmer_p2p',
+            'total_amount' => 120000,
+            'payment_status' => 'paid',
+            'order_status' => 'completed',
+            'payment_proof_url' => null,
+            'shipping_status' => 'delivered',
+            'resi_number' => 'RESI123',
+            'created_at' => now(),
+            'updated_at' => now(),
         ]);
 
         $nonAffiliateOrderId = DB::table('orders')->insertGetId([
-                'buyer_id' => $buyerNonAffiliate->id,
-                'seller_id' => $seller->id,
-                'order_source' => 'store_online',
-                'total_amount' => 65000,
-                'payment_status' => 'paid',
-                'order_status' => 'completed',
-                'payment_proof_url' => null,
-                'shipping_status' => 'delivered',
-                'resi_number' => null,
-                'created_at' => now(),
-                'updated_at' => now(),
+            'buyer_id' => $buyerNonAffiliate->id,
+            'seller_id' => $seller->id,
+            'order_source' => 'store_online',
+            'total_amount' => 65000,
+            'payment_status' => 'paid',
+            'order_status' => 'completed',
+            'payment_proof_url' => null,
+            'shipping_status' => 'delivered',
+            'resi_number' => null,
+            'created_at' => now(),
+            'updated_at' => now(),
         ]);
 
         DB::table('order_items')->insert([

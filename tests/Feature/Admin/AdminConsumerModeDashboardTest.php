@@ -123,7 +123,7 @@ class AdminConsumerModeDashboardTest extends TestCase
         $shortcutUrl = route('admin.modules.procurement', [
             'section' => 'orders',
             'status' => 'pending',
-        ]) . '#order-mitra';
+        ]).'#order-mitra';
 
         $response->assertOk();
         $response->assertSee('Notifikasi Pengadaan');

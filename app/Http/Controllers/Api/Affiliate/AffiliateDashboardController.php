@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api\Affiliate;
 
 use App\Http\Controllers\Concerns\ApiResponse;
 use App\Http\Controllers\Controller;
+use App\Http\Controllers\WithdrawController;
 use App\Services\AffiliateReferralTrackingService;
 use App\Services\WalletService;
 use Illuminate\Http\Request;
@@ -69,6 +70,6 @@ class AffiliateDashboardController extends Controller
 
     public function withdraw(Request $request)
     {
-        return app(\App\Http\Controllers\WithdrawController::class)->requestWithdraw($request);
+        return app(WithdrawController::class)->requestWithdraw($request);
     }
 }

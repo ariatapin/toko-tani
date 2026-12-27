@@ -123,7 +123,7 @@ class MitraProcurementModuleTest extends TestCase
         $response = $this->actingAs($mitra)->get(route('mitra.procurement.show', ['orderId' => $orderId]));
 
         $response->assertOk();
-        $response->assertSee('Order #' . $orderId);
+        $response->assertSee('Order #'.$orderId);
         $response->assertSee('Pupuk Urea');
         $response->assertSee('Timeline Status');
         $response->assertSee('PENDING');
@@ -516,7 +516,7 @@ class MitraProcurementModuleTest extends TestCase
             'wallet_id' => $mitra->id,
             'amount' => 250000,
             'transaction_type' => 'demo_topup',
-            'idempotency_key' => 'test:procurement:wallet:topup:' . $mitra->id,
+            'idempotency_key' => 'test:procurement:wallet:topup:'.$mitra->id,
             'reference_order_id' => null,
             'reference_withdraw_id' => null,
             'description' => 'Topup saldo mitra untuk uji pembayaran procurement',
@@ -578,7 +578,7 @@ class MitraProcurementModuleTest extends TestCase
             'wallet_id' => $mitra->id,
             'amount' => 100000,
             'transaction_type' => 'demo_topup',
-            'idempotency_key' => 'test:procurement:wallet:insufficient:' . $mitra->id,
+            'idempotency_key' => 'test:procurement:wallet:insufficient:'.$mitra->id,
             'reference_order_id' => null,
             'reference_withdraw_id' => null,
             'description' => 'Topup saldo mitra untuk uji saldo kurang',
@@ -650,7 +650,7 @@ class MitraProcurementModuleTest extends TestCase
             'wallet_id' => $mitra->id,
             'amount' => 250000,
             'transaction_type' => 'demo_topup',
-            'idempotency_key' => 'test:procurement:wallet:demo-off:' . $mitra->id,
+            'idempotency_key' => 'test:procurement:wallet:demo-off:'.$mitra->id,
             'reference_order_id' => null,
             'reference_withdraw_id' => null,
             'description' => 'Topup saldo mitra untuk uji finance demo off',

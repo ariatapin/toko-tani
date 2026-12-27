@@ -10,7 +10,7 @@ class AdminMarketplaceViewModelFactoryTest extends TestCase
 {
     public function test_it_maps_summary_and_market_rows_for_admin_marketplace(): void
     {
-        $factory = new AdminMarketplaceViewModelFactory();
+        $factory = new AdminMarketplaceViewModelFactory;
 
         $result = $factory->make(
             summary: [
@@ -29,8 +29,8 @@ class AdminMarketplaceViewModelFactoryTest extends TestCase
                     'status' => 'pending',
                 ],
             ]),
-            notificationRows: new Collection(),
-            announcementRows: new Collection()
+            notificationRows: new Collection,
+            announcementRows: new Collection
         );
 
         $this->assertSame(10, $result['summary']['mitra_products']);

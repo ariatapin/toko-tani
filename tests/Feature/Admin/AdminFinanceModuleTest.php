@@ -4,6 +4,7 @@ namespace Tests\Feature\Admin;
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
@@ -544,7 +545,7 @@ class AdminFinanceModuleTest extends TestCase
         $this->assertNotNull($row);
         $this->assertSame('paid', (string) $row->status);
         $this->assertSame((int) $approver->id, (int) $row->processed_by);
-        $this->assertSame($approvedAt->toDateTimeString(), \Illuminate\Support\Carbon::parse($row->processed_at)->toDateTimeString());
+        $this->assertSame($approvedAt->toDateTimeString(), Carbon::parse($row->processed_at)->toDateTimeString());
         $this->assertSame((int) $payer->id, (int) $row->paid_by);
         $this->assertNotNull($row->paid_at);
         $this->assertSame('TRX-AUDIT-01', (string) $row->transfer_reference);

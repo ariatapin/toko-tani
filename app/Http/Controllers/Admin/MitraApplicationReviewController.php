@@ -120,7 +120,7 @@ class MitraApplicationReviewController extends Controller
                     : 'Pengajuan mitra Anda ditolak. Silakan cek catatan admin lalu ajukan ulang setelah perbaikan.';
                 $actionUrl = $decision === 'approved'
                     ? route('mitra.dashboard')
-                    : route('program.mitra.form') . '#mitra-application';
+                    : route('program.mitra.form').'#mitra-application';
                 $actionLabel = $decision === 'approved'
                     ? 'Buka Dashboard Mitra'
                     : 'Perbaiki Pengajuan';

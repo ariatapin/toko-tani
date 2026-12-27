@@ -9,8 +9,7 @@ class LocationResolver
 {
     public function __construct(
         private readonly DeviceLocationMatcherService $deviceLocationMatcher
-    ) {
-    }
+    ) {}
 
     public function forUser(?User $user): array
     {
@@ -140,7 +139,7 @@ class LocationResolver
                 'id' => (int) $firstCityWithCoordinate->id,
                 'lat' => (float) $firstCityWithCoordinate->lat,
                 'lng' => (float) $firstCityWithCoordinate->lng,
-                'label' => trim(($firstCityWithCoordinate->type ? $firstCityWithCoordinate->type . ' ' : '') . $firstCityWithCoordinate->name),
+                'label' => trim(($firstCityWithCoordinate->type ? $firstCityWithCoordinate->type.' ' : '').$firstCityWithCoordinate->name),
                 'source' => 'cities.first_available',
             ];
         }
@@ -176,7 +175,7 @@ class LocationResolver
             return null;
         }
 
-        $label = trim(($city->type ? $city->type . ' ' : '') . $city->name);
+        $label = trim(($city->type ? $city->type.' ' : '').$city->name);
 
         return [
             'type' => 'city',
@@ -204,7 +203,7 @@ class LocationResolver
         $cityLabel = trim((string) ($cityLocation['label'] ?? ''));
 
         return $cityLabel !== ''
-            ? $cityLabel . ' (koordinat kota belum lengkap)'
+            ? $cityLabel.' (koordinat kota belum lengkap)'
             : 'Koordinat perangkat tersimpan';
     }
 }

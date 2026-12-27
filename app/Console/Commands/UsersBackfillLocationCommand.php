@@ -19,6 +19,7 @@ class UsersBackfillLocationCommand extends Command
     {
         if (! Schema::hasTable('users') || ! Schema::hasTable('cities') || ! Schema::hasTable('provinces')) {
             $this->error('Tabel users/cities/provinces wajib tersedia sebelum backfill lokasi dijalankan.');
+
             return self::FAILURE;
         }
 
@@ -29,6 +30,7 @@ class UsersBackfillLocationCommand extends Command
 
         if ($cityRows->isEmpty()) {
             $this->error('Tidak ada data kota. Jalankan seeder wilayah terlebih dahulu.');
+
             return self::FAILURE;
         }
 
@@ -58,8 +60,8 @@ class UsersBackfillLocationCommand extends Command
         $limit = max(0, (int) $this->option('limit'));
 
         $this->info('Mulai backfill lokasi user...');
-        $this->line('Mode: ' . ($dryRun ? 'DRY RUN' : 'UPDATE DB'));
-        $this->line('Scope: ' . ($processAll ? 'semua user' : 'user dengan lokasi belum lengkap'));
+        $this->line('Mode: '.($dryRun ? 'DRY RUN' : 'UPDATE DB'));
+        $this->line('Scope: '.($processAll ? 'semua user' : 'user dengan lokasi belum lengkap'));
         if ($limit > 0) {
             $this->line("Limit: {$limit} user");
         }
@@ -84,6 +86,7 @@ class UsersBackfillLocationCommand extends Command
         $users = $query->get();
         if ($users->isEmpty()) {
             $this->info('Tidak ada user yang perlu diproses.');
+
             return self::SUCCESS;
         }
 
@@ -112,6 +115,7 @@ class UsersBackfillLocationCommand extends Command
 
             if (! $targetCity) {
                 $stats['unchanged']++;
+
                 continue;
             }
 
@@ -163,6 +167,7 @@ class UsersBackfillLocationCommand extends Command
 
             if ($payload === []) {
                 $stats['unchanged']++;
+
                 continue;
             }
 
@@ -188,13 +193,13 @@ class UsersBackfillLocationCommand extends Command
 
         $this->newLine();
         $this->info('Ringkasan Backfill Lokasi');
-        $this->line('User diproses: ' . number_format($stats['processed']));
-        $this->line('User diupdate: ' . number_format($stats['updated']));
-        $this->line('User tidak berubah: ' . number_format($stats['unchanged']));
-        $this->line('Menggunakan fallback kota: ' . number_format($stats['fallback_city']));
-        $this->line('Sinkron province-city: ' . number_format($stats['province_city_sync']));
-        $this->line('Reset district tidak valid: ' . number_format($stats['district_reset']));
-        $this->line('Sinkron lat/lng dari kota: ' . number_format($stats['latlng_sync']));
+        $this->line('User diproses: '.number_format($stats['processed']));
+        $this->line('User diupdate: '.number_format($stats['updated']));
+        $this->line('User tidak berubah: '.number_format($stats['unchanged']));
+        $this->line('Menggunakan fallback kota: '.number_format($stats['fallback_city']));
+        $this->line('Sinkron province-city: '.number_format($stats['province_city_sync']));
+        $this->line('Reset district tidak valid: '.number_format($stats['district_reset']));
+        $this->line('Sinkron lat/lng dari kota: '.number_format($stats['latlng_sync']));
 
         if (! empty($previewRows)) {
             $this->newLine();
@@ -253,4 +258,3 @@ class UsersBackfillLocationCommand extends Command
         return number_format((float) $value, 7, '.', '');
     }
 }
-

@@ -31,7 +31,7 @@ final class WeatherWidgetViewModelFactory
             $lat = '-';
             $lng = '-';
         }
-        $coordinatesLabel = $lat . ', ' . $lng;
+        $coordinatesLabel = $lat.', '.$lng;
 
         $alertMessage = (string) ($alert['message'] ?? 'Data cuaca belum tersedia.');
 
@@ -55,9 +55,9 @@ final class WeatherWidgetViewModelFactory
             'alertMessage' => $alertMessage,
             'validUntilLabel' => $validUntilLabel,
             'locationLabel' => $locationLabel,
-            'tempLabel' => $temp !== null ? $temp . ' C' : '-',
-            'humidityLabel' => $humidity !== null ? $humidity . ' %' : '-',
-            'windLabel' => $wind !== null ? $wind . ' m/s' : '-',
+            'tempLabel' => $temp !== null ? $temp.' C' : '-',
+            'humidityLabel' => $humidity !== null ? $humidity.' %' : '-',
+            'windLabel' => $wind !== null ? $wind.' m/s' : '-',
             'adminNoticeTimeLabel' => $adminNoticeTimeLabel,
             'coordinatesLabel' => $coordinatesLabel,
             'sourceCode' => $sourceCode,

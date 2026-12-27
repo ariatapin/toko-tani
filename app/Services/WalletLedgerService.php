@@ -112,6 +112,7 @@ class WalletLedgerService
 
         if (! $hasIdempotencyKey) {
             DB::table('wallet_transactions')->insert($payload);
+
             return;
         }
 

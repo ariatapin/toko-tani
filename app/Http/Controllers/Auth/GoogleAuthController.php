@@ -99,6 +99,7 @@ class GoogleAuthController extends Controller
         $target = app(RoleRedirector::class)->postLoginPathFor($user);
         if ($target !== '/dashboard') {
             $request->session()->forget('url.intended');
+
             return redirect()->to($target);
         }
 
@@ -144,9 +145,9 @@ class GoogleAuthController extends Controller
         }
 
         $path = (string) ($parsedTarget['path'] ?? '/');
-        $query = isset($parsedTarget['query']) ? ('?' . $parsedTarget['query']) : '';
-        $fragment = isset($parsedTarget['fragment']) ? ('#' . $parsedTarget['fragment']) : '';
+        $query = isset($parsedTarget['query']) ? ('?'.$parsedTarget['query']) : '';
+        $fragment = isset($parsedTarget['fragment']) ? ('#'.$parsedTarget['fragment']) : '';
 
-        return $path . $query . $fragment;
+        return $path.$query.$fragment;
     }
 }

@@ -261,14 +261,14 @@ class WarehousePageController extends Controller
     private function nextWarehouseCode(): string
     {
         for ($i = 1; $i <= 9999; $i++) {
-            $candidate = 'GDG-' . str_pad((string) $i, 4, '0', STR_PAD_LEFT);
+            $candidate = 'GDG-'.str_pad((string) $i, 4, '0', STR_PAD_LEFT);
             $exists = DB::table('warehouses')->where('code', $candidate)->exists();
             if (! $exists) {
                 return $candidate;
             }
         }
 
-        return 'GDG-' . strtoupper(substr(md5((string) microtime(true)), 0, 6));
+        return 'GDG-'.strtoupper(substr(md5((string) microtime(true)), 0, 6));
     }
 
     private function validateWarehousePayload(Request $request, ?int $warehouseId = null): array

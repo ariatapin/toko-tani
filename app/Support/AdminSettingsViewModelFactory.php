@@ -85,7 +85,7 @@ final class AdminSettingsViewModelFactory
                 'key' => 'scheduled',
                 'label' => 'Terjadwal',
                 'badge_class' => 'border-amber-200 bg-amber-50 text-amber-700',
-                'note' => 'Aktif, tetapi baru tayang mulai ' . $startsAt->format('d M Y H:i') . '.',
+                'note' => 'Aktif, tetapi baru tayang mulai '.$startsAt->format('d M Y H:i').'.',
             ];
         }
 
@@ -94,7 +94,7 @@ final class AdminSettingsViewModelFactory
                 'key' => 'expired',
                 'label' => 'Berakhir',
                 'badge_class' => 'border-rose-200 bg-rose-50 text-rose-700',
-                'note' => 'Aktif, tetapi periode tayang sudah berakhir pada ' . $endsAt->format('d M Y H:i') . '.',
+                'note' => 'Aktif, tetapi periode tayang sudah berakhir pada '.$endsAt->format('d M Y H:i').'.',
             ];
         }
 
@@ -157,9 +157,9 @@ final class AdminSettingsViewModelFactory
         }
 
         if (Str::startsWith($image, 'storage/')) {
-            return '/' . ltrim($image, '/');
+            return '/'.ltrim($image, '/');
         }
 
-        return asset('storage/' . ltrim($image, '/'));
+        return asset('storage/'.ltrim($image, '/'));
     }
 }

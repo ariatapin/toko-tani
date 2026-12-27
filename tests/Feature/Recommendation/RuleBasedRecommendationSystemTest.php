@@ -268,7 +268,7 @@ class RuleBasedRecommendationSystemTest extends TestCase
             message: 'Bukan untuk seller.',
             roleTarget: 'consumer',
             ruleKey: 'noise_consumer_rule',
-            dispatchKey: 'noise-consumer-' . now()->format('YmdHisv'),
+            dispatchKey: 'noise-consumer-'.now()->format('YmdHisv'),
             targetLabel: 'Noise',
             validUntil: now()->addHour()->toDateTimeString(),
             actionUrl: '/dashboard',
@@ -426,7 +426,7 @@ class RuleBasedRecommendationSystemTest extends TestCase
     {
         $provinceId = DB::table('provinces')->insertGetId([
             'name' => $provinceName,
-            'code' => strtolower(str_replace(' ', '-', $provinceName)) . '-' . uniqid(),
+            'code' => strtolower(str_replace(' ', '-', $provinceName)).'-'.uniqid(),
             'created_at' => now(),
             'updated_at' => now(),
         ]);

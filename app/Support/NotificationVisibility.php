@@ -47,9 +47,6 @@ class NotificationVisibility
             ->values();
     }
 
-    /**
-     * @param  mixed  $notification
-     */
     public static function isExpiredAdminWeatherNotification(mixed $notification): bool
     {
         $type = strtolower(trim((string) data_get($notification, 'type', '')));

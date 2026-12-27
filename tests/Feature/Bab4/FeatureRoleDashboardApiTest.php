@@ -178,7 +178,7 @@ class FeatureRoleDashboardApiTest extends TestCase
             ])
             ->assertJsonPath('data.0.id', $provinceId);
 
-        $this->getJson('/api/regions/cities/' . $provinceId)
+        $this->getJson('/api/regions/cities/'.$provinceId)
             ->assertOk()
             ->assertJson([
                 'success' => true,
@@ -199,7 +199,7 @@ class FeatureRoleDashboardApiTest extends TestCase
             ])
             ->assertJsonPath('data.0.id', $cityId);
 
-        $this->getJson('/api/regions/districts/' . $cityId)
+        $this->getJson('/api/regions/districts/'.$cityId)
             ->assertOk()
             ->assertJson([
                 'success' => true,

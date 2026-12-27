@@ -10,6 +10,10 @@ class UsersSeeder extends Seeder
 {
     public function run(): void
     {
+        if (! app()->environment('local', 'testing')) {
+            throw new \LogicException('Demo users may only be seeded locally or in tests.');
+        }
+
         DB::transaction(function () {
 
             // =========================
@@ -235,6 +239,7 @@ class UsersSeeder extends Seeder
                 'role' => $data['role'] ?? 'consumer',
                 'updated_at' => $now,
             ]);
+
             return (int) $existing->id;
         }
 
@@ -447,10 +452,12 @@ class UsersSeeder extends Seeder
 
         if ($existing) {
             DB::table('farmer_harvests')->where('id', $existing->id)->update($payload);
+
             return (int) $existing->id;
         }
 
         $payload['created_at'] = $now;
+
         return (int) DB::table('farmer_harvests')->insertGetId($payload);
     }
 
@@ -477,10 +484,12 @@ class UsersSeeder extends Seeder
 
         if ($existing) {
             DB::table('store_products')->where('id', $existing->id)->update($payload);
+
             return (int) $existing->id;
         }
 
         $payload['created_at'] = $now;
+
         return (int) DB::table('store_products')->insertGetId($payload);
     }
 }

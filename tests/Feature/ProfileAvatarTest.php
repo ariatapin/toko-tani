@@ -40,7 +40,7 @@ class ProfileAvatarTest extends TestCase
         ]);
 
         $avatarPath = $this->fakePng('avatar-old.png')
-            ->store('avatars/users/' . $user->id, 'public');
+            ->store('avatars/users/'.$user->id, 'public');
 
         $user->forceFill([
             'avatar_path' => $avatarPath,

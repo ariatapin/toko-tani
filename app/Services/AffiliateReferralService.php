@@ -9,6 +9,7 @@ use Illuminate\Http\Request;
 class AffiliateReferralService
 {
     private const SESSION_KEY_ID = 'marketplace.affiliate_referral_id';
+
     private const SESSION_KEY_CODE = 'marketplace.affiliate_referral_code';
 
     public function __construct(
@@ -22,6 +23,7 @@ class AffiliateReferralService
     {
         if ($request->boolean('clear_ref')) {
             $this->forget($request);
+
             return;
         }
 
@@ -54,6 +56,7 @@ class AffiliateReferralService
         $affiliate = User::query()->find($affiliateId, ['id', 'name', 'email', 'role']);
         if (! $affiliate || ! $this->roleAccess->canAccessAffiliate($affiliate)) {
             $this->forget($request);
+
             return null;
         }
 
@@ -104,6 +107,7 @@ class AffiliateReferralService
         }
 
         $referral = $this->currentReferral($request, $buyer);
+
         return $referral ? (int) $referral['id'] : null;
     }
 
@@ -127,7 +131,7 @@ class AffiliateReferralService
         $id = max(1, (int) $affiliateId);
         $signature = substr(hash_hmac('sha256', (string) $id, $this->signingKey()), 0, 24);
 
-        return $id . '.' . strtolower($signature);
+        return $id.'.'.strtolower($signature);
     }
 
     /**
@@ -174,4 +178,3 @@ class AffiliateReferralService
         return (string) config('app.key', 'marketplace-affiliate-fallback-key');
     }
 }
-

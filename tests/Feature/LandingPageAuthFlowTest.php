@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\User;
 use App\Services\AffiliateReferralService;
+use App\Support\MitraApplicationStatusNotification;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -86,7 +87,7 @@ class LandingPageAuthFlowTest extends TestCase
 
         DB::table('notifications')->insert([
             'id' => (string) Str::uuid(),
-            'type' => \App\Support\MitraApplicationStatusNotification::class,
+            'type' => MitraApplicationStatusNotification::class,
             'notifiable_type' => User::class,
             'notifiable_id' => $mitra->id,
             'data' => json_encode([
@@ -117,7 +118,7 @@ class LandingPageAuthFlowTest extends TestCase
 
         DB::table('notifications')->insert([
             'id' => $notificationId,
-            'type' => \App\Support\MitraApplicationStatusNotification::class,
+            'type' => MitraApplicationStatusNotification::class,
             'notifiable_type' => User::class,
             'notifiable_id' => $mitra->id,
             'data' => json_encode([

@@ -208,7 +208,7 @@ class WhiteBoxWithdrawTest extends TestCase
             'wallet_id' => $userId,
             'amount' => $amount,
             'transaction_type' => 'demo_topup',
-            'idempotency_key' => $idempotencyKey . ':' . $userId,
+            'idempotency_key' => $idempotencyKey.':'.$userId,
             'reference_order_id' => null,
             'reference_withdraw_id' => null,
             'description' => 'Saldo awal white box withdraw',

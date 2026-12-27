@@ -102,4 +102,3 @@ class DisputeFlowTest extends TestCase
         $response->assertSessionHasErrors('dispute');
     }
 }
-

@@ -1,4 +1,5 @@
 <?php
+
 /* =========================================================
  | 1) create_refunds_table.php
  | Refund untuk order (audit + bukti transfer balik)
@@ -6,10 +7,11 @@
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration {
+return new class extends Migration
+{
     public function up(): void
     {
         Schema::create('refunds', function (Blueprint $table) {
@@ -45,9 +47,9 @@ return new class extends Migration {
             $table->index('seller_id');
         });
 
-        DB::statement("ALTER TABLE refunds
+        DB::statement('ALTER TABLE refunds
             ADD CONSTRAINT chk_refunds_amount
-            CHECK (amount > 0)");
+            CHECK (amount > 0)');
 
         DB::statement("ALTER TABLE refunds
             ADD CONSTRAINT chk_refunds_status
@@ -56,8 +58,8 @@ return new class extends Migration {
 
     public function down(): void
     {
-        DB::statement("ALTER TABLE refunds DROP CONSTRAINT IF EXISTS chk_refunds_status");
-        DB::statement("ALTER TABLE refunds DROP CONSTRAINT IF EXISTS chk_refunds_amount");
+        DB::statement('ALTER TABLE refunds DROP CONSTRAINT IF EXISTS chk_refunds_status');
+        DB::statement('ALTER TABLE refunds DROP CONSTRAINT IF EXISTS chk_refunds_amount');
         Schema::dropIfExists('refunds');
     }
 };

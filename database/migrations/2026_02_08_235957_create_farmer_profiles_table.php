@@ -1,4 +1,5 @@
 <?php
+
 /* =========================================================
  | 4) create_farmer_profiles_table.php
  ========================================================= */
@@ -7,7 +8,8 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration {
+return new class extends Migration
+{
     public function up(): void
     {
         Schema::create('farmer_profiles', function (Blueprint $table) {

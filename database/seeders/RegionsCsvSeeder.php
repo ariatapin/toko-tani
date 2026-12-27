@@ -11,9 +11,9 @@ class RegionsCsvSeeder extends Seeder
     {
         $base = database_path('seeders/data');
 
-        $this->seedProvinces($base . '/provinces.csv');
-        $this->seedCities($base . '/cities.csv');
-        $this->seedDistricts($base . '/districts.csv');
+        $this->seedProvinces($base.'/provinces.csv');
+        $this->seedCities($base.'/cities.csv');
+        $this->seedDistricts($base.'/districts.csv');
     }
 
     private function seedProvinces(string $path): void
@@ -80,7 +80,7 @@ class RegionsCsvSeeder extends Seeder
 
     private function readCsv(string $path): array
     {
-        if (!file_exists($path)) {
+        if (! file_exists($path)) {
             throw new \RuntimeException("CSV tidak ditemukan: {$path}");
         }
 
@@ -90,32 +90,38 @@ class RegionsCsvSeeder extends Seeder
         }
 
         $header = fgetcsv($fh);
-        if (!$header) {
+        if (! $header) {
             fclose($fh);
             throw new \RuntimeException("CSV kosong / header tidak valid: {$path}");
         }
 
         // normalize header
-        $header = array_map(fn($h) => trim($h), $header);
+        $header = array_map(fn ($h) => trim($h), $header);
 
         $rows = [];
         while (($line = fgetcsv($fh)) !== false) {
-            if (count($line) === 1 && trim((string)$line[0]) === '') {
+            if (count($line) === 1 && trim((string) $line[0]) === '') {
                 continue;
             }
-            $line = array_map(fn($v) => is_string($v) ? trim($v) : $v, $line);
+            $line = array_map(fn ($v) => is_string($v) ? trim($v) : $v, $line);
             $rows[] = array_combine($header, $line);
         }
 
         fclose($fh);
+
         return $rows;
     }
 
     private function toFloatOrNull($v): ?float
     {
-        if ($v === null) return null;
+        if ($v === null) {
+            return null;
+        }
         $v = trim((string) $v);
-        if ($v === '') return null;
+        if ($v === '') {
+            return null;
+        }
+
         return (float) $v;
     }
 }

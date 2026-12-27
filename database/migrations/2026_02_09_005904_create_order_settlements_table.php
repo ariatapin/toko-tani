@@ -2,10 +2,11 @@
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration {
+return new class extends Migration
+{
     public function up(): void
     {
         Schema::create('order_settlements', function (Blueprint $table) {
@@ -42,17 +43,17 @@ return new class extends Migration {
             ADD CONSTRAINT chk_order_settlements_status
             CHECK (status IN ('pending','ready','paid','refunded'))");
 
-        DB::statement("ALTER TABLE order_settlements
+        DB::statement('ALTER TABLE order_settlements
             ADD CONSTRAINT chk_order_settlements_amounts
             CHECK (
                 gross_amount >= 0 AND platform_fee >= 0 AND affiliate_commission >= 0 AND net_to_seller >= 0
-            )");
+            )');
     }
 
     public function down(): void
     {
-        DB::statement("ALTER TABLE order_settlements DROP CONSTRAINT IF EXISTS chk_order_settlements_amounts");
-        DB::statement("ALTER TABLE order_settlements DROP CONSTRAINT IF EXISTS chk_order_settlements_status");
+        DB::statement('ALTER TABLE order_settlements DROP CONSTRAINT IF EXISTS chk_order_settlements_amounts');
+        DB::statement('ALTER TABLE order_settlements DROP CONSTRAINT IF EXISTS chk_order_settlements_status');
         Schema::dropIfExists('order_settlements');
     }
 };

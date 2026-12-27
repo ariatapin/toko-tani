@@ -281,7 +281,7 @@ class AdminProcurementModuleTest extends TestCase
 
         $response->assertOk();
         $response->assertSee('PROCESSING');
-        $response->assertSee('#' . $orderId);
+        $response->assertSee('#'.$orderId);
     }
 
     public function test_admin_can_open_procurement_order_detail_with_audit_log(): void

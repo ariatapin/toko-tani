@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Schema;
 class WithdrawBankAccountService
 {
     private const PRIMARY_TABLE = 'withdraw_bank_accounts';
+
     private const LEGACY_TABLE = 'farmer_profiles';
 
     /**
@@ -160,6 +161,7 @@ class WithdrawBankAccountService
             DB::table($table)
                 ->where('user_id', $userId)
                 ->update($payload);
+
             return;
         }
 
@@ -192,6 +194,7 @@ class WithdrawBankAccountService
     private function nullIfEmpty(mixed $value): ?string
     {
         $trimmed = trim((string) $value);
+
         return $trimmed !== '' ? $trimmed : null;
     }
 }

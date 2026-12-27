@@ -85,5 +85,4 @@ class MitraDashboardTest extends TestCase
         $response->assertSee('Produk B');
         $response->assertDontSee(route('notifications.index', ['type' => 'all']));
     }
-
 }

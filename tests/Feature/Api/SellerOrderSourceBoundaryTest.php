@@ -79,7 +79,7 @@ class SellerOrderSourceBoundaryTest extends TestCase
 
         Sanctum::actingAs($seller);
 
-        $response = $this->postJson('/api/seller/orders/' . $orderId . '/mark-packed');
+        $response = $this->postJson('/api/seller/orders/'.$orderId.'/mark-packed');
 
         $response->assertStatus(403)
             ->assertJsonPath('success', false);
@@ -104,4 +104,3 @@ class SellerOrderSourceBoundaryTest extends TestCase
         ]);
     }
 }
-

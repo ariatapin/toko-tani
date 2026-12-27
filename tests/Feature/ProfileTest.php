@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\User;
+use App\Services\Location\LocationResolver;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\URL;
@@ -238,7 +239,7 @@ class ProfileTest extends TestCase
             'lng' => 107.6500000,
         ]);
 
-        $location = app(\App\Services\Location\LocationResolver::class)->forUser($user);
+        $location = app(LocationResolver::class)->forUser($user);
 
         $this->assertSame('district', $location['type']);
         $this->assertSame(3273010, (int) $location['id']);
@@ -295,7 +296,7 @@ class ProfileTest extends TestCase
             'lng' => null,
         ]);
 
-        $location = app(\App\Services\Location\LocationResolver::class)->forUser($user);
+        $location = app(LocationResolver::class)->forUser($user);
 
         $this->assertSame('district', $location['type']);
         $this->assertSame(3374010, (int) $location['id']);
@@ -403,7 +404,7 @@ class ProfileTest extends TestCase
             'lng' => 106.8166667,
         ]);
 
-        $location = app(\App\Services\Location\LocationResolver::class)->forUser($user);
+        $location = app(LocationResolver::class)->forUser($user);
 
         $this->assertSame('district', $location['type']);
         $this->assertSame(3671010, (int) $location['id']);

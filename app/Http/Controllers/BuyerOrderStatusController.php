@@ -31,7 +31,9 @@ class BuyerOrderStatusController extends Controller
         return DB::transaction(function () use ($buyer, $orderId) {
 
             $order = DB::table('orders')->where('id', $orderId)->lockForUpdate()->first();
-            if (!$order) throw ValidationException::withMessages(['order' => 'Order tidak ditemukan']);
+            if (! $order) {
+                throw ValidationException::withMessages(['order' => 'Order tidak ditemukan']);
+            }
 
             Gate::forUser($buyer)->authorize('order-belongs-to-buyer', $order);
 
@@ -58,7 +60,7 @@ class BuyerOrderStatusController extends Controller
                 actorRole: (string) $buyer->role,
                 note: 'Buyer mengonfirmasi pesanan diterima.'
             );
-            
+
             $this->settlement->settleIfEligible($orderId);
 
             return $this->apiSuccess([

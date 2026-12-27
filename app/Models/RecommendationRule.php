@@ -22,4 +22,3 @@ class RecommendationRule extends Model
         'settings' => 'array',
     ];
 }
-

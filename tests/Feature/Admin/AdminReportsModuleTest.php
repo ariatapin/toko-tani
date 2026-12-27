@@ -29,31 +29,31 @@ class AdminReportsModuleTest extends TestCase
         $seller = User::factory()->create(['role' => 'mitra']);
 
         $orderA = DB::table('orders')->insertGetId([
-                'buyer_id' => $buyer->id,
-                'seller_id' => $seller->id,
-                'order_source' => 'farmer_p2p',
-                'total_amount' => 100000,
-                'payment_status' => 'paid',
-                'order_status' => 'completed',
-                'payment_proof_url' => null,
-                'shipping_status' => 'delivered',
-                'resi_number' => 'RESI-1',
-                'created_at' => now()->subDays(1),
-                'updated_at' => now()->subDays(1),
+            'buyer_id' => $buyer->id,
+            'seller_id' => $seller->id,
+            'order_source' => 'farmer_p2p',
+            'total_amount' => 100000,
+            'payment_status' => 'paid',
+            'order_status' => 'completed',
+            'payment_proof_url' => null,
+            'shipping_status' => 'delivered',
+            'resi_number' => 'RESI-1',
+            'created_at' => now()->subDays(1),
+            'updated_at' => now()->subDays(1),
         ]);
 
         $orderB = DB::table('orders')->insertGetId([
-                'buyer_id' => $buyer->id,
-                'seller_id' => $seller->id,
-                'order_source' => 'store_online',
-                'total_amount' => 50000,
-                'payment_status' => 'paid',
-                'order_status' => 'completed',
-                'payment_proof_url' => null,
-                'shipping_status' => 'delivered',
-                'resi_number' => null,
-                'created_at' => now()->subDays(20),
-                'updated_at' => now()->subDays(20),
+            'buyer_id' => $buyer->id,
+            'seller_id' => $seller->id,
+            'order_source' => 'store_online',
+            'total_amount' => 50000,
+            'payment_status' => 'paid',
+            'order_status' => 'completed',
+            'payment_proof_url' => null,
+            'shipping_status' => 'delivered',
+            'resi_number' => null,
+            'created_at' => now()->subDays(20),
+            'updated_at' => now()->subDays(20),
         ]);
 
         $disputeA = DB::table('disputes')->insertGetId([

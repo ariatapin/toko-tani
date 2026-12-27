@@ -7,7 +7,9 @@ use Illuminate\Database\Eloquent\Model;
 class ConsumerProfile extends Model
 {
     protected $table = 'consumer_profiles';
+
     protected $primaryKey = 'user_id';
+
     public $incrementing = false;
 
     protected $fillable = [

@@ -15,6 +15,7 @@ class RegionController extends Controller
     public function provinces()
     {
         $rows = Province::select('id', 'name')->orderBy('name')->get();
+
         return $this->apiSuccess($rows, 'Data provinsi berhasil diambil.');
     }
 
@@ -24,6 +25,7 @@ class RegionController extends Controller
             ->where('province_id', $province)
             ->orderBy('name')
             ->get();
+
         return $this->apiSuccess($rows, 'Data kota berhasil diambil.');
     }
 
@@ -33,6 +35,7 @@ class RegionController extends Controller
             ->where('city_id', $city)
             ->orderBy('name')
             ->get();
+
         return $this->apiSuccess($rows, 'Data kecamatan berhasil diambil.');
     }
 }

@@ -16,6 +16,7 @@ use Illuminate\Validation\ValidationException;
 class MitraOrderWorkflowService
 {
     private const MITRA_ORDER_SOURCE = 'store_online';
+
     private const MITRA_PAYMENT_METHOD = 'bank_transfer';
 
     public function __construct(
@@ -305,7 +306,7 @@ class MitraOrderWorkflowService
             ->where('type', PaymentOrderStatusNotification::class)
             ->where('notifiable_type', User::class)
             ->where('notifiable_id', $buyerUserId)
-            ->where('data', 'like', '%"dispatch_key":"' . $dispatchKey . '"%')
+            ->where('data', 'like', '%"dispatch_key":"'.$dispatchKey.'"%')
             ->exists();
 
         if ($alreadyDispatched) {

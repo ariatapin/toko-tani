@@ -49,4 +49,3 @@ class StoreProductPolicyTest extends TestCase
         $response->assertSee('Produk Saya');
     }
 }
-

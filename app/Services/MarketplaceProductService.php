@@ -105,7 +105,7 @@ class MarketplaceProductService
         }
 
         if ($storeName === null || $storeName === '') {
-            $storeName = 'Toko ' . trim((string) ($row->name ?? 'Marketplace'));
+            $storeName = 'Toko '.trim((string) ($row->name ?? 'Marketplace'));
         }
 
         $rating = $this->userRatings->summaryForUser($sellerId);
@@ -268,7 +268,7 @@ class MarketplaceProductService
         $galleryImages = $this->storeGalleryImages($productId);
         $storeName = trim((string) ($row->store_name ?? ''));
         if ($storeName === '') {
-            $storeName = 'Toko ' . trim((string) ($row->seller_name ?? 'Mitra'));
+            $storeName = 'Toko '.trim((string) ($row->seller_name ?? 'Mitra'));
         }
 
         return $this->mapProductRow(
@@ -315,7 +315,7 @@ class MarketplaceProductService
             return null;
         }
 
-        $storeName = 'Toko ' . trim((string) ($row->seller_name ?? 'Penjual'));
+        $storeName = 'Toko '.trim((string) ($row->seller_name ?? 'Penjual'));
 
         return $this->mapProductRow(
             row: $row,
@@ -394,7 +394,7 @@ class MarketplaceProductService
             ->map(function ($row) {
                 $storeName = trim((string) ($row->store_name ?? ''));
                 if ($storeName === '') {
-                    $storeName = 'Toko ' . trim((string) ($row->seller_name ?? 'Mitra'));
+                    $storeName = 'Toko '.trim((string) ($row->seller_name ?? 'Mitra'));
                 }
 
                 return $this->mapProductRow(
@@ -452,7 +452,7 @@ class MarketplaceProductService
                     row: $row,
                     productType: 'farmer',
                     sellerType: 'seller',
-                    storeName: 'Toko ' . trim((string) ($row->seller_name ?? 'Penjual')),
+                    storeName: 'Toko '.trim((string) ($row->seller_name ?? 'Penjual')),
                     galleryImages: []
                 );
             })
@@ -503,9 +503,9 @@ class MarketplaceProductService
                 ? trim((string) ($row->description ?? ''))
                 : 'Deskripsi produk belum diisi oleh pemilik toko.',
             'price' => (float) ($row->price ?? 0),
-            'price_label' => 'Rp' . number_format((float) ($row->price ?? 0), 0, ',', '.'),
+            'price_label' => 'Rp'.number_format((float) ($row->price ?? 0), 0, ',', '.'),
             'stock_qty' => $stockQty,
-            'stock_label' => number_format($stockQty, 0, ',', '.') . ' ' . $unit,
+            'stock_label' => number_format($stockQty, 0, ',', '.').' '.$unit,
             'unit' => $unit,
             'is_active' => $isActive,
             'can_buy' => $isActive && $stockQty > 0,
@@ -543,7 +543,7 @@ class MarketplaceProductService
             return null;
         }
 
-        return trim((trim($cityType) !== '' ? trim($cityType) . ' ' : '') . $cityName);
+        return trim((trim($cityType) !== '' ? trim($cityType).' ' : '').$cityName);
     }
 
     private function formatReviewDate(string $rawDate): string
@@ -574,14 +574,14 @@ class MarketplaceProductService
         if (Str::startsWith($image, ['/storage/', 'storage/'])) {
             $relativePath = ltrim(Str::replaceFirst('storage/', '', ltrim($image, '/')), '/');
             if ($relativePath !== '' && Storage::disk('public')->exists($relativePath)) {
-                return asset('storage/' . $relativePath);
+                return asset('storage/'.$relativePath);
             }
 
             return $this->defaultImageSource();
         }
 
         if (Storage::disk('public')->exists(ltrim($image, '/'))) {
-            return asset('storage/' . ltrim($image, '/'));
+            return asset('storage/'.ltrim($image, '/'));
         }
 
         if (Str::startsWith($image, '/')) {
@@ -612,7 +612,7 @@ class MarketplaceProductService
             }
 
             if (Storage::disk('public')->exists(ltrim($avatarPath, '/'))) {
-                return asset('storage/' . ltrim($avatarPath, '/'));
+                return asset('storage/'.ltrim($avatarPath, '/'));
             }
         }
 
@@ -637,19 +637,20 @@ class MarketplaceProductService
             return 'Belum tersedia';
         }
 
-        $years = $joined->diffInYears(now());
+        $now = now();
+        $years = (int) $joined->diffInYears($now, true);
         if ($years > 0) {
-            return $years . ' tahun lalu';
+            return $years.' tahun lalu';
         }
 
-        $months = $joined->diffInMonths(now());
+        $months = (int) $joined->diffInMonths($now, true);
         if ($months > 0) {
-            return $months . ' bulan lalu';
+            return $months.' bulan lalu';
         }
 
-        $days = max(1, $joined->diffInDays(now()));
+        $days = max(1, (int) $joined->diffInDays($now, true));
 
-        return $days . ' hari lalu';
+        return $days.' hari lalu';
     }
 
     private function buildWhatsappChatUrl(string $phoneNumber, string $storeName): ?string
@@ -661,10 +662,10 @@ class MarketplaceProductService
 
         $storeName = trim($storeName);
         $message = $storeName !== ''
-            ? 'Halo ' . $storeName . ', saya ingin tanya produk di marketplace.'
+            ? 'Halo '.$storeName.', saya ingin tanya produk di marketplace.'
             : 'Halo, saya ingin tanya produk di marketplace.';
 
-        return 'https://wa.me/' . $normalized . '?text=' . rawurlencode($message);
+        return 'https://wa.me/'.$normalized.'?text='.rawurlencode($message);
     }
 
     private function normalizeWhatsappPhone(string $phoneNumber): ?string
@@ -677,7 +678,7 @@ class MarketplaceProductService
         if (Str::startsWith($digits, '+')) {
             $digits = ltrim($digits, '+');
         } elseif (Str::startsWith($digits, '0')) {
-            $digits = '62' . ltrim($digits, '0');
+            $digits = '62'.ltrim($digits, '0');
         }
 
         $digits = preg_replace('/[^0-9]/', '', $digits);

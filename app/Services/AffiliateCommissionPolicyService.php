@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Schema;
 class AffiliateCommissionPolicyService
 {
     private const DEFAULT_MIN_PERCENT = 0.0;
+
     private const DEFAULT_MAX_PERCENT = 100.0;
 
     public function resolveRange(): array
@@ -52,8 +53,8 @@ class AffiliateCommissionPolicyService
 
         return [
             'numeric',
-            'min:' . $min,
-            'max:' . $max,
+            'min:'.$min,
+            'max:'.$max,
         ];
     }
 

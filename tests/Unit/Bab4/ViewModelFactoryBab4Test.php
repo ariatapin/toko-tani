@@ -13,7 +13,7 @@ class ViewModelFactoryBab4Test extends TestCase
 {
     public function test_weather_widget_factory_marks_bmkg_fallback_source_and_handles_invalid_notice_dates(): void
     {
-        $factory = new WeatherWidgetViewModelFactory();
+        $factory = new WeatherWidgetViewModelFactory;
 
         $result = $factory->make(
             loc: [
@@ -54,7 +54,7 @@ class ViewModelFactoryBab4Test extends TestCase
 
     public function test_marketplace_landing_factory_normalizes_invalid_source_and_uses_dashboard_target_for_non_consumer_user(): void
     {
-        $factory = new MarketplaceLandingViewModelFactory();
+        $factory = new MarketplaceLandingViewModelFactory;
         $admin = new User([
             'name' => 'Admin Uji',
             'email' => 'admin@example.test',
@@ -89,7 +89,7 @@ class ViewModelFactoryBab4Test extends TestCase
 
     public function test_admin_dashboard_factory_uses_admin_name_fallback_and_builds_top_priority_from_highest_bar(): void
     {
-        $factory = new AdminDashboardViewModelFactory();
+        $factory = new AdminDashboardViewModelFactory;
 
         $result = $factory->make([
             'pending_affiliate_applications' => 3,

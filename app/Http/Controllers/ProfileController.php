@@ -3,16 +3,16 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\ProfileUpdateRequest;
-use App\Support\NotificationVisibility;
+use App\Services\Location\LocationResolver;
+use App\Services\WalletService;
 use App\Support\AdminWeatherNoticeNotification;
 use App\Support\BehaviorRecommendationNotification;
 use App\Support\MitraApplicationStatusNotification;
+use App\Support\NotificationVisibility;
 use App\Support\PaymentOrderStatusNotification;
-use App\Services\Location\LocationResolver;
-use App\Services\WalletService;
-use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Redirect;
@@ -24,8 +24,7 @@ class ProfileController extends Controller
 {
     public function __construct(
         private readonly WalletService $walletService
-    ) {
-    }
+    ) {}
 
     private const NOTIFICATION_FILTER_ALL = 'all';
 
@@ -102,7 +101,7 @@ class ProfileController extends Controller
         ]);
 
         $oldAvatarPath = trim((string) ($user?->avatar_path ?? ''));
-        $newAvatarPath = (string) $request->file('avatar')->store('avatars/users/' . $user->id, 'public');
+        $newAvatarPath = (string) $request->file('avatar')->store('avatars/users/'.$user->id, 'public');
 
         $user->forceFill([
             'avatar_path' => $newAvatarPath,
@@ -237,7 +236,7 @@ class ProfileController extends Controller
                 'updated_at' => now(),
             ]);
 
-        return Redirect::to(route('program.mitra.form') . '#mitra-notifications')
+        return Redirect::to(route('program.mitra.form').'#mitra-notifications')
             ->with('status', 'Notifikasi pengajuan mitra sudah ditandai sebagai dibaca.');
     }
 
@@ -397,7 +396,7 @@ class ProfileController extends Controller
         if ($path === '') {
             $path = '/';
         } elseif (! str_starts_with($path, '/')) {
-            $path = '/' . ltrim($path, '/');
+            $path = '/'.ltrim($path, '/');
         }
 
         $query = trim((string) ($parsedTarget['query'] ?? ''));

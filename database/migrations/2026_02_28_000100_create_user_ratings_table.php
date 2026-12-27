@@ -5,7 +5,8 @@ use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration {
+return new class extends Migration
+{
     public function up(): void
     {
         Schema::create('user_ratings', function (Blueprint $table) {
@@ -22,14 +23,14 @@ return new class extends Migration {
             $table->index('buyer_id');
         });
 
-        DB::statement("ALTER TABLE user_ratings
+        DB::statement('ALTER TABLE user_ratings
             ADD CONSTRAINT chk_user_ratings_score
-            CHECK (score BETWEEN 1 AND 5)");
+            CHECK (score BETWEEN 1 AND 5)');
     }
 
     public function down(): void
     {
-        DB::statement("ALTER TABLE user_ratings DROP CONSTRAINT IF EXISTS chk_user_ratings_score");
+        DB::statement('ALTER TABLE user_ratings DROP CONSTRAINT IF EXISTS chk_user_ratings_score');
         Schema::dropIfExists('user_ratings');
     }
 };

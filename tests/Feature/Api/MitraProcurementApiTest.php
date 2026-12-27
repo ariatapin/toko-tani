@@ -113,7 +113,7 @@ class MitraProcurementApiTest extends TestCase
 
         Sanctum::actingAs($mitra);
 
-        $response = $this->getJson('/api/mitra/procurement/orders/' . $orderId);
+        $response = $this->getJson('/api/mitra/procurement/orders/'.$orderId);
 
         $response->assertOk()
             ->assertJsonPath('success', true)
@@ -138,7 +138,7 @@ class MitraProcurementApiTest extends TestCase
 
         Sanctum::actingAs($other);
 
-        $response = $this->getJson('/api/mitra/procurement/orders/' . $orderId);
+        $response = $this->getJson('/api/mitra/procurement/orders/'.$orderId);
 
         $response->assertStatus(403)
             ->assertJsonPath('success', false)
@@ -256,7 +256,7 @@ class MitraProcurementApiTest extends TestCase
 
         Sanctum::actingAs($mitra);
 
-        $response = $this->postJson('/api/mitra/procurement/orders/' . $orderId . '/cancel', [
+        $response = $this->postJson('/api/mitra/procurement/orders/'.$orderId.'/cancel', [
             'note' => 'Dibatalkan dari API',
         ]);
 
@@ -291,7 +291,7 @@ class MitraProcurementApiTest extends TestCase
 
         Sanctum::actingAs($other);
 
-        $response = $this->postJson('/api/mitra/procurement/orders/' . $orderId . '/cancel');
+        $response = $this->postJson('/api/mitra/procurement/orders/'.$orderId.'/cancel');
 
         $response->assertStatus(403)
             ->assertJsonPath('success', false);
@@ -312,7 +312,7 @@ class MitraProcurementApiTest extends TestCase
 
         Sanctum::actingAs($mitra);
 
-        $response = $this->postJson('/api/mitra/procurement/orders/' . $orderId . '/cancel');
+        $response = $this->postJson('/api/mitra/procurement/orders/'.$orderId.'/cancel');
 
         $response->assertStatus(422)
             ->assertJsonPath('success', false)
@@ -367,7 +367,7 @@ class MitraProcurementApiTest extends TestCase
 
         Sanctum::actingAs($mitra);
 
-        $response = $this->postJson('/api/mitra/procurement/orders/' . $orderId . '/cancel');
+        $response = $this->postJson('/api/mitra/procurement/orders/'.$orderId.'/cancel');
 
         $response->assertStatus(422)
             ->assertJsonPath('success', false)
@@ -392,7 +392,7 @@ class MitraProcurementApiTest extends TestCase
             'wallet_id' => $mitra->id,
             'amount' => 200000,
             'transaction_type' => 'demo_topup',
-            'idempotency_key' => 'test:procurement:api:wallet:topup:' . $mitra->id,
+            'idempotency_key' => 'test:procurement:api:wallet:topup:'.$mitra->id,
             'reference_order_id' => null,
             'reference_withdraw_id' => null,
             'description' => 'Topup saldo mitra API',
@@ -419,7 +419,7 @@ class MitraProcurementApiTest extends TestCase
 
         Sanctum::actingAs($mitra);
 
-        $response = $this->postJson('/api/mitra/procurement/orders/' . $orderId . '/submit-payment', [
+        $response = $this->postJson('/api/mitra/procurement/orders/'.$orderId.'/submit-payment', [
             'payment_method' => 'wallet',
             'paid_amount' => 150000,
             'payment_note' => 'Bayar API via wallet',
@@ -459,7 +459,7 @@ class MitraProcurementApiTest extends TestCase
             'wallet_id' => $mitra->id,
             'amount' => 70000,
             'transaction_type' => 'demo_topup',
-            'idempotency_key' => 'test:procurement:api:wallet:insufficient:' . $mitra->id,
+            'idempotency_key' => 'test:procurement:api:wallet:insufficient:'.$mitra->id,
             'reference_order_id' => null,
             'reference_withdraw_id' => null,
             'description' => 'Topup saldo kurang API',
@@ -486,7 +486,7 @@ class MitraProcurementApiTest extends TestCase
 
         Sanctum::actingAs($mitra);
 
-        $response = $this->postJson('/api/mitra/procurement/orders/' . $orderId . '/submit-payment', [
+        $response = $this->postJson('/api/mitra/procurement/orders/'.$orderId.'/submit-payment', [
             'payment_method' => 'wallet',
             'paid_amount' => 120000,
         ]);
@@ -518,7 +518,7 @@ class MitraProcurementApiTest extends TestCase
             'wallet_id' => $mitra->id,
             'amount' => 200000,
             'transaction_type' => 'demo_topup',
-            'idempotency_key' => 'test:procurement:api:wallet:demo-off:' . $mitra->id,
+            'idempotency_key' => 'test:procurement:api:wallet:demo-off:'.$mitra->id,
             'reference_order_id' => null,
             'reference_withdraw_id' => null,
             'description' => 'Topup saldo mitra API demo off',
@@ -545,7 +545,7 @@ class MitraProcurementApiTest extends TestCase
 
         Sanctum::actingAs($mitra);
 
-        $response = $this->postJson('/api/mitra/procurement/orders/' . $orderId . '/submit-payment', [
+        $response = $this->postJson('/api/mitra/procurement/orders/'.$orderId.'/submit-payment', [
             'payment_method' => 'wallet',
             'paid_amount' => 150000,
         ]);
@@ -590,7 +590,7 @@ class MitraProcurementApiTest extends TestCase
 
         Sanctum::actingAs($mitra);
 
-        $response = $this->postJson('/api/mitra/procurement/orders/' . $orderId . '/submit-payment', [
+        $response = $this->postJson('/api/mitra/procurement/orders/'.$orderId.'/submit-payment', [
             'payment_method' => 'bank_transfer',
             'paid_amount' => 170000,
             'payment_note' => 'Nominal tidak penuh',
@@ -655,7 +655,7 @@ class MitraProcurementApiTest extends TestCase
 
         Sanctum::actingAs($mitra);
 
-        $response = $this->postJson('/api/mitra/procurement/orders/' . $orderId . '/confirm-received', [
+        $response = $this->postJson('/api/mitra/procurement/orders/'.$orderId.'/confirm-received', [
             'note' => 'Diterima via API.',
         ]);
 

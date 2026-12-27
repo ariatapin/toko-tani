@@ -3,7 +3,8 @@
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Support\Facades\DB;
 
-return new class extends Migration {
+return new class extends Migration
+{
     public function up(): void
     {
         DB::statement("
@@ -19,4 +20,3 @@ return new class extends Migration {
         DB::statement('DROP INDEX IF EXISTS wallet_transactions_order_wallet_type_settlement_unique');
     }
 };
-

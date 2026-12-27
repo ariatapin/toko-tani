@@ -44,7 +44,7 @@ class AffiliateReferralFlowTest extends TestCase
         $refCode = app(AffiliateReferralService::class)->encodeReferralCode($affiliate->id);
 
         $this->actingAs($buyer)
-            ->get('/?ref=' . $refCode)
+            ->get('/?ref='.$refCode)
             ->assertOk();
 
         $this->actingAs($buyer)
@@ -121,7 +121,7 @@ class AffiliateReferralFlowTest extends TestCase
         $refCode = app(AffiliateReferralService::class)->encodeReferralCode($affiliate->id);
 
         $this->actingAs($buyer)
-            ->get('/?ref=' . $refCode)
+            ->get('/?ref='.$refCode)
             ->assertOk();
 
         $this->actingAs($buyer)
@@ -171,7 +171,7 @@ class AffiliateReferralFlowTest extends TestCase
         $refCode = app(AffiliateReferralService::class)->encodeReferralCode($affiliateBuyer->id);
 
         $this->actingAs($affiliateBuyer)
-            ->get('/?ref=' . $refCode)
+            ->get('/?ref='.$refCode)
             ->assertOk();
 
         $this->actingAs($affiliateBuyer)
@@ -233,7 +233,7 @@ class AffiliateReferralFlowTest extends TestCase
         $refCode = app(AffiliateReferralService::class)->encodeReferralCode($affiliate->id);
 
         $this->actingAs($buyer)
-            ->get('/?ref=' . $refCode)
+            ->get('/?ref='.$refCode)
             ->assertOk();
 
         $this->actingAs($buyer)

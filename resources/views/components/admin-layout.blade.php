@@ -323,5 +323,3 @@
     @livewireScripts
 </body>
 </html>
-
-

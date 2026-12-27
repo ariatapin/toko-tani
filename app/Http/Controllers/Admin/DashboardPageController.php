@@ -7,6 +7,7 @@ use App\Models\User;
 use App\Services\WalletService;
 use App\Services\Weather\WeatherAlertEngine;
 use App\Support\AdminDashboardViewModelFactory;
+use App\Support\DemoUserProvisioner;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -28,7 +29,7 @@ class DashboardPageController extends Controller
             app()->environment('local')
             && Str::endsWith((string) ($adminUser?->email ?? ''), '@demo.test')
         ) {
-            app(\App\Support\DemoUserProvisioner::class)->ensureUsers();
+            app(DemoUserProvisioner::class)->ensureUsers();
         }
 
         $demoAdminBalance = $this->resolveAdminWalletBalance((int) ($adminUser?->id ?? 0));

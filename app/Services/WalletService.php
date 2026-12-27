@@ -6,8 +6,7 @@ class WalletService
 {
     public function __construct(
         private readonly WalletLedgerService $ledger
-    ) {
-    }
+    ) {}
 
     public function getBalance(int $userId): float
     {

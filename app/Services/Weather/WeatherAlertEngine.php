@@ -11,7 +11,7 @@ class WeatherAlertEngine
     public function evaluateForecast(array $forecast): array
     {
         $list = $forecast['list'] ?? [];
-        if (!is_array($list) || count($list) === 0) {
+        if (! is_array($list) || count($list) === 0) {
             return [
                 'severity' => 'green',
                 'type' => 'no_data',

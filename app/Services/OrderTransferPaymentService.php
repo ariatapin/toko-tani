@@ -5,8 +5,8 @@ namespace App\Services;
 use App\Models\User;
 use App\Support\OrderStatusHistoryLogger;
 use App\Support\OrderStatusTransition;
-use App\Support\PaymentStatusTransition;
 use App\Support\PaymentOrderStatusNotification;
+use App\Support\PaymentStatusTransition;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
@@ -29,8 +29,7 @@ class OrderTransferPaymentService
         UploadedFile $proofFile,
         float $paidAmount,
         ?string $paymentMethod = null
-    ): array
-    {
+    ): array {
         $storedPath = null;
 
         try {
@@ -75,7 +74,7 @@ class OrderTransferPaymentService
                 }
 
                 $storedPath = $proofFile->store('payment_proofs/orders', 'public');
-                $url = 'storage/' . $storedPath;
+                $url = 'storage/'.$storedPath;
 
                 DB::table('orders')
                     ->where('id', $orderId)
@@ -209,8 +208,8 @@ class OrderTransferPaymentService
         $orderId = (int) $order->id;
         $dispatchPrefix = "payment:order:{$orderId}:pending";
         $methodLabel = $this->paymentMethods->label($paymentMethod);
-        $paidAmountLabel = 'Rp' . number_format($paidAmount, 0, ',', '.');
-        $buyerDispatchKey = $dispatchPrefix . ':buyer';
+        $paidAmountLabel = 'Rp'.number_format($paidAmount, 0, ',', '.');
+        $buyerDispatchKey = $dispatchPrefix.':buyer';
 
         $this->notifyPaymentStatusOnce($buyer, $buyerDispatchKey, new PaymentOrderStatusNotification(
             status: 'pending',
@@ -226,7 +225,7 @@ class OrderTransferPaymentService
 
         $seller = User::query()->find((int) $order->seller_id);
         if ($seller) {
-            $sellerDispatchKey = $dispatchPrefix . ':seller';
+            $sellerDispatchKey = $dispatchPrefix.':seller';
             $this->notifyPaymentStatusOnce($seller, $sellerDispatchKey, new PaymentOrderStatusNotification(
                 status: 'pending',
                 title: "Bukti pembayaran baru order #{$orderId}",
@@ -249,7 +248,7 @@ class OrderTransferPaymentService
                 continue;
             }
 
-            $adminDispatchKey = $dispatchPrefix . ':admin';
+            $adminDispatchKey = $dispatchPrefix.':admin';
             $this->notifyPaymentStatusOnce($admin, $adminDispatchKey, new PaymentOrderStatusNotification(
                 status: 'pending',
                 title: "Order #{$orderId} menunggu verifikasi",
@@ -279,11 +278,11 @@ class OrderTransferPaymentService
         $paymentMethod = $this->paymentMethods->normalize((string) ($order->payment_method ?? null));
         $methodLabel = $this->paymentMethods->label($paymentMethod);
         $paidAmount = (float) ($order->paid_amount ?? 0);
-        $paidAmountLabel = 'Rp' . number_format($paidAmount, 0, ',', '.');
+        $paidAmountLabel = 'Rp'.number_format($paidAmount, 0, ',', '.');
 
         $buyer = User::query()->find((int) $order->buyer_id);
         if ($buyer) {
-            $buyerDispatchKey = $dispatchPrefix . ':buyer';
+            $buyerDispatchKey = $dispatchPrefix.':buyer';
             $this->notifyPaymentStatusOnce($buyer, $buyerDispatchKey, new PaymentOrderStatusNotification(
                 status: 'approved',
                 title: "Pembayaran order #{$orderId} sudah diverifikasi",
@@ -306,7 +305,7 @@ class OrderTransferPaymentService
                 continue;
             }
 
-            $adminDispatchKey = $dispatchPrefix . ':admin';
+            $adminDispatchKey = $dispatchPrefix.':admin';
             $this->notifyPaymentStatusOnce($admin, $adminDispatchKey, new PaymentOrderStatusNotification(
                 status: 'approved',
                 title: "Pembayaran order #{$orderId} terverifikasi",
@@ -331,7 +330,7 @@ class OrderTransferPaymentService
             ->where('type', PaymentOrderStatusNotification::class)
             ->where('notifiable_type', User::class)
             ->where('notifiable_id', (int) $user->id)
-            ->where('data', 'like', '%"dispatch_key":"' . $dispatchKey . '"%')
+            ->where('data', 'like', '%"dispatch_key":"'.$dispatchKey.'"%')
             ->exists();
 
         if ($alreadyDispatched) {
@@ -356,7 +355,7 @@ class OrderTransferPaymentService
         }
 
         if ($this->roleAccess->canAccessSeller($user)) {
-            return route('seller.dashboard', absolute: false) . '#seller-order-latest';
+            return route('seller.dashboard', absolute: false).'#seller-order-latest';
         }
 
         return route('dashboard', absolute: false);

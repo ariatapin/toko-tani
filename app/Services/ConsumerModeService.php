@@ -74,15 +74,17 @@ class ConsumerModeService
 
     public function approveMode(User $admin, int $userId, string $mode): void
     {
-        if (!$admin->isAdmin()) abort(403);
+        if (! $admin->isAdmin()) {
+            abort(403);
+        }
 
-        if (!in_array($mode, ['affiliate', 'farmer_seller'], true)) {
+        if (! in_array($mode, ['affiliate', 'farmer_seller'], true)) {
             throw ValidationException::withMessages(['mode' => 'Mode tidak valid']);
         }
 
         DB::transaction(function () use ($userId, $mode) {
             $profile = DB::table('consumer_profiles')->where('user_id', $userId)->lockForUpdate()->first();
-            if (!$profile) {
+            if (! $profile) {
                 throw ValidationException::withMessages(['user' => 'Consumer profile tidak ditemukan']);
             }
 
@@ -105,11 +107,13 @@ class ConsumerModeService
 
     public function rejectMode(User $admin, int $userId): void
     {
-        if (!$admin->isAdmin()) abort(403);
+        if (! $admin->isAdmin()) {
+            abort(403);
+        }
 
         DB::transaction(function () use ($userId) {
             $profile = DB::table('consumer_profiles')->where('user_id', $userId)->lockForUpdate()->first();
-            if (!$profile) {
+            if (! $profile) {
                 throw ValidationException::withMessages(['user' => 'Consumer profile tidak ditemukan']);
             }
 
@@ -136,7 +140,9 @@ class ConsumerModeService
     private function getOrCreateConsumerProfile(User $user)
     {
         $profile = DB::table('consumer_profiles')->where('user_id', $user->id)->first();
-        if ($profile) return $profile;
+        if ($profile) {
+            return $profile;
+        }
 
         DB::table('consumer_profiles')->insert([
             'user_id' => $user->id,
@@ -155,7 +161,7 @@ class ConsumerModeService
     {
         // pending => tidak boleh request apa pun
         if ($profile->mode_status === 'pending') {
-            if (!empty($profile->requested_mode) && $profile->requested_mode !== $targetMode) {
+            if (! empty($profile->requested_mode) && $profile->requested_mode !== $targetMode) {
                 throw ValidationException::withMessages([
                     'mode_status' => "Pengajuan {$profile->requested_mode} masih pending. Mode lain tidak bisa diajukan.",
                 ]);

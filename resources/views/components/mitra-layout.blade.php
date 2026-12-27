@@ -186,5 +186,3 @@
     @livewireScripts
 </body>
 </html>
-
-

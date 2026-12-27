@@ -33,11 +33,11 @@ class MitraApplicationStatusNotification extends Notification
     {
         $mail = (new MailMessage)
             ->subject($this->title)
-            ->greeting('Halo ' . ($notifiable->name ?? 'User') . ',')
+            ->greeting('Halo '.($notifiable->name ?? 'User').',')
             ->line($this->message);
 
         if (! empty($this->notes)) {
-            $mail->line('Catatan admin: ' . $this->notes);
+            $mail->line('Catatan admin: '.$this->notes);
         }
 
         return $mail

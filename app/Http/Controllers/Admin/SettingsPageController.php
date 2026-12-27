@@ -69,5 +69,4 @@ class SettingsPageController extends Controller
 
         return back()->with('status', 'Status otomasi role berhasil diperbarui.');
     }
-
 }

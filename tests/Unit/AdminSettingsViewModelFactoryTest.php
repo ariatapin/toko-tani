@@ -12,7 +12,7 @@ class AdminSettingsViewModelFactoryTest extends TestCase
     public function test_it_maps_mitra_flag_and_announcements(): void
     {
         Carbon::setTestNow('2026-02-16 12:00:00');
-        $factory = new AdminSettingsViewModelFactory();
+        $factory = new AdminSettingsViewModelFactory;
 
         $result = $factory->make(
             mitraFlag: [

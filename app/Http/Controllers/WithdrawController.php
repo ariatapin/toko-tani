@@ -4,9 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Http\Controllers\Concerns\ApiResponse;
 use App\Models\User;
+use App\Services\WalletService;
 use App\Services\WithdrawBankAccountService;
 use App\Services\WithdrawPolicyService;
-use App\Services\WalletService;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -49,7 +49,7 @@ class WithdrawController extends Controller
                 ->orderBy('id')
                 ->first(['id']);
             $adminProfile = $admin ? DB::table('admin_profiles')->where('user_id', $admin->id)->first() : null;
-            $minWithdraw = (float)($adminProfile?->min_withdraw_amount ?? 0);
+            $minWithdraw = (float) ($adminProfile?->min_withdraw_amount ?? 0);
 
             $amount = round((float) $request->amount, 2);
 
@@ -112,7 +112,7 @@ class WithdrawController extends Controller
             ]);
 
             return $this->responseForUi($request, 'Permintaan withdraw berhasil dibuat.', [
-                'withdraw_request_id' => $id, 
+                'withdraw_request_id' => $id,
                 'status' => 'pending',
                 'balance_before' => $balance,
                 'reserved_before' => $reservedAmount,

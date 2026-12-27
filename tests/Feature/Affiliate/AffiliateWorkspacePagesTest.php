@@ -129,7 +129,7 @@ class AffiliateWorkspacePagesTest extends TestCase
                 'wallet_id' => $affiliate->id,
                 'amount' => 250000,
                 'transaction_type' => 'demo_topup',
-                'idempotency_key' => 'test:affiliate:workspace:wallet:topup:' . $affiliate->id,
+                'idempotency_key' => 'test:affiliate:workspace:wallet:topup:'.$affiliate->id,
                 'reference_order_id' => null,
                 'reference_withdraw_id' => null,
                 'description' => 'Topup awal',
@@ -140,7 +140,7 @@ class AffiliateWorkspacePagesTest extends TestCase
                 'wallet_id' => $affiliate->id,
                 'amount' => 30000,
                 'transaction_type' => 'affiliate_commission',
-                'idempotency_key' => 'test:affiliate:workspace:wallet:commission:' . $affiliate->id,
+                'idempotency_key' => 'test:affiliate:workspace:wallet:commission:'.$affiliate->id,
                 'reference_order_id' => null,
                 'reference_withdraw_id' => null,
                 'description' => 'Komisi demo',
@@ -329,7 +329,7 @@ class AffiliateWorkspacePagesTest extends TestCase
         for ($i = 1; $i <= 6; $i++) {
             $productId = (int) DB::table('store_products')->insertGetId([
                 'mitra_id' => $mitra->id,
-                'name' => 'Produk Dashboard Aktif #' . $i,
+                'name' => 'Produk Dashboard Aktif #'.$i,
                 'description' => 'Produk aktif untuk uji batas dashboard.',
                 'price' => 50000 + ($i * 1000),
                 'stock_qty' => 10 + $i,

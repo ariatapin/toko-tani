@@ -7,8 +7,8 @@ use App\Http\Controllers\Controller;
 use App\Http\Controllers\MitraProcurementController;
 use App\Services\Location\LocationResolver;
 use App\Services\Mitra\MitraMetricsService;
-use App\Services\Weather\WeatherService;
 use App\Services\Weather\WeatherAlertEngine;
+use App\Services\Weather\WeatherService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
@@ -23,7 +23,7 @@ class MitraDashboardController extends Controller
         protected WeatherAlertEngine $alertEngine,
         protected MitraMetricsService $metricsService
     ) {}
-    
+
     public function summary(Request $request)
     {
         $user = $request->user();
@@ -54,7 +54,6 @@ class MitraDashboardController extends Controller
         ], 'Ringkasan dashboard mitra berhasil diambil.');
     }
 
-
     public function adminProducts()
     {
         $rows = DB::table('admin_products as product')
@@ -75,12 +74,13 @@ class MitraDashboardController extends Controller
         }
 
         $rows = $rows->orderByDesc('product.id')->get($columns);
+
         return $this->apiSuccess($rows, 'Data produk admin aktif berhasil diambil.');
     }
 
     public function createProcurementOrder(Request $request)
     {
-        return app(\App\Http\Controllers\MitraProcurementController::class)->createOrder($request);
+        return app(MitraProcurementController::class)->createOrder($request);
     }
 
     public function procurementOrders(Request $request)
@@ -125,6 +125,7 @@ class MitraDashboardController extends Controller
                 $summary = $summaryRows->get($order->id);
                 $order->line_count = (int) ($summary->line_count ?? 0);
                 $order->total_qty = (int) ($summary->total_qty ?? 0);
+
                 return $order;
             });
         }
@@ -138,6 +139,7 @@ class MitraDashboardController extends Controller
 
             $rows = $rows->map(function ($order) use ($latestHistory) {
                 $order->latest_status_at = $latestHistory[$order->id] ?? null;
+
                 return $order;
             });
         }

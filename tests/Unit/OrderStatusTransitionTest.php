@@ -10,7 +10,7 @@ class OrderStatusTransitionTest extends TestCase
 {
     public function test_happy_path_transitions_are_allowed(): void
     {
-        $transition = new OrderStatusTransition();
+        $transition = new OrderStatusTransition;
 
         $this->assertTrue($transition->canTransition('pending_payment', 'paid'));
         $this->assertTrue($transition->canTransition('pending_payment', 'cancelled'));
@@ -22,7 +22,7 @@ class OrderStatusTransitionTest extends TestCase
 
     public function test_skip_transition_is_rejected(): void
     {
-        $transition = new OrderStatusTransition();
+        $transition = new OrderStatusTransition;
 
         $this->assertFalse($transition->canTransition('paid', 'shipped'));
         $this->assertFalse($transition->canTransition('pending_payment', 'completed'));
@@ -30,7 +30,7 @@ class OrderStatusTransitionTest extends TestCase
 
     public function test_assert_transition_throws_validation_error_for_invalid_move(): void
     {
-        $transition = new OrderStatusTransition();
+        $transition = new OrderStatusTransition;
 
         try {
             $transition->assertTransition('paid', 'shipped');

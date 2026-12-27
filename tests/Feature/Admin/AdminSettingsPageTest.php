@@ -143,7 +143,7 @@ class AdminSettingsPageTest extends TestCase
         $landingResponse = $this->get(route('landing'));
         $landingResponse->assertOk();
         $landingResponse->assertSee('Banner Musim Hujan');
-        $landingResponse->assertSee('/storage/' . ltrim((string) $announcement->image_url, '/'));
+        $landingResponse->assertSee('/storage/'.ltrim((string) $announcement->image_url, '/'));
     }
 
     public function test_admin_can_toggle_landing_announcement_status_from_content_page(): void

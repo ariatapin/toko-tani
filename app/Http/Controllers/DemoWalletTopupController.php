@@ -10,8 +10,7 @@ class DemoWalletTopupController extends Controller
 {
     public function __construct(
         private readonly DemoWalletTopupService $topupService
-    ) {
-    }
+    ) {}
 
     /**
      * Topup saldo demo manual untuk akun demo.

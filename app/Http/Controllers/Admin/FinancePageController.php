@@ -163,7 +163,7 @@ class FinancePageController extends Controller
                 ->sum('amount'));
 
             $summary['all_time_net_wallet_flow'] = $summary['all_time_wallet_in'] - $summary['all_time_wallet_out'];
-            $periodRangeLabel = Carbon::parse($fromDate)->format('d M Y') . ' - ' . Carbon::now()->format('d M Y');
+            $periodRangeLabel = Carbon::parse($fromDate)->format('d M Y').' - '.Carbon::now()->format('d M Y');
 
             $periodWalletBase = DB::table('wallet_transactions')
                 ->where('wallet_id', $adminWalletUserId)
@@ -215,6 +215,7 @@ class FinancePageController extends Controller
                     $totalIn = (float) ($row->total_in ?? 0);
                     $totalOut = (float) ($row->total_out ?? 0);
                     $net = $totalIn - $totalOut;
+
                     return max($totalIn, $totalOut, abs($net));
                 })
             );
@@ -224,6 +225,7 @@ class FinancePageController extends Controller
                     $countIn = (int) ($row->count_in ?? 0);
                     $countOut = (int) ($row->count_out ?? 0);
                     $delta = $countIn - $countOut;
+
                     return max($countIn, $countOut, abs($delta));
                 })
             );
@@ -270,6 +272,7 @@ class FinancePageController extends Controller
             $maxComparison = max(1.0, (float) $comparisonBars->max(fn ($item) => abs((float) ($item['amount'] ?? 0))));
             $comparisonBars = $comparisonBars->map(function (array $item) use ($maxComparison) {
                 $item['width_percent'] = round(min(100, (abs((float) ($item['amount'] ?? 0)) / $maxComparison) * 100), 1);
+
                 return $item;
             });
         }
@@ -538,7 +541,7 @@ class FinancePageController extends Controller
                 ->map(fn (string $label, string $method) => ['method' => $method, 'label' => $label])
                 ->values(),
             'paymentMethodMap' => $paymentMethodMap,
-            'currency' => static fn ($amount) => 'Rp' . number_format((float) $amount, 0, ',', '.'),
+            'currency' => static fn ($amount) => 'Rp'.number_format((float) $amount, 0, ',', '.'),
             'lastUpdated' => Carbon::now(),
         ]);
     }

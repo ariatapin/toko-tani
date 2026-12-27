@@ -393,7 +393,7 @@ class RecommendationRuleManagementTest extends TestCase
     {
         $provinceId = DB::table('provinces')->insertGetId([
             'name' => $provinceName,
-            'code' => strtolower(str_replace(' ', '-', $provinceName)) . '-' . uniqid(),
+            'code' => strtolower(str_replace(' ', '-', $provinceName)).'-'.uniqid(),
             'created_at' => now(),
             'updated_at' => now(),
         ]);

@@ -1,14 +1,16 @@
 <?php
+
 /* =========================================================
  | 11) create_affiliate_locks_table.php
  ========================================================= */
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration {
+return new class extends Migration
+{
     public function up(): void
     {
         Schema::create('affiliate_locks', function (Blueprint $table) {
@@ -28,14 +30,14 @@ return new class extends Migration {
             $table->index('is_active');
         });
 
-        DB::statement("ALTER TABLE affiliate_locks
+        DB::statement('ALTER TABLE affiliate_locks
             ADD CONSTRAINT chk_affiliate_locks_dates
-            CHECK (expiry_date >= start_date)");
+            CHECK (expiry_date >= start_date)');
     }
 
     public function down(): void
     {
-        DB::statement("ALTER TABLE affiliate_locks DROP CONSTRAINT IF EXISTS chk_affiliate_locks_dates");
+        DB::statement('ALTER TABLE affiliate_locks DROP CONSTRAINT IF EXISTS chk_affiliate_locks_dates');
         Schema::dropIfExists('affiliate_locks');
     }
 };

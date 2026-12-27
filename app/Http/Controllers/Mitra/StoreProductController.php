@@ -6,21 +6,25 @@ use App\Http\Controllers\Controller;
 use App\Models\StoreProduct;
 use App\Services\AffiliateCommissionPolicyService;
 use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Http\UploadedFile;
-use Illuminate\Validation\ValidationException;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 
 class StoreProductController extends Controller
 {
     private const REACTIVATION_LOCK_DAYS = 7;
+
     private const MIN_GALLERY_IMAGES_FOR_ACTIVATION = 3;
+
     private const MAX_GALLERY_IMAGES = 5;
+
     private const MIN_ADMIN_SOURCE_MARGIN = 1000;
+
     private const ALLOWED_UNITS = [
         'kg',
         'gram',
@@ -33,8 +37,7 @@ class StoreProductController extends Controller
 
     public function __construct(
         protected AffiliateCommissionPolicyService $affiliateCommissionPolicy
-    )
-    {
+    ) {
         $this->authorizeResource(StoreProduct::class, 'product');
     }
 
@@ -240,14 +243,14 @@ class StoreProductController extends Controller
         }
 
         if ($affiliateEnabled && $this->isAffiliateContractLocked($contractExpireDate)) {
-            $segments[] = 'masa lock affiliate berlaku sampai ' . Carbon::parse($contractExpireDate)->translatedFormat('d M Y');
+            $segments[] = 'masa lock affiliate berlaku sampai '.Carbon::parse($contractExpireDate)->translatedFormat('d M Y');
         }
 
         if (empty($segments)) {
             return '';
         }
 
-        return ucfirst(implode(' dan ', $segments)) . '.';
+        return ucfirst(implode(' dan ', $segments)).'.';
     }
 
     /**
@@ -368,7 +371,7 @@ class StoreProductController extends Controller
     }
 
     /**
-     * @param array<int, UploadedFile> $files
+     * @param  array<int, UploadedFile>  $files
      * @return array<int, string>
      */
     private function storeGalleryFiles(array $files): array
@@ -384,7 +387,7 @@ class StoreProductController extends Controller
     }
 
     /**
-     * @param array<int, string> $storedPaths
+     * @param  array<int, string>  $storedPaths
      */
     private function appendGalleryImages(StoreProduct $product, array $storedPaths): void
     {
@@ -586,6 +589,7 @@ class StoreProductController extends Controller
                         $contractExpireDate,
                         $affiliateEnabled
                     );
+
                     return $product;
                 });
             }
@@ -632,7 +636,7 @@ class StoreProductController extends Controller
             ? self::MIN_GALLERY_IMAGES_FOR_ACTIVATION
             : 1;
         $galleryImagesRules = $hasGalleryTable
-            ? ['required', 'array', 'min:' . $minimumGalleryForCreate, 'max:' . self::MAX_GALLERY_IMAGES]
+            ? ['required', 'array', 'min:'.$minimumGalleryForCreate, 'max:'.self::MAX_GALLERY_IMAGES]
             : ['nullable'];
 
         $validated = $request->validate([
@@ -802,7 +806,7 @@ class StoreProductController extends Controller
                 ? $this->affiliateExpiryRules($requestedAffiliateEnabled)
                 : ['nullable'],
             'image' => 'nullable|image|mimes:jpeg,png,jpg|max:4096',
-            'gallery_images' => ['nullable', 'array', 'max:' . $maxAdditionalGallery],
+            'gallery_images' => ['nullable', 'array', 'max:'.$maxAdditionalGallery],
             'gallery_images.*' => 'image|mimes:jpeg,png,jpg|max:4096',
         ], array_merge([
             'affiliate_expire_date.required' => 'Tanggal berakhir affiliate wajib diisi saat affiliate diaktifkan.',
@@ -826,7 +830,7 @@ class StoreProductController extends Controller
 
         if ($affiliateLockActive && (bool) $product->is_affiliate_enabled && ! $requestedAffiliateEnabled) {
             throw ValidationException::withMessages([
-                'is_affiliate_enabled' => 'Affiliate tidak bisa dinonaktifkan. ' . $affiliateLockMessage,
+                'is_affiliate_enabled' => 'Affiliate tidak bisa dinonaktifkan. '.$affiliateLockMessage,
             ]);
         }
 
@@ -840,7 +844,7 @@ class StoreProductController extends Controller
             && ! $requestedActiveStatus
         ) {
             throw ValidationException::withMessages([
-                'is_active' => 'Produk tidak bisa dinonaktifkan. ' . $affiliateLockMessage,
+                'is_active' => 'Produk tidak bisa dinonaktifkan. '.$affiliateLockMessage,
             ]);
         }
 
@@ -904,7 +908,7 @@ class StoreProductController extends Controller
         $affiliateLockContext = $this->affiliateLockContext($product);
         if ((bool) ($affiliateLockContext['is_locked'] ?? false)) {
             return back()->withErrors([
-                'product' => 'Produk tidak bisa dihapus. ' . ((string) ($affiliateLockContext['message'] ?? 'Status affiliate produk masih terkunci.')),
+                'product' => 'Produk tidak bisa dihapus. '.((string) ($affiliateLockContext['message'] ?? 'Status affiliate produk masih terkunci.')),
             ]);
         }
 
@@ -991,7 +995,7 @@ class StoreProductController extends Controller
         $affiliateLockContext = $this->affiliateLockContext($product);
         if ((bool) ($affiliateLockContext['is_locked'] ?? false)) {
             return back()->withErrors([
-                'product' => 'Produk tidak bisa dinonaktifkan. ' . ((string) ($affiliateLockContext['message'] ?? 'Status affiliate produk masih terkunci.')),
+                'product' => 'Produk tidak bisa dinonaktifkan. '.((string) ($affiliateLockContext['message'] ?? 'Status affiliate produk masih terkunci.')),
             ]);
         }
 
@@ -1009,8 +1013,8 @@ class StoreProductController extends Controller
         $message = 'Produk dinonaktifkan.';
         if ($reactivationAt !== null) {
             $message .= ' Produk baru bisa diaktifkan kembali pada '
-                . $reactivationAt->translatedFormat('d M Y H:i')
-                . '.';
+                .$reactivationAt->translatedFormat('d M Y H:i')
+                .'.';
         }
 
         return back()->with('success', $message);
@@ -1036,12 +1040,12 @@ class StoreProductController extends Controller
         }
 
         if ($this->hasReactivationColumn() && ! empty($product->reactivation_available_at)) {
-            $reactivationAt = \Illuminate\Support\Carbon::parse($product->reactivation_available_at);
+            $reactivationAt = Carbon::parse($product->reactivation_available_at);
             if ($reactivationAt->isFuture()) {
                 throw ValidationException::withMessages([
                     'product' => 'Produk ini sedang masa jeda nonaktif dan baru bisa diaktifkan kembali pada '
-                        . $reactivationAt->translatedFormat('d M Y H:i')
-                        . '.',
+                        .$reactivationAt->translatedFormat('d M Y H:i')
+                        .'.',
                 ]);
             }
         }
@@ -1062,9 +1066,9 @@ class StoreProductController extends Controller
 
         $requiredAdditional = max(0, self::MIN_GALLERY_IMAGES_FOR_ACTIVATION - $existingGalleryCount);
         $remainingSlots = max(0, self::MAX_GALLERY_IMAGES - $existingGalleryCount);
-        $imagesRule = ['nullable', 'array', 'max:' . $remainingSlots];
+        $imagesRule = ['nullable', 'array', 'max:'.$remainingSlots];
         if ($requiredAdditional > 0) {
-            $imagesRule = ['required', 'array', 'min:' . $requiredAdditional, 'max:' . $remainingSlots];
+            $imagesRule = ['required', 'array', 'min:'.$requiredAdditional, 'max:'.$remainingSlots];
         }
         $hasAffiliateExpireColumn = $this->hasAffiliateExpireColumn();
         $requestedAffiliateEnabled = (bool) $request->boolean('is_affiliate_enabled');
@@ -1084,9 +1088,9 @@ class StoreProductController extends Controller
             'images' => $imagesRule,
             'images.*' => 'image|mimes:jpeg,png,jpg|max:4096',
         ], array_merge([
-            'images.required' => "Galeri minimal harus berisi " . self::MIN_GALLERY_IMAGES_FOR_ACTIVATION . " gambar sebelum produk bisa diaktifkan.",
-            'images.min' => "Tambahkan minimal {$requiredAdditional} gambar lagi agar total galeri mencapai " . self::MIN_GALLERY_IMAGES_FOR_ACTIVATION . ".",
-            'images.max' => "Maksimal tambahan gambar saat ini hanya {$remainingSlots} agar total galeri tidak lebih dari " . self::MAX_GALLERY_IMAGES . '.',
+            'images.required' => 'Galeri minimal harus berisi '.self::MIN_GALLERY_IMAGES_FOR_ACTIVATION.' gambar sebelum produk bisa diaktifkan.',
+            'images.min' => "Tambahkan minimal {$requiredAdditional} gambar lagi agar total galeri mencapai ".self::MIN_GALLERY_IMAGES_FOR_ACTIVATION.'.',
+            'images.max' => "Maksimal tambahan gambar saat ini hanya {$remainingSlots} agar total galeri tidak lebih dari ".self::MAX_GALLERY_IMAGES.'.',
             'stock_qty.min' => 'Minimal stok untuk aktivasi jual adalah 20.',
             'affiliate_expire_date.required' => 'Tanggal berakhir affiliate wajib diisi saat affiliate diaktifkan.',
             'affiliate_expire_date.after_or_equal' => 'Tanggal berakhir affiliate minimal hari ini.',
@@ -1110,7 +1114,7 @@ class StoreProductController extends Controller
         $affiliateLockContext = $this->affiliateLockContext($product);
         if ((bool) ($affiliateLockContext['is_locked'] ?? false) && (bool) ($product->is_affiliate_enabled ?? false) && ! $isAffiliateEnabled) {
             throw ValidationException::withMessages([
-                'is_affiliate_enabled' => 'Affiliate tidak bisa dinonaktifkan. ' . ((string) ($affiliateLockContext['message'] ?? 'Status affiliate produk masih terkunci.')),
+                'is_affiliate_enabled' => 'Affiliate tidak bisa dinonaktifkan. '.((string) ($affiliateLockContext['message'] ?? 'Status affiliate produk masih terkunci.')),
             ]);
         }
 
@@ -1185,7 +1189,7 @@ class StoreProductController extends Controller
         $affiliateCommissionRange = $this->affiliateCommissionRange();
         $currentAffiliateExpireDate = null;
         if ($hasAffiliateExpireColumn && ! empty($product->affiliate_expire_date)) {
-            $currentAffiliateExpireDate = \Illuminate\Support\Carbon::parse($product->affiliate_expire_date)->toDateString();
+            $currentAffiliateExpireDate = Carbon::parse($product->affiliate_expire_date)->toDateString();
         }
 
         $requestedAffiliateEnabled = $request->has('is_affiliate_enabled')
@@ -1229,7 +1233,7 @@ class StoreProductController extends Controller
         $affiliateLockContext = $this->affiliateLockContext($product);
         if ((bool) ($affiliateLockContext['is_locked'] ?? false) && (bool) ($product->is_affiliate_enabled ?? false) && ! $isAffiliateEnabled) {
             throw ValidationException::withMessages([
-                'is_affiliate_enabled' => 'Affiliate tidak bisa dinonaktifkan. ' . ((string) ($affiliateLockContext['message'] ?? 'Status affiliate produk masih terkunci.')),
+                'is_affiliate_enabled' => 'Affiliate tidak bisa dinonaktifkan. '.((string) ($affiliateLockContext['message'] ?? 'Status affiliate produk masih terkunci.')),
             ]);
         }
 

@@ -16,12 +16,14 @@ class AdminModeApprovalController extends Controller
         ]);
 
         $this->service->approveMode($request->user(), $userId, $request->mode);
+
         return back()->with('status', "Approved user {$userId} => {$request->mode}");
     }
 
     public function reject(Request $request, int $userId)
     {
         $this->service->rejectMode($request->user(), $userId);
+
         return back()->with('status', "Rejected user {$userId}");
     }
 }

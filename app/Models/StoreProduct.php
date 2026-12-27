@@ -32,7 +32,7 @@ class StoreProduct extends Model
         'affiliate_commission' => 'float',
         'affiliate_expire_date' => 'date',
     ];
-    
+
     // Relasi ke User (Pemilik Toko)
     public function mitra()
     {

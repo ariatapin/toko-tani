@@ -5,7 +5,8 @@ use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration {
+return new class extends Migration
+{
     public function up(): void
     {
         Schema::create('product_reports', function (Blueprint $table) {
@@ -40,8 +41,8 @@ return new class extends Migration {
 
     public function down(): void
     {
-        DB::statement("ALTER TABLE product_reports DROP CONSTRAINT IF EXISTS chk_product_reports_status");
-        DB::statement("ALTER TABLE product_reports DROP CONSTRAINT IF EXISTS chk_product_reports_product_type");
+        DB::statement('ALTER TABLE product_reports DROP CONSTRAINT IF EXISTS chk_product_reports_status');
+        DB::statement('ALTER TABLE product_reports DROP CONSTRAINT IF EXISTS chk_product_reports_product_type');
         Schema::dropIfExists('product_reports');
     }
 };

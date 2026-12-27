@@ -48,4 +48,3 @@ class DisputeController extends Controller
         return back()->with('status', $message);
     }
 }
-

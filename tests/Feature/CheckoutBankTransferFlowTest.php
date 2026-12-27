@@ -108,7 +108,7 @@ class CheckoutBankTransferFlowTest extends TestCase
             'wallet_id' => $consumer->id,
             'amount' => 200000,
             'transaction_type' => 'demo_topup',
-            'idempotency_key' => 'test:wallet-topup:' . uniqid(),
+            'idempotency_key' => 'test:wallet-topup:'.uniqid(),
             'reference_order_id' => null,
             'reference_withdraw_id' => null,
             'description' => 'Topup untuk uji wallet checkout',

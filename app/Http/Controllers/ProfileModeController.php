@@ -14,9 +14,11 @@ class ProfileModeController extends Controller
     {
         try {
             $result = $this->service->requestAffiliate($request->user());
+
             return back()->with('status', "Request affiliate: {$result['status']}");
         } catch (ValidationException $e) {
             $message = collect($e->errors())->flatten()->first() ?? 'Gagal mengajukan mode affiliate.';
+
             return back()->withErrors($e->errors())->with('error', $message);
         }
     }
@@ -25,9 +27,11 @@ class ProfileModeController extends Controller
     {
         try {
             $result = $this->service->requestFarmerSeller($request->user());
+
             return back()->with('status', "Request penjual: {$result['status']}");
         } catch (ValidationException $e) {
             $message = collect($e->errors())->flatten()->first() ?? 'Gagal mengajukan mode penjual P2P.';
+
             return back()->withErrors($e->errors())->with('error', $message);
         }
     }

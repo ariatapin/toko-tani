@@ -94,7 +94,7 @@ class CartLifecycleTest extends TestCase
         $this->actingAs($consumer)
             ->get(route('orders.mine'))
             ->assertOk()
-            ->assertSee('Order #' . $order->id)
+            ->assertSee('Order #'.$order->id)
             ->assertSee('Bibit Cabai Merah')
             ->assertSee('Pupuk Organik Premium');
     }

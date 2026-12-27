@@ -138,6 +138,7 @@ class BuyerOrderCancellationService
 
         if ($orderSource === 'store_online') {
             $this->restoreStoreProductStocks($items, $orderId, $fromStatus);
+
             return;
         }
 

@@ -2,10 +2,11 @@
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration {
+return new class extends Migration
+{
     public function up(): void
     {
         Schema::create('withdraw_requests', function (Blueprint $table) {
@@ -45,9 +46,9 @@ return new class extends Migration {
             $table->index('user_id');
         });
 
-        DB::statement("ALTER TABLE withdraw_requests
+        DB::statement('ALTER TABLE withdraw_requests
             ADD CONSTRAINT chk_withdraw_requests_amount
-            CHECK (amount > 0)");
+            CHECK (amount > 0)');
 
         DB::statement("ALTER TABLE withdraw_requests
             ADD CONSTRAINT chk_withdraw_requests_status
@@ -56,8 +57,8 @@ return new class extends Migration {
 
     public function down(): void
     {
-        DB::statement("ALTER TABLE withdraw_requests DROP CONSTRAINT IF EXISTS chk_withdraw_requests_status");
-        DB::statement("ALTER TABLE withdraw_requests DROP CONSTRAINT IF EXISTS chk_withdraw_requests_amount");
+        DB::statement('ALTER TABLE withdraw_requests DROP CONSTRAINT IF EXISTS chk_withdraw_requests_status');
+        DB::statement('ALTER TABLE withdraw_requests DROP CONSTRAINT IF EXISTS chk_withdraw_requests_amount');
         Schema::dropIfExists('withdraw_requests');
     }
 };

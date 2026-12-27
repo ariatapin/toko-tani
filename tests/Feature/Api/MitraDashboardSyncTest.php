@@ -151,4 +151,3 @@ class MitraDashboardSyncTest extends TestCase
             ->assertJsonPath('data.counts.customer_orders_completed', 1);
     }
 }
-

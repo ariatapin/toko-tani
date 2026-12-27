@@ -4,8 +4,8 @@ namespace App\Support;
 
 use App\Models\User;
 use App\Support\Concerns\HandlesWalletLedgerMutation;
-use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Schema;
 
 class DemoUserProvisioner
@@ -14,6 +14,10 @@ class DemoUserProvisioner
 
     public function ensureUsers(): void
     {
+        if (! app()->environment('local', 'testing')) {
+            throw new \LogicException('Demo users may only be provisioned locally or in tests.');
+        }
+
         $demoUsers = [
             [
                 'name' => 'Admin System',
@@ -125,6 +129,7 @@ class DemoUserProvisioner
         if ($hasIdempotencyKey) {
             $payload['idempotency_key'] = "demo:wallet:initial:user:{$user->id}";
             DB::table('wallet_transactions')->insertOrIgnore($payload);
+
             return;
         }
 

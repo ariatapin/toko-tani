@@ -6,8 +6,8 @@ use App\Models\User;
 use App\Services\Location\LocationResolver;
 use App\Services\Weather\BmkgWeatherService;
 use App\Services\Weather\OpenWeatherClient;
-use App\Services\Weather\WeatherAlertEngine;
 use App\Services\Weather\WeatherAggregatorService;
+use App\Services\Weather\WeatherAlertEngine;
 use App\Services\Weather\WeatherService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
@@ -312,7 +312,7 @@ class WhiteBoxWeatherFallbackTest extends TestCase
 
         DB::table('weather_caches')->insert([
             'provider' => 'bmkg',
-            'cache_key' => 'bmkg:forecast:' . $districtId,
+            'cache_key' => 'bmkg:forecast:'.$districtId,
             'kode_wilayah' => (string) $districtId,
             'payload' => json_encode([
                 'items' => [[
@@ -353,7 +353,7 @@ class WhiteBoxWeatherFallbackTest extends TestCase
         $this->assertSame('Berawan Tebal', data_get($forecast, 'list.0.weather.0.description'));
         $this->assertDatabaseHas('weather_caches', [
             'provider' => 'bmkg',
-            'cache_key' => 'bmkg:forecast:' . $districtId,
+            'cache_key' => 'bmkg:forecast:'.$districtId,
         ]);
     }
 
@@ -477,7 +477,7 @@ class WhiteBoxWeatherFallbackTest extends TestCase
         $this->app->forgetInstance(WeatherAggregatorService::class);
         $this->app->forgetInstance(WeatherService::class);
 
-        $this->app->bind(OpenWeatherClient::class, fn () => new OpenWeatherClient());
+        $this->app->bind(OpenWeatherClient::class, fn () => new OpenWeatherClient);
         $this->app->bind(WeatherAggregatorService::class, fn ($app) => new WeatherAggregatorService(
             $app->make(OpenWeatherClient::class),
             $app->make(BmkgWeatherService::class)

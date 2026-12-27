@@ -261,7 +261,7 @@ class BmkgWeatherService
      */
     private function cacheKey(string $kodeWilayah): string
     {
-        return 'bmkg:forecast:' . $kodeWilayah;
+        return 'bmkg:forecast:'.$kodeWilayah;
     }
 
     /**
@@ -270,9 +270,9 @@ class BmkgWeatherService
     private function endpoint(): string
     {
         $base = rtrim((string) config('weather.bmkg.base', 'https://api.bmkg.go.id'), '/');
-        $path = '/' . ltrim((string) config('weather.bmkg.forecast_path', '/publik/prakiraan-cuaca'), '/');
+        $path = '/'.ltrim((string) config('weather.bmkg.forecast_path', '/publik/prakiraan-cuaca'), '/');
 
-        return $base . $path;
+        return $base.$path;
     }
 
     /**
@@ -303,4 +303,3 @@ class BmkgWeatherService
         ];
     }
 }
-

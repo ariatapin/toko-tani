@@ -19,8 +19,7 @@ class AdminProfileController extends Controller
 {
     public function __construct(
         private readonly WalletService $walletService
-    ) {
-    }
+    ) {}
 
     public function show(Request $request): View
     {
@@ -97,7 +96,7 @@ class AdminProfileController extends Controller
         ]);
 
         $oldAvatarPath = trim((string) ($user->avatar_path ?? ''));
-        $newAvatarPath = (string) $request->file('avatar')->store('avatars/users/' . $user->id, 'public');
+        $newAvatarPath = (string) $request->file('avatar')->store('avatars/users/'.$user->id, 'public');
 
         $user->forceFill([
             'avatar_path' => $newAvatarPath,

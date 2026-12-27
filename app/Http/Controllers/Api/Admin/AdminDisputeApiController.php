@@ -18,4 +18,3 @@ class AdminDisputeApiController extends Controller
         return app(AdminDisputeController::class)->markRefundPaid($request, $refundId);
     }
 }
-

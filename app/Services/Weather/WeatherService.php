@@ -27,7 +27,7 @@ class WeatherService
             lat: $lat,
             lng: $lng,
             ttlMinutes: (int) config('weather.cache.current_minutes', 60),
-            fetcher: fn() => $this->aggregator->current($lat, $lng, $kodeWilayah)
+            fetcher: fn () => $this->aggregator->current($lat, $lng, $kodeWilayah)
         );
     }
 
@@ -42,7 +42,7 @@ class WeatherService
             lat: $lat,
             lng: $lng,
             ttlMinutes: (int) config('weather.cache.forecast_minutes', 180),
-            fetcher: fn() => $this->aggregator->forecast($lat, $lng, $kodeWilayah)
+            fetcher: fn () => $this->aggregator->forecast($lat, $lng, $kodeWilayah)
         );
     }
 
@@ -92,13 +92,14 @@ class WeatherService
      */
     private function resolveBmkgRegionCode(string $locationType, int $locationId): ?string
     {
-        $cacheKey = strtolower(trim($locationType)) . ':' . $locationId;
+        $cacheKey = strtolower(trim($locationType)).':'.$locationId;
         if (array_key_exists($cacheKey, $this->resolvedBmkgCodes)) {
             return $this->resolvedBmkgCodes[$cacheKey];
         }
 
         if ($locationId <= 0) {
             $this->resolvedBmkgCodes[$cacheKey] = null;
+
             return null;
         }
 
@@ -106,11 +107,13 @@ class WeatherService
 
         if ($normalizedType === 'district') {
             $this->resolvedBmkgCodes[$cacheKey] = (string) $locationId;
+
             return $this->resolvedBmkgCodes[$cacheKey];
         }
 
         if ($normalizedType === 'city') {
             $this->resolvedBmkgCodes[$cacheKey] = null;
+
             return null;
         }
 
@@ -121,6 +124,7 @@ class WeatherService
 
             if (! $user) {
                 $this->resolvedBmkgCodes[$cacheKey] = null;
+
                 return null;
             }
 
@@ -133,6 +137,7 @@ class WeatherService
 
             if (! empty($user->city_id)) {
                 $this->resolvedBmkgCodes[$cacheKey] = null;
+
                 return null;
             }
         }
@@ -143,6 +148,7 @@ class WeatherService
         ]);
 
         $this->resolvedBmkgCodes[$cacheKey] = null;
+
         return null;
     }
 }

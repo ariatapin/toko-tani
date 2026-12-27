@@ -49,7 +49,7 @@ class MitraOrdersModuleTest extends TestCase
 
         $response->assertOk();
         $response->assertSee('Daftar Order Customer');
-        $response->assertSee('#' . $myOrderId);
+        $response->assertSee('#'.$myOrderId);
     }
 
     public function test_mitra_orders_page_shows_cancelled_summary_and_filter(): void
@@ -78,7 +78,7 @@ class MitraOrdersModuleTest extends TestCase
 
         $response->assertOk();
         $response->assertSee('Dibatalkan');
-        $response->assertSee('#' . $cancelledOrderId);
+        $response->assertSee('#'.$cancelledOrderId);
         $response->assertSee('Order dibatalkan buyer. Stok sudah dikembalikan ke inventori.');
     }
 
@@ -263,7 +263,7 @@ class MitraOrdersModuleTest extends TestCase
         $response = $this->actingAs($mitra)->get(route('mitra.orders.show', ['orderId' => $orderId]));
 
         $response->assertOk();
-        $response->assertSee('Order #' . $orderId);
+        $response->assertSee('Order #'.$orderId);
         $response->assertSee('Cabai Merah');
     }
 

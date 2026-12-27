@@ -12,7 +12,7 @@ class DatabaseSeeder extends Seeder
             UsersSeeder::class,
             AutomationLoadUsersSeeder::class,
         ]);
-        $this->call(\Database\Seeders\RegionsCsvSeeder::class);
+        $this->call(RegionsCsvSeeder::class);
 
     }
 }

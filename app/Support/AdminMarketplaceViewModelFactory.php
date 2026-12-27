@@ -2,8 +2,8 @@
 
 namespace App\Support;
 
-use Illuminate\Support\Collection;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Collection;
 
 final class AdminMarketplaceViewModelFactory
 {
@@ -12,8 +12,7 @@ final class AdminMarketplaceViewModelFactory
         Collection $marketplaceRows,
         Collection $notificationRows,
         Collection $announcementRows
-    ): array
-    {
+    ): array {
         // CATATAN-AUDIT: Factory ini menormalkan payload modul Marketplace admin agar view tidak query/format sendiri.
         $normalizedSummary = array_merge([
             'mitra_products' => 0,
@@ -45,7 +44,7 @@ final class AdminMarketplaceViewModelFactory
                 'name' => (string) ($row->name ?? '-'),
                 'owner_name' => (string) (($row->owner_name ?? '') !== '' ? $row->owner_name : '-'),
                 'owner_email' => (string) (($row->owner_email ?? '') !== '' ? $row->owner_email : '-'),
-                'price_label' => 'Rp' . number_format((float) ($row->price ?? 0), 0, ',', '.'),
+                'price_label' => 'Rp'.number_format((float) ($row->price ?? 0), 0, ',', '.'),
                 'stock_label' => number_format((int) ($row->stock_qty ?? 0)),
                 'status' => $status,
                 'is_farmer' => $source === 'farmer',
@@ -117,7 +116,7 @@ final class AdminMarketplaceViewModelFactory
         $startLabel = $startsAt ? $startsAt->format('d M Y H:i') : '-';
         $endLabel = $endsAt ? $endsAt->format('d M Y H:i') : '-';
 
-        return $startLabel . ' s/d ' . $endLabel;
+        return $startLabel.' s/d '.$endLabel;
     }
 
     private function resolveAnnouncementLiveStatus(bool $isActive, ?Carbon $startsAt, ?Carbon $endsAt): string

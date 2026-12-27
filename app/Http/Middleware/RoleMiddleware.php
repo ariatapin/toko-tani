@@ -12,7 +12,7 @@ class RoleMiddleware
         $user = $request->user();
 
         // Kalau request API (expects JSON), jangan redirect login
-        if (!$user) {
+        if (! $user) {
             if ($request->expectsJson() || $request->is('api/*')) {
                 return response()->json([
                     'success' => false,

@@ -55,4 +55,3 @@ class ApiUserActiveGateTest extends TestCase
             ->assertJsonPath('errors.blocked', false);
     }
 }
-

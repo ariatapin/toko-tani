@@ -5,8 +5,8 @@ namespace App\Http\Controllers\Api\Admin;
 use App\Http\Controllers\Concerns\ApiResponse;
 use App\Http\Controllers\Controller;
 use App\Services\Location\LocationResolver;
-use App\Services\Weather\WeatherService;
 use App\Services\Weather\WeatherAlertEngine;
+use App\Services\Weather\WeatherService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -32,10 +32,10 @@ class AdminDashboardController extends Controller
 
         return $this->apiSuccess([
             'counts' => [
-                'pending_mode_requests' => DB::table('consumer_profiles')->where('mode_status','pending')->count(),
-                'pending_withdraws' => DB::table('withdraw_requests')->where('status','pending')->count(),
-                'orders_pending_payment' => DB::table('orders')->where('payment_status','unpaid')->count(),
-                'orders_shipped' => DB::table('orders')->where('order_status','shipped')->count(),
+                'pending_mode_requests' => DB::table('consumer_profiles')->where('mode_status', 'pending')->count(),
+                'pending_withdraws' => DB::table('withdraw_requests')->where('status', 'pending')->count(),
+                'orders_pending_payment' => DB::table('orders')->where('payment_status', 'unpaid')->count(),
+                'orders_shipped' => DB::table('orders')->where('order_status', 'shipped')->count(),
             ],
 
             'weather' => [

@@ -39,7 +39,7 @@ class MitraNotificationReadTest extends TestCase
         $response = $this->actingAs($consumer)
             ->post(route('profile.notifications.read'));
 
-        $response->assertRedirect(route('program.mitra.form') . '#mitra-notifications');
+        $response->assertRedirect(route('program.mitra.form').'#mitra-notifications');
 
         $this->assertDatabaseMissing('notifications', [
             'id' => $notificationId,

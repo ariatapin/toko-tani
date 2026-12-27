@@ -18,7 +18,7 @@ class DemoWalletTopupTest extends TestCase
             'email' => 'demo.consumer@demo.test',
         ]);
 
-        $idempotencyKey = 'test:demo-topup:' . uniqid();
+        $idempotencyKey = 'test:demo-topup:'.uniqid();
 
         $this->actingAs($demoUser)
             ->post(route('wallet.demo-topup'), [
@@ -59,7 +59,7 @@ class DemoWalletTopupTest extends TestCase
         $this->actingAs($normalUser)
             ->post(route('wallet.demo-topup'), [
                 'amount' => 100000,
-                'idempotency_key' => 'test:non-demo:' . uniqid(),
+                'idempotency_key' => 'test:non-demo:'.uniqid(),
             ])
             ->assertRedirect();
 
@@ -82,7 +82,7 @@ class DemoWalletTopupTest extends TestCase
             ->from('/wallet')
             ->post(route('wallet.demo-topup'), [
                 'amount' => 100000,
-                'idempotency_key' => 'test:demo-topup:blocked:' . uniqid(),
+                'idempotency_key' => 'test:demo-topup:blocked:'.uniqid(),
             ]);
 
         $response->assertRedirect('/wallet');

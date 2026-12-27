@@ -90,8 +90,8 @@ class OrdersPageController extends Controller
                         'total_completed_orders_label' => number_format((int) ($row->total_completed_orders ?? 0)),
                         'affiliate_completed_orders_label' => number_format((int) ($row->affiliate_completed_orders ?? 0)),
                         'non_affiliate_completed_orders_label' => number_format((int) ($row->non_affiliate_completed_orders ?? 0)),
-                        'total_completed_amount_label' => 'Rp' . number_format((float) ($row->total_completed_amount ?? 0), 0, ',', '.'),
-                        'last_completed_at_label' => !empty($row->last_completed_at)
+                        'total_completed_amount_label' => 'Rp'.number_format((float) ($row->total_completed_amount ?? 0), 0, ',', '.'),
+                        'last_completed_at_label' => ! empty($row->last_completed_at)
                             ? date('d M Y H:i', strtotime((string) $row->last_completed_at))
                             : '-',
                     ];

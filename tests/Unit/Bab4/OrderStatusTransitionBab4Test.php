@@ -10,7 +10,7 @@ class OrderStatusTransitionBab4Test extends TestCase
 {
     public function test_allowed_targets_match_the_actual_transition_matrix(): void
     {
-        $transition = new OrderStatusTransition();
+        $transition = new OrderStatusTransition;
 
         $this->assertSame(['paid', 'cancelled'], $transition->allowedTargets('pending_payment'));
         $this->assertSame(['packed'], $transition->allowedTargets('paid'));
@@ -22,7 +22,7 @@ class OrderStatusTransitionBab4Test extends TestCase
 
     public function test_assert_transition_uses_specific_message_for_cancelled_target(): void
     {
-        $transition = new OrderStatusTransition();
+        $transition = new OrderStatusTransition;
 
         try {
             $transition->assertTransition('paid', 'cancelled');

@@ -10,12 +10,19 @@ use Illuminate\Support\Facades\Schema;
 class AutomationLoadUsersSeeder extends Seeder
 {
     private const MITRA_COUNT = 10;
+
     private const SELLER_COUNT = 10;
+
     private const AFFILIATE_COUNT = 10;
+
     private const CONSUMER_COUNT = 70;
 
     public function run(): void
     {
+        if (! app()->environment('local', 'testing')) {
+            throw new \LogicException('Demo users may only be seeded locally or in tests.');
+        }
+
         DB::transaction(function (): void {
             $adminId = (int) (DB::table('users')
                 ->whereRaw('LOWER(TRIM(email)) = ?', ['admin@demo.test'])

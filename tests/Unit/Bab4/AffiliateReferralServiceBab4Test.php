@@ -18,7 +18,7 @@ class AffiliateReferralServiceBab4Test extends TestCase
         $affiliate = User::factory()->create(['role' => 'consumer']);
         $service = $this->makeService((int) $affiliate->id);
         $code = $service->encodeReferralCode((int) $affiliate->id);
-        $request = $this->makeRequest('/?ref=' . $code);
+        $request = $this->makeRequest('/?ref='.$code);
 
         $service->captureFromRequest($request);
 
@@ -31,8 +31,8 @@ class AffiliateReferralServiceBab4Test extends TestCase
         $affiliate = User::factory()->create(['role' => 'consumer']);
         $service = $this->makeService((int) $affiliate->id);
         $validCode = $service->encodeReferralCode((int) $affiliate->id);
-        $invalidCode = substr($validCode, 0, -1) . '0';
-        $request = $this->makeRequest('/?ref=' . $invalidCode);
+        $invalidCode = substr($validCode, 0, -1).'0';
+        $request = $this->makeRequest('/?ref='.$invalidCode);
 
         $service->captureFromRequest($request);
 

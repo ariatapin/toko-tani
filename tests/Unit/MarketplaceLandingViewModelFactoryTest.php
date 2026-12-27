@@ -11,7 +11,7 @@ class MarketplaceLandingViewModelFactoryTest extends TestCase
 {
     public function test_it_builds_landing_view_model_for_logged_in_user(): void
     {
-        $factory = new MarketplaceLandingViewModelFactory();
+        $factory = new MarketplaceLandingViewModelFactory;
         $user = new User([
             'name' => 'Petani Satu',
             'email' => 'petani@example.test',
@@ -80,7 +80,7 @@ class MarketplaceLandingViewModelFactoryTest extends TestCase
 
     public function test_it_builds_guest_defaults_when_user_is_null(): void
     {
-        $factory = new MarketplaceLandingViewModelFactory();
+        $factory = new MarketplaceLandingViewModelFactory;
 
         $result = $factory->make(null, []);
 
@@ -92,13 +92,13 @@ class MarketplaceLandingViewModelFactoryTest extends TestCase
 
     public function test_it_builds_affiliate_share_url_to_product_detail_page(): void
     {
-        $factory = new MarketplaceLandingViewModelFactory();
+        $factory = new MarketplaceLandingViewModelFactory;
         $user = new User([
             'name' => 'Affiliate Satu',
             'email' => 'affiliate@example.test',
             'role' => 'consumer',
         ]);
-        $refCode = '16.' . str_repeat('d', 24);
+        $refCode = '16.'.str_repeat('d', 24);
 
         $result = $factory->make($user, [
             'canUseAffiliateProductFilter' => true,

@@ -1,14 +1,16 @@
 <?php
+
 /* =========================================================
  | 9) create_order_items_table.php
  ========================================================= */
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration {
+return new class extends Migration
+{
     public function up(): void
     {
         Schema::create('order_items', function (Blueprint $table) {
@@ -30,21 +32,21 @@ return new class extends Migration {
             $table->index('affiliate_id');
         });
 
-        DB::statement("ALTER TABLE order_items
-            ADD CONSTRAINT chk_order_items_qty CHECK (qty > 0)");
+        DB::statement('ALTER TABLE order_items
+            ADD CONSTRAINT chk_order_items_qty CHECK (qty > 0)');
 
-        DB::statement("ALTER TABLE order_items
-            ADD CONSTRAINT chk_order_items_price CHECK (price_per_unit >= 0)");
+        DB::statement('ALTER TABLE order_items
+            ADD CONSTRAINT chk_order_items_price CHECK (price_per_unit >= 0)');
 
-        DB::statement("ALTER TABLE order_items
-            ADD CONSTRAINT chk_order_items_commission CHECK (commission_amount >= 0)");
+        DB::statement('ALTER TABLE order_items
+            ADD CONSTRAINT chk_order_items_commission CHECK (commission_amount >= 0)');
     }
 
     public function down(): void
     {
-        DB::statement("ALTER TABLE order_items DROP CONSTRAINT IF EXISTS chk_order_items_commission");
-        DB::statement("ALTER TABLE order_items DROP CONSTRAINT IF EXISTS chk_order_items_price");
-        DB::statement("ALTER TABLE order_items DROP CONSTRAINT IF EXISTS chk_order_items_qty");
+        DB::statement('ALTER TABLE order_items DROP CONSTRAINT IF EXISTS chk_order_items_commission');
+        DB::statement('ALTER TABLE order_items DROP CONSTRAINT IF EXISTS chk_order_items_price');
+        DB::statement('ALTER TABLE order_items DROP CONSTRAINT IF EXISTS chk_order_items_qty');
         Schema::dropIfExists('order_items');
     }
 };

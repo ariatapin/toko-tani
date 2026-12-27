@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use App\Services\OrderTransferPaymentService;
 use App\Http\Controllers\Concerns\ApiResponse;
+use App\Services\OrderTransferPaymentService;
 use Illuminate\Http\Request;
 
 class P2PPaymentController extends Controller

@@ -1,7 +1,7 @@
 <?php
 
-use App\Http\Controllers\DevController;
 use App\Http\Controllers\AppPageController;
+use App\Http\Controllers\DevController;
 use App\Http\Controllers\MarketplaceProductController;
 use App\Http\Controllers\RegionController;
 use Illuminate\Support\Facades\Route;

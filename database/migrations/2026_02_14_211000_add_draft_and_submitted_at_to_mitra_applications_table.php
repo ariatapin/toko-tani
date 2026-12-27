@@ -5,7 +5,8 @@ use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration {
+return new class extends Migration
+{
     public function up(): void
     {
         if (! Schema::hasTable('mitra_applications')) {
@@ -19,7 +20,7 @@ return new class extends Migration {
         });
 
         if ($this->supportsNamedCheckConstraint()) {
-            DB::statement("ALTER TABLE mitra_applications DROP CONSTRAINT IF EXISTS chk_mitra_applications_status");
+            DB::statement('ALTER TABLE mitra_applications DROP CONSTRAINT IF EXISTS chk_mitra_applications_status');
             DB::statement("ALTER TABLE mitra_applications
                 ADD CONSTRAINT chk_mitra_applications_status
                 CHECK (status IN ('draft','pending','approved','rejected'))");
@@ -33,7 +34,7 @@ return new class extends Migration {
         }
 
         if ($this->supportsNamedCheckConstraint()) {
-            DB::statement("ALTER TABLE mitra_applications DROP CONSTRAINT IF EXISTS chk_mitra_applications_status");
+            DB::statement('ALTER TABLE mitra_applications DROP CONSTRAINT IF EXISTS chk_mitra_applications_status');
             DB::statement("ALTER TABLE mitra_applications
                 ADD CONSTRAINT chk_mitra_applications_status
                 CHECK (status IN ('pending','approved','rejected'))");

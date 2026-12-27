@@ -7,8 +7,8 @@ use App\Models\User;
 use App\Services\Location\LocationResolver;
 use App\Services\Weather\WeatherAlertEngine;
 use App\Services\Weather\WeatherService;
-use App\Support\AdminWeatherViewModelFactory;
 use App\Support\AdminWeatherNoticeNotification;
+use App\Support\AdminWeatherViewModelFactory;
 use App\Support\BehaviorRecommendationNotification;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -203,7 +203,7 @@ class WeatherPageController extends Controller
                 ->orderBy('cities.name')
                 ->get()
                 ->map(function ($city) {
-                    $label = trim(($city->city_type ? $city->city_type . ' ' : '') . $city->city_name);
+                    $label = trim(($city->city_type ? $city->city_type.' ' : '').$city->city_name);
 
                     return (object) [
                         'city_id' => (int) $city->city_id,
@@ -218,7 +218,7 @@ class WeatherPageController extends Controller
         if ($noticeCityTargets->isEmpty()) {
             $noticeCityTargets = $cityRows
                 ->map(function ($city) {
-                    $label = trim(($city->city_type ? $city->city_type . ' ' : '') . $city->city_name);
+                    $label = trim(($city->city_type ? $city->city_type.' ' : '').$city->city_name);
 
                     return (object) [
                         'city_id' => (int) $city->city_id,
@@ -269,10 +269,10 @@ class WeatherPageController extends Controller
                 ]);
 
             if ($selectedCity) {
-                $statusTargetLabel = trim(((string) ($selectedCity->city_type ?? '')) . ' ' . ((string) ($selectedCity->city_name ?? '')));
+                $statusTargetLabel = trim(((string) ($selectedCity->city_type ?? '')).' '.((string) ($selectedCity->city_name ?? '')));
                 $provinceName = trim((string) ($selectedCity->province_name ?? ''));
                 if ($provinceName !== '') {
-                    $statusTargetLabel .= ', ' . $provinceName;
+                    $statusTargetLabel .= ', '.$provinceName;
                 }
             }
         } elseif ($statusProvinceId !== '' && ctype_digit($statusProvinceId) && Schema::hasTable('provinces')) {
@@ -281,12 +281,12 @@ class WeatherPageController extends Controller
                 ->value('name');
 
             if (filled($provinceName)) {
-                $statusTargetLabel = 'Provinsi ' . (string) $provinceName;
+                $statusTargetLabel = 'Provinsi '.(string) $provinceName;
             }
         }
 
         if ($statusTargetLabel === 'Semua Wilayah' && $statusQuery !== '') {
-            $statusTargetLabel = 'Hasil pencarian: ' . $statusQuery;
+            $statusTargetLabel = 'Hasil pencarian: '.$statusQuery;
         }
 
         $bmkgRegionCodeMap = [];
@@ -328,7 +328,7 @@ class WeatherPageController extends Controller
                     }
                     $isLiveFetch = true;
                 } catch (\Throwable $e) {
-                    $apiWarnings->push('Gagal fetch cuaca untuk ' . $city->city_name . ': ' . $e->getMessage());
+                    $apiWarnings->push('Gagal fetch cuaca untuk '.$city->city_name.': '.$e->getMessage());
                 }
             }
 
@@ -373,7 +373,7 @@ class WeatherPageController extends Controller
             }
 
             $weatherRows->push([
-                'label' => trim(($city->city_type ? $city->city_type . ' ' : '') . $city->city_name),
+                'label' => trim(($city->city_type ? $city->city_type.' ' : '').$city->city_name),
                 'province_name' => $city->province_name ?? '-',
                 'total_users' => (int) ($city->total_users ?? 0),
                 'severity' => $severity,
@@ -386,7 +386,7 @@ class WeatherPageController extends Controller
                 'snapshot_valid_until' => $snapshotValidUntil,
                 'source_label' => $sourceLabel,
                 'bmkg_code_label' => $bmkgCode
-                    ? ($hasDistrictBmkgCode ? $bmkgCode . ' (kecamatan)' : $bmkgCode . ' (fallback kota)')
+                    ? ($hasDistrictBmkgCode ? $bmkgCode.' (kecamatan)' : $bmkgCode.' (fallback kota)')
                     : '-',
                 'source_reason' => $sourceReason,
                 'is_stale' => $isStale,
@@ -398,10 +398,10 @@ class WeatherPageController extends Controller
                 ->filter(function (array $row) use ($noticeKeywordNormalized, $noticeKeywordTokens, $noticeKeywordSeverities): bool {
                     $severity = strtolower((string) ($row['severity'] ?? 'unknown'));
                     $composed = Str::lower(trim(
-                        ((string) ($row['label'] ?? '')) . ' '
-                        . ((string) ($row['province_name'] ?? '')) . ' '
-                        . ((string) ($row['message'] ?? '')) . ' '
-                        . $severity
+                        ((string) ($row['label'] ?? '')).' '
+                        .((string) ($row['province_name'] ?? '')).' '
+                        .((string) ($row['message'] ?? '')).' '
+                        .$severity
                     ));
 
                     $phraseMatch = $noticeKeywordNormalized !== '' && str_contains($composed, $noticeKeywordNormalized);
@@ -665,11 +665,11 @@ class WeatherPageController extends Controller
                     if ($automationKeywordNormalized !== '') {
                         $haystack = $this->normalizeLocationKeyword(
                             trim(
-                                (string) ($row['title'] ?? '') . ' '
-                                . (string) ($row['message'] ?? '') . ' '
-                                . (string) ($row['target_label'] ?? '') . ' '
-                                . (string) ($row['recipient_name'] ?? '') . ' '
-                                . (string) ($row['recipient_email'] ?? '')
+                                (string) ($row['title'] ?? '').' '
+                                .(string) ($row['message'] ?? '').' '
+                                .(string) ($row['target_label'] ?? '').' '
+                                .(string) ($row['recipient_name'] ?? '').' '
+                                .(string) ($row['recipient_email'] ?? '')
                             )
                         );
 
@@ -1083,7 +1083,7 @@ class WeatherPageController extends Controller
 
         $targetLabel = $this->resolveWeatherNoticeTargetLabel($scope, $provinceId, $cityId);
         $statusTitle = $title !== '' ? $title : $this->defaultWeatherNoticeTitle($severity);
-        $statusActionUrl = route('landing') . '#fitur-cuaca';
+        $statusActionUrl = route('landing').'#fitur-cuaca';
         $validUntilLabel = null;
         if (! empty($validUntil)) {
             try {
@@ -1166,11 +1166,11 @@ class WeatherPageController extends Controller
                 ]);
 
             if ($city) {
-                $cityLabel = trim(((string) ($city->city_type ?? '')) . ' ' . ((string) ($city->city_name ?? '')));
+                $cityLabel = trim(((string) ($city->city_type ?? '')).' '.((string) ($city->city_name ?? '')));
                 $provinceLabel = trim((string) ($city->province_name ?? ''));
 
                 if ($cityLabel !== '' && $provinceLabel !== '') {
-                    return $cityLabel . ', ' . $provinceLabel;
+                    return $cityLabel.', '.$provinceLabel;
                 }
 
                 if ($cityLabel !== '') {
@@ -1187,7 +1187,7 @@ class WeatherPageController extends Controller
                 ->value('name');
 
             if (filled($provinceName)) {
-                return 'Provinsi ' . $provinceName;
+                return 'Provinsi '.$provinceName;
             }
 
             return 'Provinsi target';
@@ -1203,16 +1203,16 @@ class WeatherPageController extends Controller
         }
 
         if (! $this->shouldDispatchWeatherNotice($noticePayload)) {
-            return $baseMessage . ' Notifikasi tidak diteruskan karena masa berlaku sudah lewat.';
+            return $baseMessage.' Notifikasi tidak diteruskan karena masa berlaku sudah lewat.';
         }
 
         if ($sentCount > 0) {
             $audienceLabel = $this->audienceLabelFromPayload($noticePayload);
 
-            return $baseMessage . " Diteruskan ke {$sentCount} akun{$audienceLabel}.";
+            return $baseMessage." Diteruskan ke {$sentCount} akun{$audienceLabel}.";
         }
 
-        return $baseMessage . ' Tidak ada notifikasi baru yang perlu dikirim.';
+        return $baseMessage.' Tidak ada notifikasi baru yang perlu dikirim.';
     }
 
     private function buildNoticeDispatchPayload(array $payload, int $noticeId): array
@@ -1252,7 +1252,6 @@ class WeatherPageController extends Controller
     }
 
     /**
-     * @param  mixed  $roles
      * @return array<int, string>
      */
     private function normalizeAudienceRoles(mixed $roles): array
@@ -1462,7 +1461,7 @@ class WeatherPageController extends Controller
 
     private function applyLocationKeywordWhere($query, string $keyword): void
     {
-        $like = '%' . $keyword . '%';
+        $like = '%'.$keyword.'%';
 
         $query->where(function ($locationQuery) use ($like) {
             $locationQuery->whereRaw('LOWER(cities.name) LIKE ?', [$like])
@@ -1473,7 +1472,7 @@ class WeatherPageController extends Controller
 
     private function applyNoticeKeywordWhere($query, string $keyword, array $keywordSeverities = []): void
     {
-        $like = '%' . $keyword . '%';
+        $like = '%'.$keyword.'%';
 
         $query->where(function ($noticeQuery) use ($like, $keywordSeverities) {
             $noticeQuery->whereRaw('LOWER(COALESCE(admin_weather_notices.title, \'\')) LIKE ?', [$like])
@@ -1517,6 +1516,7 @@ class WeatherPageController extends Controller
                 foreach ($keywords as $keyword) {
                     if (str_contains($haystack, $keyword)) {
                         $matched->push($severity);
+
                         continue 3;
                     }
                 }
@@ -1535,5 +1535,4 @@ class WeatherPageController extends Controller
             default => 0,
         };
     }
-
 }

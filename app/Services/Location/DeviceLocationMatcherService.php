@@ -4,12 +4,15 @@ namespace App\Services\Location;
 
 use App\Models\City;
 use App\Models\District;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Schema;
 
 class DeviceLocationMatcherService
 {
     private const EARTH_RADIUS_KM = 6371;
+
     private const MAX_CITY_MATCH_DISTANCE_KM = 80.0;
+
     private const MAX_DISTRICT_MATCH_DISTANCE_KM = 20.0;
 
     /**
@@ -60,12 +63,12 @@ class DeviceLocationMatcherService
     }
 
     /**
-     * @return \Illuminate\Support\Collection<int, object>
+     * @return Collection<int, object>
      */
     private function nearestCities(float $lat, float $lng)
     {
         $distanceExpression = '(
-            ' . self::EARTH_RADIUS_KM . ' * acos(
+            '.self::EARTH_RADIUS_KM.' * acos(
                 LEAST(
                     1,
                     GREATEST(
@@ -83,7 +86,7 @@ class DeviceLocationMatcherService
             ->select('id', 'province_id', 'name', 'type', 'lat', 'lng')
             ->whereNotNull('lat')
             ->whereNotNull('lng')
-            ->selectRaw($distanceExpression . ' as distance_km', [$lat, $lng, $lat])
+            ->selectRaw($distanceExpression.' as distance_km', [$lat, $lng, $lat])
             ->orderBy('distance_km')
             ->limit(2)
             ->get();
@@ -107,7 +110,7 @@ class DeviceLocationMatcherService
         }
 
         $distanceExpression = '(
-            ' . self::EARTH_RADIUS_KM . ' * acos(
+            '.self::EARTH_RADIUS_KM.' * acos(
                 LEAST(
                     1,
                     GREATEST(
@@ -126,7 +129,7 @@ class DeviceLocationMatcherService
             ->where('city_id', $cityId)
             ->whereNotNull('lat')
             ->whereNotNull('lng')
-            ->selectRaw($distanceExpression . ' as distance_km', [$lat, $lng, $lat])
+            ->selectRaw($distanceExpression.' as distance_km', [$lat, $lng, $lat])
             ->orderBy('distance_km')
             ->first();
 
@@ -171,6 +174,6 @@ class DeviceLocationMatcherService
 
     private function cityLabel(object $city): string
     {
-        return trim(((string) ($city->type ?? '')) . ' ' . ((string) ($city->name ?? '')));
+        return trim(((string) ($city->type ?? '')).' '.((string) ($city->name ?? '')));
     }
 }

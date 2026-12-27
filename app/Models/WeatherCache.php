@@ -24,4 +24,3 @@ class WeatherCache extends Model
         'valid_until' => 'datetime',
     ];
 }
-

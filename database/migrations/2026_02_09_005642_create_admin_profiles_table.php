@@ -1,4 +1,5 @@
 <?php
+
 /* =========================================================
  | create_admin_profiles_table.php
  | Admin profile untuk setting marketplace (escrow, fee, payout)
@@ -6,10 +7,11 @@
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration {
+return new class extends Migration
+{
     public function up(): void
     {
         Schema::create('admin_profiles', function (Blueprint $table) {
@@ -46,29 +48,29 @@ return new class extends Migration {
         });
 
         // Optional CHECK constraints (Postgres)
-        DB::statement("ALTER TABLE admin_profiles
+        DB::statement('ALTER TABLE admin_profiles
             ADD CONSTRAINT chk_admin_profiles_platform_fee
-            CHECK (platform_fee_percent >= 0 AND platform_fee_percent <= 100)");
+            CHECK (platform_fee_percent >= 0 AND platform_fee_percent <= 100)');
 
-        DB::statement("ALTER TABLE admin_profiles
+        DB::statement('ALTER TABLE admin_profiles
             ADD CONSTRAINT chk_admin_profiles_affiliate_fee
-            CHECK (affiliate_fee_percent >= 0 AND affiliate_fee_percent <= 100)");
+            CHECK (affiliate_fee_percent >= 0 AND affiliate_fee_percent <= 100)');
 
-        DB::statement("ALTER TABLE admin_profiles
+        DB::statement('ALTER TABLE admin_profiles
             ADD CONSTRAINT chk_admin_profiles_min_withdraw
-            CHECK (min_withdraw_amount >= 0)");
+            CHECK (min_withdraw_amount >= 0)');
 
-        DB::statement("ALTER TABLE admin_profiles
+        DB::statement('ALTER TABLE admin_profiles
             ADD CONSTRAINT chk_admin_profiles_payout_delay
-            CHECK (payout_delay_days >= 0)");
+            CHECK (payout_delay_days >= 0)');
     }
 
     public function down(): void
     {
-        DB::statement("ALTER TABLE admin_profiles DROP CONSTRAINT IF EXISTS chk_admin_profiles_payout_delay");
-        DB::statement("ALTER TABLE admin_profiles DROP CONSTRAINT IF EXISTS chk_admin_profiles_min_withdraw");
-        DB::statement("ALTER TABLE admin_profiles DROP CONSTRAINT IF EXISTS chk_admin_profiles_affiliate_fee");
-        DB::statement("ALTER TABLE admin_profiles DROP CONSTRAINT IF EXISTS chk_admin_profiles_platform_fee");
+        DB::statement('ALTER TABLE admin_profiles DROP CONSTRAINT IF EXISTS chk_admin_profiles_payout_delay');
+        DB::statement('ALTER TABLE admin_profiles DROP CONSTRAINT IF EXISTS chk_admin_profiles_min_withdraw');
+        DB::statement('ALTER TABLE admin_profiles DROP CONSTRAINT IF EXISTS chk_admin_profiles_affiliate_fee');
+        DB::statement('ALTER TABLE admin_profiles DROP CONSTRAINT IF EXISTS chk_admin_profiles_platform_fee');
 
         Schema::dropIfExists('admin_profiles');
     }

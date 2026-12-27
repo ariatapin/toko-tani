@@ -35,7 +35,7 @@ class AuthenticationTest extends TestCase
     public function test_users_can_authenticate_and_return_to_safe_redirect_target(): void
     {
         $user = User::factory()->create();
-        $redirectTarget = '/produk/store/10?ref=10.' . str_repeat('a', 24);
+        $redirectTarget = '/produk/store/10?ref=10.'.str_repeat('a', 24);
 
         $response = $this->post('/login', [
             'email' => $user->email,

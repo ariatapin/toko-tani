@@ -45,6 +45,7 @@ class AuthenticatedSessionController extends Controller
                 $request->session()->regenerateToken();
             } else {
                 $target = app(RoleRedirector::class)->pathFor($currentUser);
+
                 return redirect()->to($target);
             }
         }
@@ -58,6 +59,7 @@ class AuthenticatedSessionController extends Controller
         // tertimpa url.intended yang tersisa dari sesi sebelumnya.
         if ($target !== '/dashboard') {
             $request->session()->forget('url.intended');
+
             return redirect()->to($target);
         }
 
@@ -106,9 +108,9 @@ class AuthenticatedSessionController extends Controller
         }
 
         $path = (string) ($parsedTarget['path'] ?? '/');
-        $query = isset($parsedTarget['query']) ? ('?' . $parsedTarget['query']) : '';
-        $fragment = isset($parsedTarget['fragment']) ? ('#' . $parsedTarget['fragment']) : '';
+        $query = isset($parsedTarget['query']) ? ('?'.$parsedTarget['query']) : '';
+        $fragment = isset($parsedTarget['fragment']) ? ('#'.$parsedTarget['fragment']) : '';
 
-        return $path . $query . $fragment;
+        return $path.$query.$fragment;
     }
 }

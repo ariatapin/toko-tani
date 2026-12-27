@@ -49,7 +49,7 @@ return new class extends Migration
     {
         $driver = DB::connection()->getDriverName();
         $allowedSql = collect($allowedStatuses)
-            ->map(fn (string $status): string => "'" . str_replace("'", "''", $status) . "'")
+            ->map(fn (string $status): string => "'".str_replace("'", "''", $status)."'")
             ->implode(',');
 
         if ($driver === 'pgsql') {

@@ -13,6 +13,7 @@ class MitraOrderApiController extends Controller
     use ApiResponse;
 
     private const MITRA_ORDER_SOURCE = 'store_online';
+
     private function applyMitraOrderScope($query)
     {
         return $query->where('orders.order_source', self::MITRA_ORDER_SOURCE);

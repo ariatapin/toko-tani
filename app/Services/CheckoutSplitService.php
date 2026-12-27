@@ -129,7 +129,7 @@ class CheckoutSplitService
         }
 
         $groups = $resolved->groupBy(function ($r) {
-            return $r->seller_id . '|' . $r->order_source;
+            return $r->seller_id.'|'.$r->order_source;
         });
 
         $createdOrders = [];
@@ -334,6 +334,7 @@ class CheckoutSplitService
     {
         if ($orderSource === 'store_online') {
             $this->decrementStoreProductStocks($items, $orderId);
+
             return;
         }
 

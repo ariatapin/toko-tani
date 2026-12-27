@@ -158,6 +158,7 @@ class ProcurementPageController extends Controller
                             ->reject(fn ($target) => (string) $target === 'delivered')
                             ->values()
                             ->all();
+
                         return $row;
                     })
                 );
@@ -168,6 +169,7 @@ class ProcurementPageController extends Controller
                             ->reject(fn ($target) => (string) $target === 'delivered')
                             ->values()
                             ->all();
+
                         return $row;
                     })
                 );
@@ -200,6 +202,7 @@ class ProcurementPageController extends Controller
                 $adminOrders->setCollection(
                     $adminOrders->getCollection()->map(function ($row) use ($latestHistoryRows) {
                         $row->latest_history = $latestHistoryRows->get($row->id);
+
                         return $row;
                     })
                 );

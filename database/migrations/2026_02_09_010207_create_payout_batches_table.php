@@ -1,4 +1,5 @@
 <?php
+
 /* =========================================================
  | 3) create_payout_batches_table.php
  | Transfer massal (mingguan/harian) untuk payout seller/affiliate
@@ -6,10 +7,11 @@
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration {
+return new class extends Migration
+{
     public function up(): void
     {
         Schema::create('payout_batches', function (Blueprint $table) {
@@ -43,15 +45,15 @@ return new class extends Migration {
             ADD CONSTRAINT chk_payout_batches_status
             CHECK (status IN ('draft','processing','completed','failed','cancelled'))");
 
-        DB::statement("ALTER TABLE payout_batches
+        DB::statement('ALTER TABLE payout_batches
             ADD CONSTRAINT chk_payout_batches_total_amount
-            CHECK (total_amount >= 0)");
+            CHECK (total_amount >= 0)');
     }
 
     public function down(): void
     {
-        DB::statement("ALTER TABLE payout_batches DROP CONSTRAINT IF EXISTS chk_payout_batches_total_amount");
-        DB::statement("ALTER TABLE payout_batches DROP CONSTRAINT IF EXISTS chk_payout_batches_status");
+        DB::statement('ALTER TABLE payout_batches DROP CONSTRAINT IF EXISTS chk_payout_batches_total_amount');
+        DB::statement('ALTER TABLE payout_batches DROP CONSTRAINT IF EXISTS chk_payout_batches_status');
         Schema::dropIfExists('payout_batches');
     }
 };

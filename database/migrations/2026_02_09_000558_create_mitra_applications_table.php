@@ -1,14 +1,16 @@
 <?php
+
 /* =========================================================
  | 16) create_mitra_applications_table.php
  ========================================================= */
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration {
+return new class extends Migration
+{
     public function up(): void
     {
         Schema::create('mitra_applications', function (Blueprint $table) {
@@ -51,7 +53,7 @@ return new class extends Migration {
 
     public function down(): void
     {
-        DB::statement("ALTER TABLE mitra_applications DROP CONSTRAINT IF EXISTS chk_mitra_applications_status");
+        DB::statement('ALTER TABLE mitra_applications DROP CONSTRAINT IF EXISTS chk_mitra_applications_status');
         Schema::dropIfExists('mitra_applications');
     }
 };

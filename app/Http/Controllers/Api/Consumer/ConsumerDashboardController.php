@@ -5,12 +5,12 @@ namespace App\Http\Controllers\Api\Consumer;
 use App\Http\Controllers\Concerns\ApiResponse;
 use App\Http\Controllers\Controller;
 use App\Services\ConsumerModeService;
+use App\Services\Location\LocationResolver;
 use App\Services\OrderShipmentService;
 use App\Services\OrderTransferPaymentService;
 use App\Services\SettlementService;
-use App\Services\Location\LocationResolver;
-use App\Services\Weather\WeatherService;
 use App\Services\Weather\WeatherAlertEngine;
+use App\Services\Weather\WeatherService;
 use App\Support\OrderStatusHistoryLogger;
 use App\Support\OrderStatusTransition;
 use Illuminate\Http\Request;
@@ -124,9 +124,13 @@ class ConsumerDashboardController extends Controller
         return DB::transaction(function () use ($buyer, $orderId) {
 
             $order = DB::table('orders')->where('id', $orderId)->lockForUpdate()->first();
-            if (!$order) throw ValidationException::withMessages(['order' => 'Order tidak ditemukan']);
+            if (! $order) {
+                throw ValidationException::withMessages(['order' => 'Order tidak ditemukan']);
+            }
 
-            if ((int)$order->buyer_id !== (int)$buyer->id) abort(403, 'Bukan buyer order ini.');
+            if ((int) $order->buyer_id !== (int) $buyer->id) {
+                abort(403, 'Bukan buyer order ini.');
+            }
 
             $this->statusTransition->assertTransition((string) $order->order_status, 'completed');
             $fromStatus = (string) $order->order_status;

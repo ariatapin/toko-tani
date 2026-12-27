@@ -57,7 +57,7 @@ final class AdminModeRequestsViewModelFactory
                     if (Str::startsWith($docValue, ['http://', 'https://', '/storage/', 'storage/'])) {
                         $docUrl = $docValue;
                     } else {
-                        $docUrl = asset('storage/' . ltrim($docValue, '/'));
+                        $docUrl = asset('storage/'.ltrim($docValue, '/'));
                     }
                 }
 
@@ -81,7 +81,7 @@ final class AdminModeRequestsViewModelFactory
                 'email' => (string) ($row->email ?? '-'),
                 'warehouse_address' => (string) ($row->warehouse_address ?? ''),
                 'warehouse_capacity_label' => ! empty($row->warehouse_capacity)
-                    ? number_format((int) $row->warehouse_capacity) . ' kg'
+                    ? number_format((int) $row->warehouse_capacity).' kg'
                     : '-',
                 'products_managed' => (string) ($row->products_managed ?? ''),
                 'docs' => $docs,

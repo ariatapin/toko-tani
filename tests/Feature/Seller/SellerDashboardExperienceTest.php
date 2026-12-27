@@ -40,12 +40,12 @@ class SellerDashboardExperienceTest extends TestCase
             status: 'pending',
             title: 'Order Baru dari Buyer',
             message: 'Buyer mengirim bukti pembayaran dan menunggu verifikasi.',
-            actionUrl: route('seller.dashboard', absolute: false) . '#seller-order-latest',
+            actionUrl: route('seller.dashboard', absolute: false).'#seller-order-latest',
             actionLabel: 'Cek Order',
             orderId: 901,
             paymentMethod: 'bank_transfer',
             paidAmount: 120000,
-            dispatchKey: 'seller-order-test-' . now()->format('YmdHisv')
+            dispatchKey: 'seller-order-test-'.now()->format('YmdHisv')
         ));
 
         $sellerModeUser->notify(new AdminWeatherNoticeNotification(
@@ -58,7 +58,7 @@ class SellerDashboardExperienceTest extends TestCase
             targetLabel: 'Kota',
             validUntil: now()->addHours(6)->toDateTimeString(),
             noticeId: 77,
-            dispatchKey: 'seller-admin-test-' . now()->format('YmdHisv')
+            dispatchKey: 'seller-admin-test-'.now()->format('YmdHisv')
         ));
 
         $sellerModeUser->notify(new BehaviorRecommendationNotification(
@@ -67,7 +67,7 @@ class SellerDashboardExperienceTest extends TestCase
             message: 'Ini tidak boleh tampil pada notifikasi dashboard seller.',
             roleTarget: 'seller',
             ruleKey: 'seller_noise_rule',
-            dispatchKey: 'seller-noise-' . now()->format('YmdHisv'),
+            dispatchKey: 'seller-noise-'.now()->format('YmdHisv'),
             targetLabel: 'Noise',
             validUntil: now()->addHour()->toDateTimeString(),
             actionUrl: '/seller/dashboard',

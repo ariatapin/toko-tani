@@ -48,9 +48,9 @@ final class AdminProcurementViewModelFactory
                 'warehouse_name_value' => $warehouseName,
                 'warehouse_label' => $warehouseLabel,
                 'unit_label' => $unitLabel,
-                'price_label' => 'Rp' . number_format((float) ($product->price ?? 0), 0, ',', '.') . ' / ' . $unitLabel,
-                'min_order_qty_label' => number_format((int) ($product->min_order_qty ?? 0)) . ' ' . $unitLabel,
-                'stock_qty_label' => number_format((int) ($product->stock_qty ?? 0)) . ' ' . $unitLabel,
+                'price_label' => 'Rp'.number_format((float) ($product->price ?? 0), 0, ',', '.').' / '.$unitLabel,
+                'min_order_qty_label' => number_format((int) ($product->min_order_qty ?? 0)).' '.$unitLabel,
+                'stock_qty_label' => number_format((int) ($product->stock_qty ?? 0)).' '.$unitLabel,
                 'status_label' => $isActive ? 'Aktif' : 'Nonaktif',
                 'status_badge_class' => $isActive
                     ? 'rounded bg-emerald-100 px-2 py-1 text-xs font-semibold text-emerald-800'
@@ -86,7 +86,7 @@ final class AdminProcurementViewModelFactory
                 'item_qty_total_label' => number_format((int) ($order->item_qty_total ?? 0)),
                 'item_names_preview' => $this->itemNamesPreview($items),
                 'has_items_preview' => $items->isNotEmpty(),
-                'total_amount_label' => 'Rp' . number_format((float) ($order->total_amount ?? 0), 0, ',', '.'),
+                'total_amount_label' => 'Rp'.number_format((float) ($order->total_amount ?? 0), 0, ',', '.'),
                 'notes_label' => (string) (($order->notes ?? '') !== '' ? $order->notes : '-'),
                 'created_at_label' => $this->dateTimeLabel($order->created_at ?? null),
                 'payment_status' => $paymentStatus,
@@ -184,7 +184,7 @@ final class AdminProcurementViewModelFactory
             return '';
         }
 
-        return $names->count() > 2 ? $preview . '...' : $preview;
+        return $names->count() > 2 ? $preview.'...' : $preview;
     }
 
     private function historyActorLabel(?object $latestHistory): string
@@ -198,7 +198,7 @@ final class AdminProcurementViewModelFactory
             return $actorName;
         }
 
-        return 'User #' . (string) ($latestHistory->actor_user_id ?? '-');
+        return 'User #'.(string) ($latestHistory->actor_user_id ?? '-');
     }
 
     private function statusActionLabel(string $status): string
@@ -263,7 +263,7 @@ final class AdminProcurementViewModelFactory
             return '-';
         }
 
-        return 'Rp' . number_format((float) $value, 0, ',', '.');
+        return 'Rp'.number_format((float) $value, 0, ',', '.');
     }
 
     private function paymentStatusMeta(string $status): array

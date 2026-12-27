@@ -2,7 +2,9 @@
 
 Toko Tani is an agricultural marketplace for Indonesian buyers, sellers, distribution partners (*mitra*), affiliates and administrators. A buyer can place one checkout across several sellers. Each resulting order has its own stock changes, payment state and fulfillment history.
 
-**Private development project.** Wallet balances, transfers and withdrawals are for simulation. Use synthetic data in an isolated environment. Review dependency advisories and remove demo account provisioning before considering a production deployment.
+**Local demo.** All payment flows use simulated balances or manual verification. Use synthetic data only. Never submit real transfers, financial records or identity documents.
+
+[Checkout service](app/Services/CheckoutSplitService.php) · [Settlement tests](tests/Feature/SettlementAcidTest.php) · [Local setup](#local-setup) · [Verification](#verification)
 
 ## Follow an order
 
@@ -29,11 +31,11 @@ flowchart TD
 | How are disputed payments reversed? | [Refund service](app/Services/RefundService.php) | [Dispute and refund flow](tests/Feature/Admin/AdminDisputeRefundFlowTest.php) |
 | Which roles can reach each endpoint? | [API route groups](routes/api.php) | [Role access matrix](tests/Feature/Api/RoleAccessMatrixApiTest.php) |
 
-The web interface uses Laravel 10, Blade, Livewire, Alpine.js and Vite. PostgreSQL stores orders, inventory, wallet entries and weather snapshots. Other modules cover [procurement stock reservations](app/Services/Procurement/ProcurementStockReservationService.php), [weather aggregation](app/Services/Weather/WeatherAggregatorService.php) and [rule-based recommendations](app/Services/Recommendation/RuleBasedRecommendationService.php).
+The web interface uses Laravel 12, Blade, Livewire, Alpine.js and Vite 8. PostgreSQL stores orders, inventory, wallet entries and weather snapshots. Other modules cover [procurement stock reservations](app/Services/Procurement/ProcurementStockReservationService.php), [weather aggregation](app/Services/Weather/WeatherAggregatorService.php) and [rule-based recommendations](app/Services/Recommendation/RuleBasedRecommendationService.php).
 
 ## Local setup
 
-Use PHP 8.3 with Composer 2, PostgreSQL, Node.js and npm. Enable PDO PostgreSQL, GD, mbstring, fileinfo, OpenSSL, cURL and the standard PHP XML extensions. The commands below use PowerShell.
+Use PHP 8.3 with Composer 2, PostgreSQL, Node.js 22.12 or later and npm. The PowerShell commands assume a fresh clone. Enable PDO PostgreSQL, GD, mbstring, fileinfo, OpenSSL, cURL and the standard PHP XML extensions.
 
 1. Create an empty development database named `toko_tani` and a separate disposable test database named `marketplace_pertanian_testing`. Use a local account with access only to the intended database for each environment.
 2. On a fresh checkout, create the environment files. Keep any existing local files.
@@ -57,7 +59,7 @@ Use PHP 8.3 with Composer 2, PostgreSQL, Node.js and npm. Enable PDO PostgreSQL,
    php artisan serve --host=127.0.0.1 --port=8000
    ```
 
-Open [the local marketplace](http://127.0.0.1:8000). The seeders create demo users and import region data from [local CSV files](database/seeders/data). The local login page can provision demo accounts. Keep the app on loopback and use fictional payment details. The [role simulator](app/Console/Commands/RoleAutomationCycleCommand.php) can create activity and transactions, so leave it disabled when examining a specific test case.
+Open [the local marketplace](http://127.0.0.1:8000). The seeders create demo users and import region data from [local CSV files](database/seeders/data). The local login page can provision demo accounts. Account provisioning and the demo user seeders are restricted to the local and testing environments. See the [isolation tests](tests/Feature/DemoUserIsolationTest.php). Keep the app on loopback and use fictional payment details. The [role simulator](app/Console/Commands/RoleAutomationCycleCommand.php) can create activity and transactions, so leave it disabled when examining a specific test case.
 
 ## Verification
 
@@ -65,16 +67,20 @@ The tests can recreate tables. Confirm that `.env.testing`, `phpunit.xml` and an
 
 ```powershell
 php artisan config:clear
-php artisan test --filter=SettlementAcidTest
-php artisan test
+php vendor/bin/phpunit --filter SettlementAcidTest
+php vendor/bin/phpunit
+php vendor/bin/pint --test app bootstrap/app.php config database routes tests
 php artisan route:list
 php artisan schedule:list
 composer audit --locked
 npm audit --include=dev
 ```
 
-## Maintenance priorities
+## Try a failure case
 
-- Address outstanding PHP and frontend dependency advisories, then repeat the build and test suite.
-- Keep demo access, payment simulation and scheduled activity isolated from live services.
-- Capture the split checkout and settlement retry flows using synthetic data for future documentation.
+Run the [wallet checkout tests](tests/Feature/CheckoutWalletAcidTest.php) to see why available balance can be smaller than the ledger balance. Then run the [settlement tests](tests/Feature/SettlementAcidTest.php). They check that retrying an order does not pay the seller twice and that an incomplete wallet ledger can be reconciled from a settlement snapshot.
+
+## Future work
+
+- Add concurrent checkout tests with independent database connections competing for the last unit of stock.
+- Document the review process for simulated transfer evidence using synthetic examples.

@@ -9,7 +9,7 @@ class WeatherWidgetViewModelFactoryTest extends TestCase
 {
     public function test_it_builds_red_severity_weather_view_model(): void
     {
-        $factory = new WeatherWidgetViewModelFactory();
+        $factory = new WeatherWidgetViewModelFactory;
 
         $result = $factory->make(
             loc: [
@@ -52,7 +52,7 @@ class WeatherWidgetViewModelFactoryTest extends TestCase
 
     public function test_it_falls_back_to_defaults_when_payload_is_empty(): void
     {
-        $factory = new WeatherWidgetViewModelFactory();
+        $factory = new WeatherWidgetViewModelFactory;
 
         $result = $factory->make(
             loc: [],

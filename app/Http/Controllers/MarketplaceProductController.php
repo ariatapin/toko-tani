@@ -108,7 +108,7 @@ class MarketplaceProductController extends Controller
                     && (string) ($item['product_type'] ?? '') === (string) ($product['product_type'] ?? '')
                 );
             })
-            ->unique(fn (array $item): string => (string) ($item['product_type'] ?? '') . ':' . (int) ($item['id'] ?? 0))
+            ->unique(fn (array $item): string => (string) ($item['product_type'] ?? '').':'.(int) ($item['id'] ?? 0))
             ->values()
             ->take(8)
             ->values();

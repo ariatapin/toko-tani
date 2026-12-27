@@ -20,8 +20,7 @@ class BehaviorRecommendationNotification extends Notification
         private readonly ?string $validUntil = null,
         private readonly ?string $actionUrl = null,
         private readonly string $actionLabel = 'Lihat Rekomendasi'
-    ) {
-    }
+    ) {}
 
     public function via(object $notifiable): array
     {
@@ -46,4 +45,3 @@ class BehaviorRecommendationNotification extends Notification
         ];
     }
 }
-

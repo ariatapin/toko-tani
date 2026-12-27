@@ -7,8 +7,8 @@ use App\Http\Controllers\Concerns\DetectsJsonRequest;
 use App\Http\Controllers\Concerns\HandlesProcurementPaymentSupport;
 use App\Models\User;
 use App\Services\Procurement\ProcurementOrderCancellationService;
-use App\Services\Procurement\ProcurementStockSettlementService;
 use App\Services\Procurement\ProcurementStockReservationService;
+use App\Services\Procurement\ProcurementStockSettlementService;
 use App\Support\ProcurementOrderStatusLogger;
 use App\Support\ProcurementStatusTransition;
 use Illuminate\Http\Request;
@@ -29,8 +29,7 @@ class MitraProcurementController extends Controller
         private readonly ProcurementOrderCancellationService $orderCancellationService,
         private readonly ProcurementStockSettlementService $stockSettlementService,
         private readonly ProcurementStockReservationService $stockReservationService
-    ) {
-    }
+    ) {}
 
     private function responseForUi(Request $request, string $message, array $payload = [], int $jsonStatus = 200)
     {
@@ -174,7 +173,7 @@ class MitraProcurementController extends Controller
                         'product.warehouse_id',
                     ]);
 
-                if (!$p || !$p->is_active) {
+                if (! $p || ! $p->is_active) {
                     throw ValidationException::withMessages(['product' => 'Admin product tidak valid/aktif']);
                 }
 
@@ -203,19 +202,19 @@ class MitraProcurementController extends Controller
                     }
                 }
 
-                if ((int)$it['qty'] < (int)$p->min_order_qty) {
+                if ((int) $it['qty'] < (int) $p->min_order_qty) {
                     throw ValidationException::withMessages([
-                        'qty' => "Qty minimal untuk {$p->name} adalah {$p->min_order_qty}"
+                        'qty' => "Qty minimal untuk {$p->name} adalah {$p->min_order_qty}",
                     ]);
                 }
 
-                if ((int)$p->stock_qty < (int)$it['qty']) {
+                if ((int) $p->stock_qty < (int) $it['qty']) {
                     throw ValidationException::withMessages([
-                        'stock' => "Stock admin product {$p->name} tidak cukup"
+                        'stock' => "Stock admin product {$p->name} tidak cukup",
                     ]);
                 }
 
-                $line = (float)$p->price * (int)$it['qty'];
+                $line = (float) $p->price * (int) $it['qty'];
                 $total += $line;
 
                 DB::table('admin_order_items')->insert([
@@ -258,7 +257,7 @@ class MitraProcurementController extends Controller
             }
 
             return redirect()
-                ->to(route('mitra.procurement.show', ['orderId' => $orderId]) . '#pembayaran-pengadaan')
+                ->to(route('mitra.procurement.show', ['orderId' => $orderId]).'#pembayaran-pengadaan')
                 ->with('success', "Order pengadaan #{$orderId} berhasil dibuat. Lanjutkan pembayaran agar admin bisa memproses pengiriman.");
         });
     }

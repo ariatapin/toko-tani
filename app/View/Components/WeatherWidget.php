@@ -2,13 +2,13 @@
 
 namespace App\View\Components;
 
-use App\Support\AdminWeatherNoticeNotification;
-use App\Support\BehaviorRecommendationNotification;
-use App\Support\NotificationVisibility;
 use App\Models\User;
 use App\Services\Location\LocationResolver;
 use App\Services\Weather\WeatherAlertEngine;
 use App\Services\Weather\WeatherService;
+use App\Support\AdminWeatherNoticeNotification;
+use App\Support\BehaviorRecommendationNotification;
+use App\Support\NotificationVisibility;
 use App\Support\WeatherWidgetViewModelFactory;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
@@ -20,6 +20,7 @@ use Illuminate\View\View;
 class WeatherWidget extends Component
 {
     public bool $compact;
+
     public bool $minimal;
 
     /** @var array<int, array<string, mixed>> */
@@ -30,7 +31,7 @@ class WeatherWidget extends Component
     public string $markReadRedirect;
 
     /**
-     * @param iterable<int, mixed>|array<int, mixed> $notifications
+     * @param  iterable<int, mixed>|array<int, mixed>  $notifications
      */
     public function __construct(
         bool $compact = false,
@@ -171,11 +172,11 @@ class WeatherWidget extends Component
         });
 
         return $noticeQuery
-            ->orderByRaw("CASE
+            ->orderByRaw('CASE
                 WHEN city_id IS NOT NULL THEN 0
                 WHEN province_id IS NOT NULL THEN 1
                 ELSE 2
-            END")
+            END')
             ->orderByDesc('created_at')
             ->first();
     }
@@ -212,7 +213,6 @@ class WeatherWidget extends Component
     }
 
     /**
-     * @param  object  $notification
      * @return array<string, mixed>
      */
     private function formatWeatherNotificationRow(object $notification): array

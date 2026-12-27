@@ -17,11 +17,13 @@ class RecommendationSyncCommand extends Command
     {
         if (! (bool) config('recommendation.enabled', true)) {
             $this->warn('Recommendation engine nonaktif. Aktifkan RECOMMENDATION_ENABLED=true.');
+
             return self::SUCCESS;
         }
 
         if (! (bool) config('recommendation.sync.enabled', true)) {
             $this->warn('Sinkronisasi recommendation dinonaktifkan (RECOMMENDATION_SYNC_ENABLED=false).');
+
             return self::SUCCESS;
         }
 
@@ -40,16 +42,16 @@ class RecommendationSyncCommand extends Command
         $chunk = max(20, min(1000, $chunk));
 
         $this->line('Mulai sinkronisasi recommendation...');
-        $this->line('Role: ' . implode(', ', $roles));
-        $this->line('Chunk: ' . number_format($chunk));
+        $this->line('Role: '.implode(', ', $roles));
+        $this->line('Chunk: '.number_format($chunk));
 
         $result = $service->syncForRoles($roles, $chunk);
 
         $this->info(
             'Selesai. Processed: '
-            . number_format((int) ($result['processed'] ?? 0))
-            . ', Dispatched: '
-            . number_format((int) ($result['dispatched'] ?? 0))
+            .number_format((int) ($result['processed'] ?? 0))
+            .', Dispatched: '
+            .number_format((int) ($result['dispatched'] ?? 0))
         );
 
         return self::SUCCESS;

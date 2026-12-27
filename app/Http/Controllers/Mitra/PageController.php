@@ -4,16 +4,16 @@ namespace App\Http\Controllers\Mitra;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\WithdrawBankAccountUpdateRequest;
-use App\Support\AdminWeatherNoticeNotification;
-use App\Support\BehaviorRecommendationNotification;
-use App\Support\NotificationVisibility;
 use App\Services\Mitra\MitraMetricsService;
 use App\Services\Recommendation\RuleBasedRecommendationService;
 use App\Services\UserRatingService;
-use App\Services\WithdrawBankAccountService;
 use App\Services\WalletService;
+use App\Services\WithdrawBankAccountService;
+use App\Support\AdminWeatherNoticeNotification;
+use App\Support\BehaviorRecommendationNotification;
+use App\Support\DemoUserProvisioner;
+use App\Support\NotificationVisibility;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
@@ -27,8 +27,7 @@ class PageController extends Controller
         private readonly WithdrawBankAccountService $withdrawBankAccounts,
         private readonly RuleBasedRecommendationService $recommendationService,
         private readonly UserRatingService $userRatings
-    ) {
-    }
+    ) {}
 
     public function dashboard()
     {
@@ -38,7 +37,7 @@ class PageController extends Controller
             app()->environment('local')
             && Str::endsWith((string) ($user->email ?? ''), '@demo.test')
         ) {
-            app(\App\Support\DemoUserProvisioner::class)->ensureUsers();
+            app(DemoUserProvisioner::class)->ensureUsers();
         }
 
         $demoMitraBalance = $this->resolveWalletBalance((int) $user->id);
@@ -116,6 +115,7 @@ class PageController extends Controller
 
                 $recentProcurements = $recentProcurements->map(function ($row) use ($itemCounts) {
                     $row->total_qty = (int) ($itemCounts[$row->id] ?? 0);
+
                     return $row;
                 });
             }
@@ -240,6 +240,7 @@ class PageController extends Controller
                     $summary = $itemSummary->get($order->id);
                     $order->line_count = (int) ($summary->line_count ?? 0);
                     $order->total_qty = (int) ($summary->total_qty ?? 0);
+
                     return $order;
                 });
             }

@@ -287,5 +287,4 @@ class ReportsPageController extends Controller
             ->route('admin.modules.reports.products.show', ['productReportId' => $productReportId])
             ->with('status', "Laporan produk #{$productReportId} berhasil diperbarui.");
     }
-
 }

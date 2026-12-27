@@ -2,8 +2,8 @@
 
 namespace App\Services;
 
-use App\Support\Concerns\HandlesWalletLedgerMutation;
 use App\Models\User;
+use App\Support\Concerns\HandlesWalletLedgerMutation;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
@@ -168,6 +168,7 @@ class SettlementService
         }
 
         $role = strtolower(trim((string) ($user->role ?? '')));
+
         return $role === 'consumer';
     }
 
@@ -191,6 +192,6 @@ class SettlementService
             'description' => $description,
             'created_at' => now(),
             'updated_at' => now(),
-        ], 'Ledger wallet tidak konsisten saat settlement order #' . $referenceOrderId . '.');
+        ], 'Ledger wallet tidak konsisten saat settlement order #'.$referenceOrderId.'.');
     }
 }

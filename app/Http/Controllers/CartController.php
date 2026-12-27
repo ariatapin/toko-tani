@@ -2,18 +2,18 @@
 
 namespace App\Http\Controllers;
 
-use App\Services\AffiliateReferralService;
 use App\Services\AffiliateLockPolicyService;
+use App\Services\AffiliateReferralService;
 use App\Services\AffiliateReferralTrackingService;
 use App\Services\CartSanitizerService;
-use App\Services\CheckoutSplitService;
 use App\Services\CheckoutProfileCompletionService;
+use App\Services\CheckoutSplitService;
 use App\Services\ConsumerPurchasePolicyService;
 use App\Services\OrderTransferPaymentService;
 use App\Services\PaymentMethodService;
 use App\Services\WalletService;
-use Illuminate\Http\Request;
 use Carbon\Carbon;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
@@ -124,9 +124,9 @@ class CartController extends Controller
                     'effective_qty' => $effectiveQty,
                     'stock_qty' => $stockQty,
                     'price' => $price,
-                    'price_label' => 'Rp' . number_format($price, 0, ',', '.'),
+                    'price_label' => 'Rp'.number_format($price, 0, ',', '.'),
                     'line_total' => $canCheckout ? ($effectiveQty * $price) : 0,
-                    'line_total_label' => 'Rp' . number_format($canCheckout ? ($effectiveQty * $price) : 0, 0, ',', '.'),
+                    'line_total_label' => 'Rp'.number_format($canCheckout ? ($effectiveQty * $price) : 0, 0, ',', '.'),
                     'is_store_product' => $isStoreProduct,
                     'is_active' => $isActive,
                     'is_in_stock' => $isInStock,
@@ -214,7 +214,7 @@ class CartController extends Controller
         if (Str::startsWith($image, ['/storage/', 'storage/'])) {
             $relativePath = ltrim(Str::replaceFirst('storage/', '', ltrim($image, '/')), '/');
             if ($relativePath !== '' && Storage::disk('public')->exists($relativePath)) {
-                return asset('storage/' . $relativePath);
+                return asset('storage/'.$relativePath);
             }
 
             return asset('images/product-placeholder.svg');
@@ -222,7 +222,7 @@ class CartController extends Controller
 
         $relative = ltrim($image, '/');
         if ($relative !== '' && Storage::disk('public')->exists($relative)) {
-            return asset('storage/' . $relative);
+            return asset('storage/'.$relative);
         }
 
         if (Str::startsWith($image, '/')) {
@@ -383,8 +383,8 @@ class CartController extends Controller
             });
 
             $statusMessage = $paymentKind === 'wallet'
-                ? 'Pembayaran saldo berhasil. Order langsung diproses: #' . implode(', #', $orderIds)
-                : 'Order langsung dibuat. Bukti transfer berhasil dikirim untuk order: #' . implode(', #', $orderIds);
+                ? 'Pembayaran saldo berhasil. Order langsung diproses: #'.implode(', #', $orderIds)
+                : 'Order langsung dibuat. Bukti transfer berhasil dikirim untuk order: #'.implode(', #', $orderIds);
 
             return redirect()
                 ->route('orders.mine')
@@ -667,6 +667,7 @@ class CartController extends Controller
                     'expiry_date' => now()->addDays($lockDays)->toDateString(),
                     'updated_at' => now(),
                 ]);
+
             return;
         }
 

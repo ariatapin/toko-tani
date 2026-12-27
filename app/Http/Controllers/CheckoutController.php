@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use App\Services\ConsumerPurchasePolicyService;
 use App\Services\CheckoutProfileCompletionService;
 use App\Services\CheckoutSplitService;
+use App\Services\ConsumerPurchasePolicyService;
 use App\Services\PaymentMethodService;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
@@ -65,8 +65,8 @@ class CheckoutController extends Controller
 
         $paymentKind = $this->paymentMethods->kind($selectedMethod);
         $statusMessage = $paymentKind === 'wallet'
-            ? 'Checkout berhasil. Pembayaran saldo langsung diproses untuk order: #' . implode(', #', $orderIds)
-            : 'Checkout sukses. Lanjutkan pembayaran transfer untuk order: #' . implode(', #', $orderIds);
+            ? 'Checkout berhasil. Pembayaran saldo langsung diproses untuk order: #'.implode(', #', $orderIds)
+            : 'Checkout sukses. Lanjutkan pembayaran transfer untuk order: #'.implode(', #', $orderIds);
 
         return redirect()
             ->route('orders.mine')

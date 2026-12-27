@@ -21,7 +21,7 @@ class GuestMarketplaceAuthRedirectTest extends TestCase
         $response = $this->get(route('landing', ['auth' => 'register']));
 
         $response->assertOk();
-        $response->assertSee("authModalOpen: true", false);
+        $response->assertSee('authModalOpen: true', false);
         $response->assertSee("authMode: 'register'", false);
     }
 }

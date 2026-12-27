@@ -5,27 +5,29 @@ namespace App\Http\Controllers;
 use App\Http\Requests\WithdrawBankAccountUpdateRequest;
 use App\Models\User;
 use App\Services\AffiliateReferralService;
+use App\Services\AffiliateReferralTrackingService;
 use App\Services\CartSanitizerService;
 use App\Services\ConsumerPurchasePolicyService;
 use App\Services\FeatureFlagService;
 use App\Services\Location\DeviceLocationMatcherService;
 use App\Services\Location\LocationResolver;
-use App\Services\AffiliateReferralTrackingService;
 use App\Services\Recommendation\RuleBasedRecommendationService;
 use App\Services\RoleAccessService;
-use App\Services\WithdrawBankAccountService;
 use App\Services\UserRatingService;
 use App\Services\WalletService;
 use App\Services\Weather\WeatherAlertEngine;
 use App\Services\Weather\WeatherService;
+use App\Services\WithdrawBankAccountService;
 use App\Support\AdminWeatherNoticeNotification;
 use App\Support\BehaviorRecommendationNotification;
+use App\Support\DemoUserProvisioner;
 use App\Support\MarketplaceLandingViewModelFactory;
 use App\Support\NotificationVisibility;
 use App\Support\RoleRedirector;
-use Illuminate\Support\Carbon;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Schema;
@@ -543,8 +545,7 @@ class AppPageController extends Controller
         int $focusProductId = 0,
         int $affiliateUserId = 0,
         bool $affiliateReadyOnly = false
-    ): array
-    {
+    ): array {
         $productSource = $this->resolveProductSource($productSource, $canUseAffiliateProductFilter);
         $keyword = trim($keyword);
         $keywordTokens = $this->normalizeSearchTokens($keyword);
@@ -628,7 +629,7 @@ class AppPageController extends Controller
         }
         $geoSortApplied = $hasViewerCoordinate;
 
-        $distanceExpression = "CASE
+        $distanceExpression = 'CASE
                 WHEN %s.lat IS NULL OR %s.lng IS NULL THEN NULL
                 ELSE (
                     6371 * acos(
@@ -644,7 +645,7 @@ class AppPageController extends Controller
                         )
                     )
                 )
-            END";
+            END';
 
         $featuredCollections = collect();
 
@@ -689,7 +690,7 @@ class AppPageController extends Controller
             if ($keywordTokens !== []) {
                 $storeQuery->where(function ($query) use ($keywordTokens) {
                     foreach ($keywordTokens as $token) {
-                        $tokenLike = '%' . $token . '%';
+                        $tokenLike = '%'.$token.'%';
                         $query->where(function ($tokenQuery) use ($tokenLike) {
                             $tokenQuery->whereRaw("LOWER(COALESCE(store_products.name, '')) LIKE ?", [$tokenLike])
                                 ->orWhereRaw("LOWER(COALESCE(store_products.description, '')) LIKE ?", [$tokenLike])
@@ -735,7 +736,7 @@ class AppPageController extends Controller
 
             if ($hasViewerCoordinate) {
                 $storeQuery->selectRaw(
-                    sprintf($distanceExpression, 'mitra', 'mitra', 'mitra', 'mitra', 'mitra') . ' as distance_km',
+                    sprintf($distanceExpression, 'mitra', 'mitra', 'mitra', 'mitra', 'mitra').' as distance_km',
                     [$viewerLat, $viewerLng, $viewerLat]
                 );
             } else {
@@ -747,6 +748,7 @@ class AppPageController extends Controller
                 $storeRows = $storeRows
                     ->map(function ($row) use ($affiliateMarketedLookup) {
                         $row->is_marketed_by_affiliate = isset($affiliateMarketedLookup[(int) ($row->id ?? 0)]);
+
                         return $row;
                     })
                     ->values();
@@ -771,7 +773,7 @@ class AppPageController extends Controller
             if ($keywordTokens !== []) {
                 $farmerQuery->where(function ($query) use ($keywordTokens) {
                     foreach ($keywordTokens as $token) {
-                        $tokenLike = '%' . $token . '%';
+                        $tokenLike = '%'.$token.'%';
                         $query->where(function ($tokenQuery) use ($tokenLike) {
                             $tokenQuery->whereRaw("LOWER(COALESCE(farmer_harvests.name, '')) LIKE ?", [$tokenLike])
                                 ->orWhereRaw("LOWER(COALESCE(farmer_harvests.description, '')) LIKE ?", [$tokenLike])
@@ -802,7 +804,7 @@ class AppPageController extends Controller
 
             if ($hasViewerCoordinate) {
                 $farmerQuery->selectRaw(
-                    sprintf($distanceExpression, 'seller', 'seller', 'seller', 'seller', 'seller') . ' as distance_km',
+                    sprintf($distanceExpression, 'seller', 'seller', 'seller', 'seller', 'seller').' as distance_km',
                     [$viewerLat, $viewerLng, $viewerLat]
                 );
             } else {
@@ -893,20 +895,24 @@ class AppPageController extends Controller
                 $featuredProducts = $featuredProducts->map(function ($product) use ($galleryByProduct) {
                     if ((string) ($product->product_type ?? '') !== 'store') {
                         $product->gallery_images = [];
+
                         return $product;
                     }
                     $product->gallery_images = $galleryByProduct->get($product->id, []);
+
                     return $product;
                 });
             } else {
                 $featuredProducts = $featuredProducts->map(function ($product) {
                     $product->gallery_images = [];
+
                     return $product;
                 });
             }
         } else {
             $featuredProducts = $featuredProducts->map(function ($product) {
                 $product->gallery_images = [];
+
                 return $product;
             });
         }
@@ -1055,7 +1061,7 @@ class AppPageController extends Controller
 
         $noticeTitle = trim((string) ($adminNotice->title ?? ''));
         $noticeMessage = trim((string) ($adminNotice->message ?? ''));
-        $mergedMessage = trim($noticeTitle . ($noticeTitle !== '' && $noticeMessage !== '' ? '. ' : '') . $noticeMessage);
+        $mergedMessage = trim($noticeTitle.($noticeTitle !== '' && $noticeMessage !== '' ? '. ' : '').$noticeMessage);
         if ($mergedMessage === '') {
             $mergedMessage = 'Ada pembaruan cuaca dari admin.';
         }
@@ -1112,11 +1118,11 @@ class AppPageController extends Controller
         });
 
         return $noticeQuery
-            ->orderByRaw("CASE
+            ->orderByRaw('CASE
                 WHEN city_id IS NOT NULL THEN 0
                 WHEN province_id IS NOT NULL THEN 1
                 ELSE 2
-            END")
+            END')
             ->orderByDesc('created_at')
             ->first([
                 'severity',
@@ -1244,7 +1250,7 @@ class AppPageController extends Controller
     }
 
     /**
-     * @return array{0:\Illuminate\Support\Collection<int, array<string,mixed>>,1:int}
+     * @return array{0:Collection<int, array<string,mixed>>,1:int}
      */
     private function buildWeatherNotificationFeed(?User $user): array
     {
@@ -1351,7 +1357,7 @@ class AppPageController extends Controller
             app()->environment('local')
             && str_ends_with((string) ($user->email ?? ''), '@demo.test')
         ) {
-            app(\App\Support\DemoUserProvisioner::class)->ensureUsers();
+            app(DemoUserProvisioner::class)->ensureUsers();
         }
 
         if (! Schema::hasTable('wallet_transactions')) {

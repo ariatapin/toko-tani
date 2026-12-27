@@ -11,14 +11,14 @@
         <div class="max-w-4xl mx-auto sm:px-6 lg:px-8">
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-6 text-gray-900">
-                    
+
                     <form action="{{ route('mitra.products.store') }}" method="POST" enctype="multipart/form-data" x-data="{ listingStatus: '{{ old('is_active', '1') }}' }">
                         @csrf
 
                         <div class="mb-4 rounded-lg border border-cyan-200 bg-cyan-50 px-4 py-3 text-xs text-cyan-800">
                             Form ini khusus untuk <strong>produk buatan Mitra sendiri</strong>. Produk dari pengadaan Admin dikelola lewat alur pengadaan dan aktivasi jual.
                         </div>
-                        
+
                         <div class="mb-4">
                             <label class="block text-gray-700 text-sm font-bold mb-2">Nama Produk</label>
                             <input type="text" name="name" value="{{ old('name') }}" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" required placeholder="Contoh: Pupuk Organik Cair">

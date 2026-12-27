@@ -63,7 +63,7 @@ class MitraProductsApiTest extends TestCase
 
         Sanctum::actingAs($mitra);
 
-        $response = $this->postJson('/api/mitra/store-products/' . $product->id . '/stock-adjust', [
+        $response = $this->postJson('/api/mitra/store-products/'.$product->id.'/stock-adjust', [
             'delta' => -3,
         ]);
 
@@ -100,7 +100,7 @@ class MitraProductsApiTest extends TestCase
 
         Sanctum::actingAs($mitra);
 
-        $response = $this->postJson('/api/mitra/store-products/' . $product->id . '/stock-adjust', [
+        $response = $this->postJson('/api/mitra/store-products/'.$product->id.'/stock-adjust', [
             'delta' => 2,
         ]);
 
@@ -127,12 +127,12 @@ class MitraProductsApiTest extends TestCase
 
         Sanctum::actingAs($mitra);
 
-        $this->postJson('/api/mitra/store-products/' . $product->id . '/stock-adjust', [
+        $this->postJson('/api/mitra/store-products/'.$product->id.'/stock-adjust', [
             'delta' => 4,
             'note' => 'Penambahan stok gudang',
         ])->assertOk();
 
-        $response = $this->getJson('/api/mitra/store-products/' . $product->id . '/stock-mutations');
+        $response = $this->getJson('/api/mitra/store-products/'.$product->id.'/stock-mutations');
 
         $response->assertOk()
             ->assertJsonPath('success', true)

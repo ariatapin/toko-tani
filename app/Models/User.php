@@ -3,8 +3,8 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Str;
@@ -64,17 +64,17 @@ class User extends Authenticatable
 
     public function consumerProfile()
     {
-        return $this->hasOne(\App\Models\ConsumerProfile::class, 'user_id', 'id');
+        return $this->hasOne(ConsumerProfile::class, 'user_id', 'id');
     }
 
     public function mitraProfile()
     {
-        return $this->hasOne(\App\Models\MitraProfile::class, 'user_id', 'id');
+        return $this->hasOne(MitraProfile::class, 'user_id', 'id');
     }
 
     public function farmerProfile()
     {
-        return $this->hasOne(\App\Models\FarmerProfile::class, 'user_id', 'id');
+        return $this->hasOne(FarmerProfile::class, 'user_id', 'id');
     }
 
     public function isAdmin(): bool
@@ -113,7 +113,7 @@ class User extends Authenticatable
     }
 
     /**
-     * @param array<int, string> $roles
+     * @param  array<int, string>  $roles
      */
     public function scopeWhereInNormalizedRoles(Builder $query, array $roles): Builder
     {
@@ -156,7 +156,7 @@ class User extends Authenticatable
                 return $customAvatarPath;
             }
 
-            return asset('storage/' . ltrim($customAvatarPath, '/'));
+            return asset('storage/'.ltrim($customAvatarPath, '/'));
         }
 
         $googleAvatarUrl = trim((string) ($this->google_avatar ?? ''));

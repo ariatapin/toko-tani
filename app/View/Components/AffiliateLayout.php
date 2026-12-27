@@ -12,4 +12,3 @@ class AffiliateLayout extends Component
         return view('layouts.affiliate');
     }
 }
-

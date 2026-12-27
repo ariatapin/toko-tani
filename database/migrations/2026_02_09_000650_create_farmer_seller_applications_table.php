@@ -1,14 +1,16 @@
 <?php
+
 /* =========================================================
  | 18) create_farmer_seller_applications_table.php
  ========================================================= */
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration {
+return new class extends Migration
+{
     public function up(): void
     {
         Schema::create('farmer_seller_applications', function (Blueprint $table) {
@@ -52,7 +54,7 @@ return new class extends Migration {
 
     public function down(): void
     {
-        DB::statement("ALTER TABLE farmer_seller_applications DROP CONSTRAINT IF EXISTS chk_farmer_seller_applications_status");
+        DB::statement('ALTER TABLE farmer_seller_applications DROP CONSTRAINT IF EXISTS chk_farmer_seller_applications_status');
         Schema::dropIfExists('farmer_seller_applications');
     }
 };

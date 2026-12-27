@@ -41,8 +41,12 @@ class AdminWithdrawController extends Controller
 
         return DB::transaction(function () use ($request, $admin, $withdrawId) {
             $w = DB::table('withdraw_requests')->where('id', $withdrawId)->lockForUpdate()->first();
-            if (!$w) throw ValidationException::withMessages(['withdraw' => 'Withdraw tidak ditemukan']);
-            if ($w->status !== 'pending') throw ValidationException::withMessages(['status' => 'Bukan pending']);
+            if (! $w) {
+                throw ValidationException::withMessages(['withdraw' => 'Withdraw tidak ditemukan']);
+            }
+            if ($w->status !== 'pending') {
+                throw ValidationException::withMessages(['status' => 'Bukan pending']);
+            }
 
             DB::table('withdraw_requests')->where('id', $withdrawId)->update([
                 'status' => 'approved',
@@ -89,7 +93,9 @@ class AdminWithdrawController extends Controller
         return DB::transaction(function () use ($request, $admin, $withdrawId, $transferReference, $transferProofUrl) {
 
             $w = DB::table('withdraw_requests')->where('id', $withdrawId)->lockForUpdate()->first();
-            if (!$w) throw ValidationException::withMessages(['withdraw' => 'Withdraw tidak ditemukan']);
+            if (! $w) {
+                throw ValidationException::withMessages(['withdraw' => 'Withdraw tidak ditemukan']);
+            }
             if ((string) $w->status !== 'approved') {
                 throw ValidationException::withMessages(['status' => 'Withdraw harus berstatus approved sebelum ditandai paid.']);
             }
@@ -182,8 +188,12 @@ class AdminWithdrawController extends Controller
 
         return DB::transaction(function () use ($request, $admin, $withdrawId) {
             $w = DB::table('withdraw_requests')->where('id', $withdrawId)->lockForUpdate()->first();
-            if (!$w) throw ValidationException::withMessages(['withdraw' => 'Withdraw tidak ditemukan']);
-            if ($w->status !== 'pending') throw ValidationException::withMessages(['status' => 'Bukan pending']);
+            if (! $w) {
+                throw ValidationException::withMessages(['withdraw' => 'Withdraw tidak ditemukan']);
+            }
+            if ($w->status !== 'pending') {
+                throw ValidationException::withMessages(['status' => 'Bukan pending']);
+            }
 
             DB::table('withdraw_requests')->where('id', $withdrawId)->update([
                 'status' => 'rejected',
@@ -199,5 +209,4 @@ class AdminWithdrawController extends Controller
             );
         });
     }
-
 }
