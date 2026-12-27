@@ -1,0 +1,68 @@
+name: Test Toko Tani
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      APP_ENV: testing
+      APP_DEBUG: 'false'
+      APP_URL: http://localhost
+      DB_CONNECTION: pgsql
+      DB_HOST: /var/run/postgresql
+      DB_PORT: '5432'
+      DB_DATABASE: marketplace_pertanian_testing
+      CACHE_DRIVER: array
+      SESSION_DRIVER: array
+      QUEUE_CONNECTION: sync
+      MAIL_MAILER: array
+      BCRYPT_ROUNDS: '4'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # v2
+        with:
+          php-version: '8.3'
+          extensions: pdo_pgsql, pgsql, gd, intl, mbstring, xml, zip
+          tools: composer:v2
+          coverage: none
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Prepare a disposable PostgreSQL database
+        run: |
+          sudo systemctl start postgresql.service
+          sudo -u postgres createuser --no-superuser --no-createdb --no-createrole "$(id -un)"
+          sudo -u postgres createdb --owner="$(id -un)" "$DB_DATABASE"
+          echo "DB_USERNAME=$(id -un)" >> "$GITHUB_ENV"
+          php -r 'echo "APP_KEY=base64:".base64_encode(random_bytes(32)).PHP_EOL;' >> "$GITHUB_ENV"
+      - name: Install locked dependencies
+        run: |
+          composer validate --no-check-publish
+          composer install --no-interaction --prefer-dist --no-progress --no-plugins --no-scripts
+          composer check-platform-reqs
+          npm ci --include=dev --ignore-scripts --no-audit
+      - name: Check formatting and compile templates and assets
+        run: |
+          vendor/bin/pint --test app bootstrap/app.php config database routes tests
+          php artisan view:cache
+          npm run build
+      - name: Verify migrations, demo data and tests
+        run: |
+          php artisan migrate --no-interaction
+          php artisan db:seed --no-interaction
+          vendor/bin/phpunit --no-progress
+      - name: Check dependency advisories
+        run: |
+          composer audit --locked
+          npm audit --include=dev
