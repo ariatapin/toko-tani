@@ -45,7 +45,9 @@ jobs:
           sudo -u postgres createuser --no-superuser --no-createdb --no-createrole "$(id -un)"
           sudo -u postgres createdb --owner="$(id -un)" "$DB_DATABASE"
           echo "DB_USERNAME=$(id -un)" >> "$GITHUB_ENV"
-          php -r 'echo "APP_KEY=base64:".base64_encode(random_bytes(32)).PHP_EOL;' >> "$GITHUB_ENV"
+          key=$(php -r 'echo "base64:".base64_encode(random_bytes(32));')
+          echo "::add-mask::$key"
+          echo "APP_KEY=$key" >> "$GITHUB_ENV"
       - name: Install locked dependencies
         run: |
           composer validate --no-check-publish
